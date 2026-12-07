@@ -1,0 +1,68 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/verify-medium-security.mjs
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/verify-medium-security.mjs | DORMANT_OR_EXTERNAL_CALLER | 165 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/verify-medium-security.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 165
+IMPORTS: relative=0 | package=4
+  L6 | PKG | STATIC | node:fs
+  L7 | PKG | STATIC | node:child_process
+  L8 | PKG | STATIC | node:path
+  L9 | PKG | STATIC | node:url
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | run | Local | - | 14-32 | 19 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L77 | name: 'M15 AI OpenAI secrets prod-required',
+  [SYNC_IO_OR_CPU_BLOCK] (13 hits):
+    L16 | const result = spawnSync(command, args, {
+    L54 | const src = readFileSync(
+    L69 | const src = readFileSync(
+    L79 | const src = readFileSync(join(root, 'services/ai-gen-service/src/config/env.config.ts'), 'utf8');
+    L85 | ok: readFileSync(join(root, 'docker-compose.yml'), 'utf8').includes('requirepass')
+    L90 | const df = readFileSync(join(root, 'services/api-gateway/Dockerfile'), 'utf8');
+    L101 | const services = readdirSync(join(root, 'services'), { withFileTypes: true })
+    L108 | const df = readFileSync(dfPath, 'utf8');
+    L119 | ok: readFileSync(join(root, 'services/ml-metrics-worker/Dockerfile'), 'utf8').includes(
+    L125 | ok: !readFileSync(
+    L132 | ok: readFileSync(join(root, 'services/ingestion-service/src/app.ts'), 'utf8').includes(
+    L138 | ok: readFileSync(join(root, 'services/ai-gen-service/src/routes/ai.routes.ts'), 'utf8').includes(
+    L144 | ok: readFileSync(
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  L23 | Identifier: INTERNAL_GATEWAY_TOKEN | Value: [REDACTED_LEN_26]

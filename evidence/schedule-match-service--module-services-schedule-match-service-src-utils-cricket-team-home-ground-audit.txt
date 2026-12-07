@@ -1,0 +1,56 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/utils/cricket-team-home-ground.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/utils/cricket-team-home-ground.ts | DORMANT_OR_EXTERNAL_CALLER | 56 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/utils/cricket-team-home-ground.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 56
+IMPORTS: relative=0 | package=0
+EXPORTS (3): line | kind | name
+  L16 | function | cricketTeamHomeGround
+  L42 | function | withCricketTeamHomeGround
+  L55 | const | cricketTeamHomeGroundSource
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Row | Local | - | 5-5 | 1 | - | -
+  ARROW_FN | record | Local | - | 6-6 | 1 | sync | -
+  ARROW_FN | text | Local | - | 7-14 | 8 | sync | -
+  FUNCTION | cricketTeamHomeGround | Public | - | 16-25 | 10 | sync | -
+  FUNCTION | representativeHomeGround | Local | - | 35-40 | 6 | sync | -
+  FUNCTION | withCricketTeamHomeGround | Public | - | 42-53 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 5, 42
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

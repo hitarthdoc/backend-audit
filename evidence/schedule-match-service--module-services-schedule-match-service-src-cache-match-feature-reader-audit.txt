@@ -1,0 +1,80 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/cache/match-feature.reader.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/cache/match-feature.reader.ts | DORMANT_OR_EXTERNAL_CALLER | 96 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/cache/match-feature.reader.ts:L2 (STATIC) -> ../config/redis.config (outside scanned batch)
+    services/schedule-match-service/src/cache/match-feature.reader.ts:L3 (STATIC) -> ../utils/logger (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/cache/match-feature.reader.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 96
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | @arena/s3-client
+  L2 | REL | STATIC | ../config/redis.config
+  L3 | REL | STATIC | ../utils/logger
+EXPORTS (6): line | kind | name
+  L5 | class | RedisUnavailableError
+  L12 | class | FeatureNotFoundError
+  L19 | class | FeatureCorruptError
+  L48 | function | getFeatureJson
+  L68 | function | getFirstFeatureJson
+  L78 | function | getFeatureListJson
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | RedisUnavailableError | Public | extends Error | 5-10 | 6 | - | -
+  CONSTRUCTOR | RedisUnavailableError.constructor | Public | - | 6-9 | 4 | sync | -
+  CLASS | FeatureNotFoundError | Public | extends Error | 12-17 | 6 | - | -
+  CONSTRUCTOR | FeatureNotFoundError.constructor | Public | - | 13-16 | 4 | sync | -
+  CLASS | FeatureCorruptError | Public | extends Error | 19-24 | 6 | - | -
+  CONSTRUCTOR | FeatureCorruptError.constructor | Public | - | 20-23 | 4 | sync | -
+  FUNCTION | assertRedisReady | Local | - | 29-41 | 13 | async | -
+  FUNCTION | isRedisUnavailable | Local | - | 43-46 | 4 | sync | -
+  FUNCTION | getFeatureJson | Public | - | 48-65 | 18 | async | -
+  FUNCTION | getFirstFeatureJson | Public | - | 68-76 | 9 | async | -
+  FUNCTION | getFeatureListJson | Public | - | 78-95 | 18 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (3 hits):
+    L1 | import { sourceCacheKey } from '@arena/s3-client';
+    L51 | const raw = await redisClient.get(sourceCacheKey(key));
+    L81 | const entries = await redisClient.lrange(sourceCacheKey(key), 0, -1);
+  [REDIS_OR_QUEUE] (5 hits):
+    L2 | import { awaitRedisReady, redisClient } from '../config/redis.config';
+    L30 | if (redisClient.status === 'ready') return;
+    L36 | { err: (err as Error).message, status: redisClient.status },
+    L51 | const raw = await redisClient.get(sourceCacheKey(key));
+    L81 | const entries = await redisClient.lrange(sourceCacheKey(key), 0, -1);
+  [JSON_PARSE_SITES] (2 hits):
+    L54 | return JSON.parse(raw) as T;
+    L84 | return entries.map((entry) => JSON.parse(entry) as T);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

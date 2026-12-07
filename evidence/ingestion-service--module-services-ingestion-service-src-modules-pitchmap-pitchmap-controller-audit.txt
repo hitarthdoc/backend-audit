@@ -1,0 +1,63 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/modules/pitchmap/pitchmap.controller.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/ingestion-service | API_ROUTER | services/ingestion-service/src/modules/pitchmap/pitchmap.controller.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/modules/pitchmap/pitchmap.controller.ts | API_ROUTER | 145 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/modules/pitchmap/pitchmap.controller.ts:L1 (STATIC) -> ../../services/opta/opta-code-maps.js (outside scanned batch)
+    services/ingestion-service/src/modules/pitchmap/pitchmap.controller.ts:L6 (STATIC) -> ../../services/delivery/delivery-store.service.js (outside scanned batch)
+    services/ingestion-service/src/modules/pitchmap/pitchmap.controller.ts:L7 (STATIC) -> ../../services/delivery/delivery.types.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/modules/pitchmap/pitchmap.controller.ts | deploy_unit: services/ingestion-service | unit_type: API_ROUTER | total lines: 145
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../../services/opta/opta-code-maps.js
+  L6 | REL | STATIC | ../../services/delivery/delivery-store.service.js
+  L7 | REL | STATIC | ../../services/delivery/delivery.types.js
+EXPORTS (2): line | kind | name
+  L86 | function | buildMatchPitchMapResponse
+  L126 | function | buildBowlerPitchMapResponse
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | computeOutcome | Local | - | 19-25 | 7 | sync | -
+  FUNCTION | computeStats | Local | - | 27-37 | 11 | sync | -
+  FUNCTION | toDelivery | Local | - | 39-54 | 16 | sync | -
+  FUNCTION | mapBowlerHand | Local | - | 56-60 | 5 | sync | -
+  FUNCTION | computeOvers | Local | - | 62-65 | 4 | sync | -
+  FUNCTION | toBowlerData | Local | - | 67-78 | 12 | sync | -
+  FUNCTION | buildMatchPitchMapResponse | Public | - | 86-120 | 35 | async | -
+  FUNCTION | buildBowlerPitchMapResponse | Public | - | 126-144 | 19 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (4): 70, 71, 105, 107
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L5 | } from '../../services/opta/opta-code-maps.js';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

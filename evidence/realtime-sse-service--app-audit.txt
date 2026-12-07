@@ -1,0 +1,133 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/realtime-sse-service/src/app.ts, services/realtime-sse-service/src/config/env.config.ts, services/realtime-sse-service/src/middleware/sse-edge-auth.ts
+Code files scanned (excluding tests): 3
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/realtime-sse-service | API_ROUTER | services/realtime-sse-service/src/app.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/realtime-sse-service/src/app.ts -> services/realtime-sse-service/src/middleware/sse-edge-auth.ts (L2, STATIC)
+    services/realtime-sse-service/src/middleware/sse-edge-auth.ts -> services/realtime-sse-service/src/config/env.config.ts (L4, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/realtime-sse-service/src/app.ts | API_ROUTER | 29 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/realtime-sse-service/src/app.ts:L3 (STATIC) -> ./routes/sse.routes (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/realtime-sse-service/src/app.ts | deploy_unit: services/realtime-sse-service | unit_type: API_ROUTER | total lines: 29
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ./middleware/sse-edge-auth
+  L3 | REL | STATIC | ./routes/sse.routes
+EXPORTS (1): line | kind | name
+  L28 | named-export | app
+EXTRACTED_HTTP_ROUTES (4): line | method | path | callee
+  L10 | GET | /health | app.get
+  L22 | USE | /api/v1/realtime | app.use
+  L25 | GET | /api/v1/matches/:matchId/opta/timeline/stream | app.get
+  L26 | GET | /api/v1/matches/:matchId/live | app.get
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (5 hits):
+    L10 | app.get('/health', (_req, res) => {
+    L19 | app.use(sseEdgeAuth);
+    L22 | app.use('/api/v1/realtime', sseRoutes);
+    L25 | app.get('/api/v1/matches/:matchId/opta/timeline/stream', connectMatchLiveSse);
+    L26 | app.get('/api/v1/matches/:matchId/live', connectMatchLiveSse);
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L25 | app.get('/api/v1/matches/:matchId/opta/timeline/stream', connectMatchLiveSse);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/realtime-sse-service/src/config/env.config.ts | deploy_unit: services/realtime-sse-service | unit_type: SERVICE_OR_UTIL | total lines: 61
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L60 | const | env
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L6 | const appEnv = process.env.APP_ENV || process.env.NODE_ENV || 'development';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/realtime-sse-service/src/middleware/sse-edge-auth.ts | deploy_unit: services/realtime-sse-service | unit_type: SERVICE_OR_UTIL | total lines: 139
+IMPORTS: relative=1 | package=3
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | express
+  L3 | PKG | STATIC | jose
+  L4 | REL | STATIC | ../config/env.config
+EXPORTS (1): line | kind | name
+  L103 | const | sseEdgeAuth
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | getRemoteJwks | Local | - | 8-13 | 6 | sync | -
+  ARROW_FN | safeEqual | Local | - | 15-20 | 6 | sync | -
+  ARROW_FN | b64urlToBuf | Local | - | 22-25 | 4 | sync | -
+  ARROW_FN | bufToB64url | Local | - | 27-28 | 2 | sync | -
+  ARROW_FN | verifyHs256Jwt | Local | - | 33-67 | 35 | sync | -
+  ARROW_FN | verifyDirectSseJwt | Local | - | 69-82 | 14 | async | -
+  ARROW_FN | extractBearerOrCookie | Local | - | 84-96 | 13 | sync | -
+  ARROW_FN | sseEdgeAuth | Public | - | 103-138 | 36 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [JSON_PARSE_SITES] (2 hits):
+    L38 | const header = JSON.parse(b64urlToBuf(headerB64).toString('utf8')) as { alg?: string };
+    L48 | const payload = JSON.parse(b64urlToBuf(payloadB64).toString('utf8')) as Record<string, unknown>;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

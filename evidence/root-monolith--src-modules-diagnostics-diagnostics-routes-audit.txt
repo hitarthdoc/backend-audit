@@ -1,0 +1,191 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/modules/diagnostics/diagnostics.routes.ts, src/config/logger.ts, src/modules/diagnostics/diagnostics.controller.ts, src/modules/diagnostics/diagnostics.service.ts, src/modules/diagnostics/diagnostics.validators.ts
+Code files scanned (excluding tests): 5
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  root-monolith | API_ROUTER | src/modules/diagnostics/diagnostics.controller.ts
+  root-monolith | API_ROUTER | src/modules/diagnostics/diagnostics.routes.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    src/modules/diagnostics/diagnostics.controller.ts -> src/modules/diagnostics/diagnostics.service.ts (L3, STATIC)
+    src/modules/diagnostics/diagnostics.controller.ts -> src/modules/diagnostics/diagnostics.validators.ts (L4, STATIC)
+    src/modules/diagnostics/diagnostics.routes.ts -> src/modules/diagnostics/diagnostics.controller.ts (L4, STATIC)
+    src/modules/diagnostics/diagnostics.service.ts -> src/config/logger.ts (L1, STATIC)
+    src/modules/diagnostics/diagnostics.service.ts -> src/modules/diagnostics/diagnostics.validators.ts (L2, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/modules/diagnostics/diagnostics.routes.ts | API_ROUTER | 23 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/config/logger.ts:L4 (STATIC) -> ./env (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/config/logger.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 29
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | pino
+  L2 | PKG | STATIC | pino
+  L4 | REL | STATIC | ./env
+EXPORTS (2): line | kind | name
+  L18 | const | logger
+  L24 | const | morganStream
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/diagnostics/diagnostics.controller.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 40
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ./diagnostics.service
+  L4 | REL | STATIC | ./diagnostics.validators
+EXPORTS (1): line | kind | name
+  L14 | const | submitCrashReport
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | clientIp | Local | - | 6-12 | 7 | sync | -
+  ARROW_FN | submitCrashReport | Public | - | 14-39 | 26 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L33 | return res.status(503).json({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/diagnostics/diagnostics.routes.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 23
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | express-rate-limit
+  L4 | REL | STATIC | ./diagnostics.controller
+EXPORTS (1): line | kind | name
+  L22 | const | diagnosticsRoutes
+EXTRACTED_HTTP_ROUTES (1): line | method | path | callee
+  L20 | POST | /crash | router.post
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (1 hits):
+    L20 | router.post('/crash', crashReportLimiter, submitCrashReport);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/diagnostics/diagnostics.service.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 149
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../../config/logger
+  L2 | REL | STATIC | ./diagnostics.validators
+EXPORTS (3): line | kind | name
+  L4 | const | isIgnoredCrashReport
+  L111 | const | buildCrashBrief
+  L131 | const | sendCrashReport
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | isIgnoredCrashReport | Public | - | 4-12 | 9 | sync | -
+  ARROW_FN | firstLine | Local | - | 14-18 | 5 | sync | -
+  ARROW_FN | appFrame | Local | - | 20-24 | 5 | sync | -
+  ARROW_FN | requestTarget | Local | - | 26-31 | 6 | sync | -
+  ARROW_FN | classify | Local | - | 33-56 | 24 | sync | -
+  ARROW_FN | causeAndFix | Local | - | 58-109 | 52 | sync | -
+  ARROW_FN | buildCrashBrief | Public | - | 111-129 | 19 | sync | -
+  ARROW_FN | sendCrashReport | Public | - | 131-148 | 18 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L115 | const file = appFrame(report.stackTrace) ?? target ?? 'No app file in the stack';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/diagnostics/diagnostics.validators.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 16
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (2): line | kind | name
+  L3 | const | crashReportSchema
+  L15 | type | CrashReportInput
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | CrashReportInput | Public | - | 15-15 | 1 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

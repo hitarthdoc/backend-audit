@@ -1,0 +1,342 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/modules/admin/upload/upload.routes.ts, src/config/env.ts, src/config/logger.ts, src/modules/admin/upload/upload.controller.ts, src/services/s3/client.ts, src/utils/api-error.ts, src/utils/async-handler.ts, src/utils/response.ts, src/utils/svg-optimizer.ts
+Code files scanned (excluding tests): 9
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  root-monolith | API_ROUTER | src/modules/admin/upload/upload.controller.ts
+  root-monolith | API_ROUTER | src/modules/admin/upload/upload.routes.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    src/config/logger.ts -> src/config/env.ts (L4, STATIC)
+    src/modules/admin/upload/upload.controller.ts -> src/utils/api-error.ts (L3, STATIC)
+    src/modules/admin/upload/upload.controller.ts -> src/utils/response.ts (L4, STATIC)
+    src/modules/admin/upload/upload.controller.ts -> src/services/s3/client.ts (L5, STATIC)
+    src/modules/admin/upload/upload.controller.ts -> src/utils/svg-optimizer.ts (L6, STATIC)
+    src/modules/admin/upload/upload.routes.ts -> src/utils/api-error.ts (L5, STATIC)
+    src/modules/admin/upload/upload.routes.ts -> src/utils/async-handler.ts (L6, STATIC)
+    src/modules/admin/upload/upload.routes.ts -> src/modules/admin/upload/upload.controller.ts (L7, STATIC)
+    src/modules/admin/upload/upload.routes.ts -> src/utils/svg-optimizer.ts (L8, STATIC)
+    src/services/s3/client.ts -> src/config/env.ts (L5, STATIC)
+    src/services/s3/client.ts -> src/config/logger.ts (L6, STATIC)
+    src/services/s3/client.ts -> src/utils/api-error.ts (L7, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/modules/admin/upload/upload.routes.ts | API_ROUTER | 122 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/config/env.ts:L4 (STATIC) -> ./mail-from (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/config/env.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 98
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+  L4 | REL | STATIC | ./mail-from
+EXPORTS (2): line | kind | name
+  L96 | const | env
+  L97 | const | corsOrigins
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (1 hits):
+    L34 | OPTA_WEBHOOK_SECRET: z.string().optional(),
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L48 | DATA_PROVIDER: z.enum(['sportradar', 'opta']).default('sportradar'),
+    L59 | OPTA_RAW_ARCHIVE_PREFIX: z.string().default('opta-raw'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/config/logger.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 29
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | pino
+  L2 | PKG | STATIC | pino
+  L4 | REL | STATIC | ./env
+EXPORTS (2): line | kind | name
+  L18 | const | logger
+  L24 | const | morganStream
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/upload/upload.controller.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 25
+IMPORTS: relative=4 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ../../../utils/api-error
+  L4 | REL | STATIC | ../../../utils/response
+  L5 | REL | STATIC | ../../../services/s3/client
+  L6 | REL | STATIC | ../../../utils/svg-optimizer
+EXPORTS (2): line | kind | name
+  L8 | class | AdminUploadController
+  L24 | const | adminUploadController
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | AdminUploadController | Public | - | 8-22 | 15 | - | -
+  METHOD | AdminUploadController.uploadFile | Public | - | 9-21 | 13 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/upload/upload.routes.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 122
+IMPORTS: relative=4 | package=3
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | multer
+  L3 | PKG | STATIC | express
+  L5 | REL | STATIC | ../../../utils/api-error
+  L6 | REL | STATIC | ../../../utils/async-handler
+  L7 | REL | STATIC | ./upload.controller
+  L8 | REL | STATIC | ../../../utils/svg-optimizer
+EXPORTS (1): line | kind | name
+  L121 | const | adminUploadRoutes
+EXTRACTED_HTTP_ROUTES (2): line | method | path | callee
+  L98 | POST | / | router.post
+  L100 | POST | /preview-svg | router.post
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | handleUpload | Local | - | 22-32 | 11 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L100-119 | 20 | sync | router.post('/preview-svg')
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (2 hits):
+    L98 | router.post('/', handleUpload, asyncHandler(adminUploadController.uploadFile));
+    L100 | router.post('/preview-svg', handleUpload, (req, res) => {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/s3/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 104
+IMPORTS: relative=3 | package=3
+  L1 | PKG | STATIC | @aws-sdk/client-s3
+  L2 | PKG | STATIC | @aws-sdk/s3-request-presigner
+  L3 | PKG | STATIC | crypto
+  L5 | REL | STATIC | ../../config/env
+  L6 | REL | STATIC | ../../config/logger
+  L7 | REL | STATIC | ../../utils/api-error
+EXPORTS (5): line | kind | name
+  L13 | function | uploadFile
+  L48 | function | uploadBuffer
+  L66 | function | uploadContent
+  L82 | function | generatePresignedUploadUrl
+  L97 | function | deleteFile
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | uploadFile | Public | - | 13-46 | 34 | async | -
+  FUNCTION | uploadBuffer | Public | - | 48-64 | 17 | async | -
+  FUNCTION | uploadContent | Public | - | 66-80 | 15 | async | -
+  FUNCTION | generatePresignedUploadUrl | Public | - | 82-95 | 14 | async | -
+  FUNCTION | deleteFile | Public | - | 97-103 | 7 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (7 hits):
+    L1 | import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+    L9 | const s3 = new S3Client({
+    L22 | new PutObjectCommand({
+    L54 | new PutObjectCommand({
+    L72 | new PutObjectCommand({
+    L87 | const command = new PutObjectCommand({
+    L99 | await s3.send(new DeleteObjectCommand({ Bucket: env.S3_BUCKET, Key: key }));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/api-error.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 33
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | class | ApiError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | ApiError | Public | extends Error | 1-13 | 13 | - | -
+  CONSTRUCTOR | ApiError.constructor | Public | - | 6-12 | 7 | sync | -
+  FUNCTION | statusCodeToErrorCode | Local | - | 15-32 | 18 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/async-handler.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 8
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (1): line | kind | name
+  L3 | const | asyncHandler
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | asyncHandler | Public | - | 3-7 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/response.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 33
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (2): line | kind | name
+  L14 | const | sendSuccess
+  L24 | const | sendError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | SuccessOptions | Local | - | 3-7 | 5 | - | -
+  INTERFACE | ErrorOptions | Local | - | 9-12 | 4 | - | -
+  ARROW_FN | sendSuccess | Public | - | 14-22 | 9 | sync | -
+  ARROW_FN | sendError | Public | - | 24-32 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/svg-optimizer.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 15
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | svgo
+EXPORTS (1): line | kind | name
+  L3 | function | optimizeSvgBuffer
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | optimizeSvgBuffer | Public | - | 3-14 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

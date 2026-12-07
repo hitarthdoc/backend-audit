@@ -1,0 +1,64 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/modules/schedule/match-status-text/index.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/modules/schedule/match-status-text/index.ts | DORMANT_OR_EXTERNAL_CALLER | 24 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/modules/schedule/match-status-text/index.ts:L1 (STATIC) -> ./opta (outside scanned batch)
+    src/modules/schedule/match-status-text/index.ts:L2 (STATIC) -> ./sportradar (outside scanned batch)
+    src/modules/schedule/match-status-text/index.ts:L3 (STATIC) -> ./shared (outside scanned batch)
+    src/modules/schedule/match-status-text/index.ts:L5 (RE_EXPORT) -> ./shared (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/modules/schedule/match-status-text/index.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 24
+IMPORTS: relative=4 | package=0
+  L1 | REL | STATIC | ./opta
+  L2 | REL | STATIC | ./sportradar
+  L3 | REL | STATIC | ./shared
+  L5 | REL | RE_EXPORT | ./shared
+EXPORTS (4): line | kind | name
+  L5 | re-export | ./shared
+  L6 | named-export | computeOptaMatchStatusText
+  L6 | named-export | computeSportradarMatchStatusText
+  L13 | function | getMatchStatusText
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | getMatchStatusText | Public | - | 13-23 | 11 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (5 hits):
+    L1 | import { computeMatchStatusText as computeOptaMatchStatusText } from './opta';
+    L2 | import { computeMatchStatusText as computeSportradarMatchStatusText } from './sportradar';
+    L14 | provider: 'sportradar' | 'opta'
+    L17 | case 'opta':
+    L19 | case 'sportradar':
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,84 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/index.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/index.ts | DORMANT_OR_EXTERNAL_CALLER | 36 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/index.ts:L1 (STATIC) -> ./services/football-home-schedule.service (outside scanned batch)
+    services/football-service/src/index.ts:L2 (STATIC) -> ./services/match-calendar.service (outside scanned batch)
+    services/football-service/src/index.ts:L3 (STATIC) -> ./services/football-results-scraper (outside scanned batch)
+    services/football-service/src/index.ts:L5 (STATIC) -> ./config/redis.config (outside scanned batch)
+    services/football-service/src/index.ts:L6 (STATIC) -> ./app (outside scanned batch)
+    services/football-service/src/index.ts:L7 (STATIC) -> ./config/env.config (outside scanned batch)
+    services/football-service/src/index.ts:L8 (STATIC) -> ./services/football-read-view-warmup.service (outside scanned batch)
+    services/football-service/src/index.ts:L9 (STATIC) -> ./services/football-home-warmup.service (outside scanned batch)
+    services/football-service/src/index.ts:L10 (STATIC) -> ./services/football-metrics-warmer.service (outside scanned batch)
+    services/football-service/src/index.ts:L11 (STATIC) -> ./services/live-f24-s3-poller.service (outside scanned batch)
+    services/football-service/src/index.ts:L12 (STATIC) -> ./services/replay-backfill-worker (outside scanned batch)
+    services/football-service/src/index.ts:L13 (STATIC) -> ./utils/logger (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/index.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 36
+IMPORTS: relative=12 | package=1
+  L1 | REL | STATIC | ./services/football-home-schedule.service
+  L2 | REL | STATIC | ./services/match-calendar.service
+  L3 | REL | STATIC | ./services/football-results-scraper
+  L4 | PKG | STATIC | @arena/s3-client
+  L5 | REL | STATIC | ./config/redis.config
+  L6 | REL | STATIC | ./app
+  L7 | REL | STATIC | ./config/env.config
+  L8 | REL | STATIC | ./services/football-read-view-warmup.service
+  L9 | REL | STATIC | ./services/football-home-warmup.service
+  L10 | REL | STATIC | ./services/football-metrics-warmer.service
+  L11 | REL | STATIC | ./services/live-f24-s3-poller.service
+  L12 | REL | STATIC | ./services/replay-backfill-worker
+  L13 | REL | STATIC | ./utils/logger
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | overlayLog | Local | - | 15-16 | 2 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L22 | new Promise<void>((resolve) => setTimeout(resolve, 30_000).unref()),
+  [S3_STORAGE] (2 hits):
+    L4 | import { retainLoadedS3Caches, s3OnlySource, syncPublishedCatalogOverlay, watchPublishedCatalogOverl
+    L26 | if (s3OnlySource()) void awaitRedisReady(15000).then(() => retainLoadedS3Caches(redisClient)).then(r
+  [REDIS_OR_QUEUE] (2 hits):
+    L5 | import { redisClient, awaitRedisReady } from './config/redis.config';
+    L26 | if (s3OnlySource()) void awaitRedisReady(15000).then(() => retainLoadedS3Caches(redisClient)).then(r
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L11 | import { liveF24S3PollerService } from './services/live-f24-s3-poller.service';
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L26 | if (s3OnlySource()) void awaitRedisReady(15000).then(() => retainLoadedS3Caches(redisClient)).then(r
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

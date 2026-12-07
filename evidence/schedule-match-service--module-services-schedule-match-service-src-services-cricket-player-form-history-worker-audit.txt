@@ -1,0 +1,72 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/services/cricket-player-form-history-worker.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/schedule-match-service | CRON_WORKER | services/schedule-match-service/src/services/cricket-player-form-history-worker.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/services/cricket-player-form-history-worker.ts | CRON_WORKER | 57 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/services/cricket-player-form-history-worker.ts:L3 (STATIC) -> ./cricket-player-form-history (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/services/cricket-player-form-history-worker.ts | deploy_unit: services/schedule-match-service | unit_type: CRON_WORKER | total lines: 57
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | @arena/s3-client
+  L3 | REL | STATIC | ./cricket-player-form-history
+EXPORTS (3): line | kind | name
+  L4 | const | playerFormHistoryScope
+  L5 | class | PlayerFormHistoryWorker
+  L53 | function | readHistoricalPlayerForm
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | playerFormHistoryScope | Public | - | 4-4 | 1 | sync | -
+  CLASS | PlayerFormHistoryWorker | Public | - | 5-52 | 48 | - | -
+  METHOD | PlayerFormHistoryWorker.isPending | Public | - | 11-11 | 1 | sync | -
+  CONSTRUCTOR | PlayerFormHistoryWorker.constructor | Public | - | 12-12 | 1 | sync | -
+  METHOD | PlayerFormHistoryWorker.enqueue | Public | - | 13-18 | 6 | sync | -
+  METHOD | PlayerFormHistoryWorker.drain | Private | - | 19-51 | 33 | async | -
+  FUNCTION | readHistoricalPlayerForm | Public | - | 53-56 | 4 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (4): line | kind | scope | owner
+  L6 | new Map() | class-field | PlayerFormHistoryWorker.queue
+  L8 | new Map() | class-field | PlayerFormHistoryWorker.retryAt
+  L9 | new Map() | class-field | PlayerFormHistoryWorker.scheduled
+  L10 | new Map() | class-field | PlayerFormHistoryWorker.failures
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (6): 6, 13, 30, 31, 53, 54
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (3): 26, 46, 47
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L48 | if(again && this.scheduled.size<32){const timer=setTimeout(()=>{this.scheduled.delete(id);this.enque
+  [S3_STORAGE] (3 hits):
+    L2 | import {S3JsonObjectStore,sourceCacheKey,withBackgroundRead,prepareSharedMetricsCharts,readSharedMet
+    L25 | const revision=sourceCacheKey('cricket:player-form-history:v3');
+    L26 | const store=new S3JsonObjectStore(process.env.S3_PROCESSED_CACHE_BUCKET!,
+  [PAYLOAD_BRANCH] (3 hits):
+    L11 | isPending(id:string):boolean{return this.active===id||this.queue.has(id)||this.scheduled.has(id);}
+    L14 | if(!process.env.S3_PROCESSED_CACHE_BUCKET || process.env.S3_TIERED_CACHE_ENABLED!=='true' ||
+    L15 | this.active===context.id || this.queue.has(context.id) || this.scheduled.has(context.id) || this.que
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

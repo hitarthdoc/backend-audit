@@ -1,0 +1,104 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/scripts/transform-sdapi-to-opta-archive.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/scripts/transform-sdapi-to-opta-archive.ts | DORMANT_OR_EXTERNAL_CALLER | 413 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/scripts/transform-sdapi-to-opta-archive.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 413 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=4
+  L1 | PKG | STATIC | @aws-sdk/client-s3
+  L2 | PKG | STATIC | node:fs
+  L3 | PKG | STATIC | node:path
+  L4 | PKG | STATIC | node:url
+EXPORTS (3): line | kind | name
+  L38 | function | getOptaNumericCompId
+  L59 | function | transformSdapiToOptaPushXml
+  L193 | function | processFixture
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | escapeXml | Local | - | 9-17 | 9 | sync | -
+  FUNCTION | getJson | Local | - | 19-27 | 9 | async | -
+  FUNCTION | uploadXml | Local | - | 29-36 | 8 | async | -
+  FUNCTION | getOptaNumericCompId | Public | - | 38-57 | 20 | sync | -
+  FUNCTION | transformSdapiToOptaPushXml | Public | - | 59-191 | 133 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | processFixture | Public | - | 193-271 | 79 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | main | Local | - | 273-404 | 132 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/scripts/transform-sdapi-to-opta-archive.ts (413 LOC)
+  FAT_FUNCTION_CANDIDATE: transformSdapiToOptaPushXml (L59-191, 133 LOC)
+  FAT_FUNCTION_CANDIDATE: processFixture (L193-271, 79 LOC)
+  FAT_FUNCTION_CANDIDATE: main (L273-404, 132 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (19): 9, 19, 23, 64, 65, 66, 67, 72, 73, 82, 83, 214, 215, 216, 217, 228, 229, 378, 385
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 22
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (6 hits):
+    L1 | import { S3Client, GetObjectCommand, PutObjectCommand, ListObjectsV2Command, HeadObjectCommand } fro
+    L7 | const s3 = new S3Client({ region: 'ap-south-1' });
+    L21 | const res = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: key }));
+    L30 | await s3.send(new PutObjectCommand({
+    L283 | const res = await s3.send(new ListObjectsV2Command({
+    L320 | const res = await s3.send(new ListObjectsV2Command({
+  [VENDOR_OPTA_SDAPI] (25 hits):
+    L64 | ma1: any;
+    L65 | ma2: any;
+    L69 | const { fixtureId, compNumericId, compName, season, ma1, ma2, me, ma8 } = options;
+    L70 | const matchInfo = ma1.matchInfo;
+    L81 | const lineUps = ma2.liveData?.lineUp || [];
+    L87 | const matchDetails = ma2.liveData?.matchDetails || {};
+    L93 | let f24Xml = `<!-- production module: feed:soccer:f24 -->\n<Games>\n  <Game id="${fixtureId}" game_i
+    L110 | let f50Xml = `<!-- production module: Opta::Feed::XML::Soccer::F50 -->\n<Live>\n  <Game id="${fixtur
+    L129 | let f9Xml = `<!-- production module: Opta::Feed::XML::Soccer::F9 -->\n<SoccerFeed>\n  <SoccerDocumen
+    L183 | f13Xml = `<!-- production module: Opta::Feed::XML::Soccer::F13 -->\n<Commentary game_id="${fixtureId
+    L201 | const [ma1, ma2, me, ma8] = await Promise.all([
+    L208 | if (!ma1 || !ma2 || !me) {
+    L213 | const lineUps = ma2.liveData?.lineUp || [];
+    L214 | const homeContestantId = ma1.matchInfo.contestant?.find((c: any) => c.position === 'home')?.id;
+    L215 | const awayContestantId = ma1.matchInfo.contestant?.find((c: any) => c.position === 'away')?.id;
+    ... (+10 more)
+  [SYNC_IO_OR_CPU_BLOCK] (2 hits):
+    L399 | if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+    L400 | fs.writeFileSync(
+  [JSON_PARSE_SITES] (1 hits):
+    L22 | return JSON.parse(await res.Body!.transformToString());
+  [PAYLOAD_BRANCH] (11 hits):
+    L46 | if (norm.includes('primera div') || norm.includes('laliga') || norm.includes('la liga')) return '23'
+    L79 | const venue = matchInfo.venue?.shortName || matchInfo.venue?.longName || 'Stadium';
+    L95 | f24Xml += `    <Event id="${ev.id}" type_id="${ev.typeId}" period_id="${ev.periodId}" min="${ev.time
+    L120 | f50Xml += `        <Player id="${p.playerId}" shirt_num="${p.shirtNumber || 0}" position="${escapeXm
+    L121 | f50Xml += `          <Name><known_name>${escapeXml(p.matchName || `${p.firstName || ''} ${p.lastName
+    L140 | f9Xml += `        <PersonName><Known>${escapeXml(p.matchName || '')}</Known><First>${escapeXml(p.fir
+    L159 | f9Xml += `          <MatchPlayer PlayerRef="p${p.playerId}" ShirtNumber="${p.shirtNumber || 0}" Posi
+    L181 | const comments = ma8?.messages || ma8?.liveData?.commentary || ma8?.liveData?.message;
+    L185 | f13Xml += `  <message id="${c.id || ''}" minute="${c.minute ?? 0}" second="${c.second ?? 0}" type="$
+    L208 | if (!ma1 || !ma2 || !me) {
+    L218 | const totalPlayers = (homeLineUp?.player?.length ?? 0) + (awayLineUp?.player?.length ?? 0);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,69 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/server.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/server.ts | DORMANT_OR_EXTERNAL_CALLER | 156 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/server.ts:L4 (STATIC) -> ./app (outside scanned batch)
+    src/server.ts:L5 (STATIC) -> ./config/env (outside scanned batch)
+    src/server.ts:L6 (STATIC) -> ./config/logger (outside scanned batch)
+    src/server.ts:L7 (STATIC) -> ./services/redis/client (outside scanned batch)
+    src/server.ts:L8 (STATIC) -> ./services/redis/subscriber (outside scanned batch)
+    src/server.ts:L9 (STATIC) -> ./services/notifications/worker (outside scanned batch)
+    src/server.ts:L10 (STATIC) -> ./services/sse/manager (outside scanned batch)
+    src/server.ts:L11 (STATIC) -> ./modules/matches/cricketTimeline (outside scanned batch)
+    src/server.ts:L12 (STATIC) -> ./modules/schedule/sport-event-status.enums (outside scanned batch)
+    src/server.ts:L13 (STATIC) -> ./modules/players/services/impact-metrics.service (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/server.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 156
+IMPORTS: relative=10 | package=1
+  L2 | PKG | STATIC | node:http
+  L4 | REL | STATIC | ./app
+  L5 | REL | STATIC | ./config/env
+  L6 | REL | STATIC | ./config/logger
+  L7 | REL | STATIC | ./services/redis/client
+  L8 | REL | STATIC | ./services/redis/subscriber
+  L9 | REL | STATIC | ./services/notifications/worker
+  L10 | REL | STATIC | ./services/sse/manager
+  L11 | REL | STATIC | ./modules/matches/cricketTimeline
+  L12 | REL | STATIC | ./modules/schedule/sport-event-status.enums
+  L13 | REL | STATIC | ./modules/players/services/impact-metrics.service
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | shutdown | Local | - | 133-152 | 20 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L17 | new Set() | module-top-level | TERMINAL_MATCH_STATUSES
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (4): 27, 69, 92, 105
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,72 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/live-push-service/src/worker.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/live-push-service | CRON_WORKER | services/live-push-service/src/worker.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/live-push-service/src/worker.ts | CRON_WORKER | 176 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/live-push-service/src/worker.ts:L2 (STATIC) -> ./config (outside scanned batch)
+    services/live-push-service/src/worker.ts:L3 (STATIC) -> ./infra (outside scanned batch)
+    services/live-push-service/src/worker.ts:L4 (STATIC) -> ./payload (outside scanned batch)
+    services/live-push-service/src/worker.ts:L5 (STATIC) -> ./providers (outside scanned batch)
+    services/live-push-service/src/worker.ts:L6 (STATIC) -> ./queue (outside scanned batch)
+    services/live-push-service/src/worker.ts:L7 (STATIC) -> ./repository (outside scanned batch)
+    services/live-push-service/src/worker.ts:L8 (STATIC) -> ./schemas (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/live-push-service/src/worker.ts | deploy_unit: services/live-push-service | unit_type: CRON_WORKER | total lines: 176
+IMPORTS: relative=7 | package=1
+  L1 | PKG | STATIC | node:crypto
+  L2 | REL | STATIC | ./config
+  L3 | REL | STATIC | ./infra
+  L4 | REL | STATIC | ./payload
+  L5 | REL | STATIC | ./providers
+  L6 | REL | STATIC | ./queue
+  L7 | REL | STATIC | ./repository
+  L8 | REL | STATIC | ./schemas
+EXPORTS (2): line | kind | name
+  L44 | class | LivePushWorker
+  L175 | const | livePushWorker
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | keyPart | Local | - | 10-10 | 1 | sync | -
+  CLASS | LivePushWorker | Public | - | 44-173 | 130 | - | -
+  CONSTRUCTOR | LivePushWorker.constructor | Public | - | 48-63 | 16 | sync | -
+  METHOD | LivePushWorker.start | Public | - | 65-73 | 9 | async | -
+  METHOD | LivePushWorker.consume | Private | - | 75-105 | 31 | async | -
+  METHOD | LivePushWorker.deliverLatest | Private | - | 107-165 | 59 | async | -
+  METHOD | LivePushWorker.stop | Public | - | 167-172 | 6 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [JSON_PARSE_SITES] (2 hits):
+    L78 | event = liveEventSchema.parse(JSON.parse(raw));
+    L110 | const event = liveEventSchema.parse(JSON.parse(raw));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

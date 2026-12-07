@@ -1,0 +1,57 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/football-player-enrichment.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/football-player-enrichment.service.ts | DORMANT_OR_EXTERNAL_CALLER | 138 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/football-player-enrichment.service.ts:L1 (STATIC) -> ./football-player-metrics-format (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/football-player-enrichment.service.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 138
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./football-player-metrics-format
+EXPORTS (3): line | kind | name
+  L6 | type | FootballEnrichmentMetricKey
+  L14 | type | FootballPlayerEnrichmentFact
+  L35 | function | applyFootballPlayerEnrichment
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | FootballEnrichmentMetricKey | Public | - | 6-12 | 7 | - | -
+  TYPE | FootballPlayerEnrichmentFact | Public | - | 14-21 | 8 | - | -
+  FUNCTION | factValue | Local | - | 23-28 | 6 | sync | -
+  FUNCTION | sourceOf | Local | - | 30-33 | 4 | sync | -
+  FUNCTION | applyFootballPlayerEnrichment | Public | - | 35-137 | 103 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: applyFootballPlayerEnrichment (L35-137, 103 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (8): 56, 62, 84, 84, 89, 90, 93, 105
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L105 | const pressureFact = latest.get('pressures') ?? latest.get('successfulPressures') ?? latest.get('pre
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

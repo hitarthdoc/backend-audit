@@ -1,0 +1,60 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/replay-backfill-worker.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/football-service | CRON_WORKER | services/football-service/src/services/replay-backfill-worker.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/replay-backfill-worker.ts | CRON_WORKER | 32 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/replay-backfill-worker.ts:L2 (STATIC) -> ../utils/logger (outside scanned batch)
+    services/football-service/src/services/replay-backfill-worker.ts:L27 (DYNAMIC) -> ./opta-archive-gev.service (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/replay-backfill-worker.ts | deploy_unit: services/football-service | unit_type: CRON_WORKER | total lines: 32
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | node:child_process
+  L2 | REL | STATIC | ../utils/logger
+  L27 | REL | DYNAMIC | ./opta-archive-gev.service
+EXPORTS (2): line | kind | name
+  L7 | function | replayBackfillEnabled
+  L10 | function | startReplayBackfillWorker
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | replayBackfillEnabled | Public | - | 7-9 | 3 | sync | -
+  FUNCTION | startReplayBackfillWorker | Public | - | 10-25 | 16 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L23 | if (code !== 0 && attempts < 3) setTimeout(startReplayBackfillWorker, 60_000).unref();
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L27 | void import('./opta-archive-gev.service')
+  [PAYLOAD_BRANCH] (1 hits):
+    L11 | if (!replayBackfillEnabled() || worker || !__filename.endsWith('.js')) return;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

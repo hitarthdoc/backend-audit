@@ -1,0 +1,58 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/services/cricket-team-card-sample.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/services/cricket-team-card-sample.ts | DORMANT_OR_EXTERNAL_CALLER | 42 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/services/cricket-team-card-sample.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 42
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L6 | function | repairCricketTeamCardSample
+  L37 | function | cricketTeamCardSampleNeedsRepair
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Row | Local | - | 1-1 | 1 | - | -
+  ARROW_FN | id | Local | - | 2-2 | 1 | sync | -
+  ARROW_FN | present | Local | - | 3-3 | 1 | sync | -
+  FUNCTION | repairCricketTeamCardSample | Public | - | 6-33 | 28 | sync | -
+  FUNCTION | cricketTeamCardSampleNeedsRepair | Public | - | 37-41 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 1
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 13
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L2 | const id=(row:Row)=>String(row.id||row.playerId||'').replace(/^urn:perform:opta:(?:person|player):/i
+  [PAYLOAD_BRANCH] (2 hits):
+    L2 | const id=(row:Row)=>String(row.id||row.playerId||'').replace(/^urn:perform:opta:(?:person|player):/i
+    L25 | const stats={...present(sample?.providerStats||{}),...present(row.providerStats||{})};
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

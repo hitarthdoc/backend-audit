@@ -1,0 +1,71 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-engine/dispatcher.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-engine/dispatcher.ts | DORMANT_OR_EXTERNAL_CALLER | 244 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/gev-engine/dispatcher.ts:L7 (STATIC) -> ./vector (outside scanned batch)
+    services/football-service/src/services/gev-engine/dispatcher.ts:L8 (STATIC) -> ./kinematics (outside scanned batch)
+    services/football-service/src/services/gev-engine/dispatcher.ts:L13 (STATIC) -> ./parser (outside scanned batch)
+    services/football-service/src/services/gev-engine/dispatcher.ts:L14 (STATIC) -> ./agent (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-engine/dispatcher.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 244
+IMPORTS: relative=4 | package=0
+  L7 | REL | STATIC | ./vector
+  L8 | REL | STATIC | ./kinematics
+  L13 | REL | STATIC | ./parser
+  L14 | REL | STATIC | ./agent
+EXPORTS (3): line | kind | name
+  L16 | type | DispatchedAction
+  L34 | type | BallSpotExpected
+  L38 | class | LookaheadDispatcher
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | DispatchedAction | Public | - | 16-31 | 16 | - | -
+  TYPE | BallSpotExpected | Public | - | 34-34 | 1 | - | -
+  CLASS | LookaheadDispatcher | Public | - | 38-243 | 206 | - | -
+  CONSTRUCTOR | LookaheadDispatcher.constructor | Public | - | 48-51 | 4 | sync | -
+  METHOD | LookaheadDispatcher.events | Public | - | 53-55 | 3 | sync | -
+  METHOD | LookaheadDispatcher.peekNext | Public | - | 57-59 | 3 | sync | -
+  METHOD | LookaheadDispatcher.cursor | Public | - | 61-63 | 3 | sync | -
+  METHOD | LookaheadDispatcher.isFinished | Public | - | 65-67 | 3 | sync | -
+  METHOD | LookaheadDispatcher.anticipate | Private | - | 69-91 | 23 | sync | -
+  METHOD | LookaheadDispatcher.pickReceiver | Private | - | 94-109 | 16 | sync | -
+  METHOD | LookaheadDispatcher.routeReceiver | Private | - | 111-116 | 6 | sync | -
+  METHOD | LookaheadDispatcher.tick | Public | - | 119-228 | 110 | sync | FAT_FUNCTION_CANDIDATE
+  METHOD | LookaheadDispatcher.eventIsReady | Private | - | 231-242 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: LookaheadDispatcher.tick (L119-228, 110 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L45 | new Map() | class-field | LookaheadDispatcher.receiverOf
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L103 | if (a.teamId !== event.teamId || a.id === event.playerId || a.role === 'goalkeeper') continue;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,161 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/contracts/capture-staging-contracts.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/contracts/capture-staging-contracts.ts | DORMANT_OR_EXTERNAL_CALLER | 1227 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/contracts/capture-staging-contracts.ts | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 1227 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=3
+  L3 | PKG | STATIC | node:crypto
+  L4 | PKG | STATIC | node:fs
+  L5 | PKG | STATIC | node:path
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | JsonValue | Local | - | 104-104 | 1 | - | -
+  TYPE | StringFormat | Local | - | 105-105 | 1 | - | -
+  INTERFACE | FixtureResponse | Local | - | 107-112 | 6 | - | -
+  INTERFACE | ArrayPolicy | Local | - | 114-118 | 5 | - | -
+  INTERFACE | EndpointConfig | Local | - | 120-135 | 16 | - | -
+  INTERFACE | CaptureManifest | Local | - | 137-143 | 7 | - | -
+  TYPE | Schema | Local | - | 145-151 | 7 | - | -
+  INTERFACE | ContractEndpoint | Local | - | 153-164 | 12 | - | -
+  INTERFACE | ExpectedValuePolicy | Local | - | 166-170 | 5 | - | -
+  INTERFACE | EndpointPolicy | Local | - | 172-178 | 7 | - | -
+  INTERFACE | ContractArtifact | Local | - | 180-188 | 9 | - | -
+  INTERFACE | ResponseSample | Local | - | 190-195 | 6 | - | -
+  FUNCTION | fail | Local | - | 197-199 | 3 | sync | -
+  FUNCTION | parseArgs | Local | - | 201-217 | 17 | sync | -
+  FUNCTION | readJsonFile | Local | - | 219-235 | 17 | sync | -
+  FUNCTION | compareCodeUnits | Local | - | 237-239 | 3 | sync | -
+  FUNCTION | stableStringify | Local | - | 241-246 | 6 | sync | -
+  FUNCTION | sha256 | Local | - | 248-250 | 3 | sync | -
+  FUNCTION | assertPlainObject | Local | - | 252-254 | 3 | sync | -
+  FUNCTION | assertJsonPath | Local | - | 256-260 | 5 | sync | -
+  FUNCTION | assertSafePolicyJsonPath | Local | - | 262-266 | 5 | sync | -
+  FUNCTION | assertUniqueStrings | Local | - | 268-270 | 3 | sync | -
+  FUNCTION | assertSafeExpectedValue | Local | - | 272-278 | 7 | sync | -
+  FUNCTION | validateManifest | Local | - | 280-395 | 116 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | getPathMatches | Local | - | 397-419 | 23 | sync | -
+  FUNCTION | pathMatches | Local | - | 421-426 | 6 | sync | -
+  FUNCTION | validateArenaIdentifiers | Local | - | 428-449 | 22 | sync | -
+  FUNCTION | comparableValue | Local | - | 451-453 | 3 | sync | -
+  FUNCTION | validateArrays | Local | - | 455-489 | 35 | sync | -
+  FUNCTION | stringFormat | Local | - | 491-497 | 7 | sync | -
+  FUNCTION | normalizeSchema | Local | - | 499-530 | 32 | sync | -
+  FUNCTION | expectedValueSchema | Local | - | 532-537 | 6 | sync | -
+  FUNCTION | sortedPolicyPaths | Local | - | 539-541 | 3 | sync | -
+  FUNCTION | createEndpointPolicy | Local | - | 543-563 | 21 | sync | -
+  FUNCTION | normalizeContentType | Local | - | 565-581 | 17 | sync | -
+  FUNCTION | parseJsonSample | Local | - | 583-591 | 9 | sync | -
+  CLASS | FirstDataEventParser | Local | - | 593-661 | 69 | - | -
+  CONSTRUCTOR | FirstDataEventParser.constructor | Public | - | 603-605 | 3 | sync | -
+  METHOD | FirstDataEventParser.feed | Public | - | 607-635 | 29 | sync | -
+  METHOD | FirstDataEventParser.consumeLine | Private | - | 637-660 | 24 | sync | -
+  FUNCTION | parseSse | Local | - | 663-666 | 4 | sync | -
+  FUNCTION | normalizeSample | Local | - | 668-694 | 27 | sync | -
+  FUNCTION | fixtureSample | Local | - | 696-704 | 9 | sync | -
+  FUNCTION | substitutePath | Local | - | 706-712 | 7 | sync | -
+  FUNCTION | assertSafeEndpointPath | Local | - | 714-719 | 6 | sync | -
+  FUNCTION | resolveSameOriginEndpointUrl | Local | - | 721-729 | 9 | sync | -
+  FUNCTION | validateLiveConfig | Local | - | 731-755 | 25 | sync | -
+  FUNCTION | readBoundedBody | Local | - | 757-807 | 51 | async | -
+  FUNCTION | liveSample | Local | - | 809-856 | 48 | async | -
+  FUNCTION | createArtifact | Local | - | 858-864 | 7 | sync | -
+  FUNCTION | assertExactKeys | Local | - | 866-870 | 5 | sync | -
+  FUNCTION | assertAllowedKeys | Local | - | 872-875 | 4 | sync | -
+  FUNCTION | canonicalCredentialKey | Local | - | 877-879 | 3 | sync | -
+  FUNCTION | credentialKeyTokens | Local | - | 881-888 | 8 | sync | -
+  FUNCTION | isCredentialKey | Local | - | 890-903 | 14 | sync | -
+  FUNCTION | validateSchema | Local | - | 905-941 | 37 | sync | -
+  FUNCTION | validateEndpointPolicy | Local | - | 943-993 | 51 | sync | -
+  FUNCTION | validateRequiredEndpointCollection | Local | - | 995-1011 | 17 | sync | -
+  FUNCTION | validateArtifact | Local | - | 1013-1053 | 41 | sync | -
+  FUNCTION | compareArtifacts | Local | - | 1055-1068 | 14 | sync | -
+  FUNCTION | isContained | Local | - | 1070-1073 | 4 | sync | -
+  FUNCTION | prepareConfinedOutputPath | Local | - | 1075-1103 | 29 | sync | -
+  FUNCTION | assertCanonicalOutputParent | Local | - | 1105-1114 | 10 | sync | -
+  FUNCTION | filesystemErrorCode | Local | - | 1116-1118 | 3 | sync | -
+  FUNCTION | syncPublishedDirectory | Local | - | 1120-1142 | 23 | sync | -
+  FUNCTION | writeArtifact | Local | - | 1144-1180 | 37 | sync | -
+  FUNCTION | main | Local | - | 1182-1220 | 39 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: scripts/contracts/capture-staging-contracts.ts (1227 LOC)
+  FAT_FUNCTION_CANDIDATE: validateManifest (L280-395, 116 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L299-385 | 87 | sync | endpoints.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L36 | new Set() | module-top-level | CREDENTIAL_KEY_DENYLIST
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (3): 301, 394, 1052
+  NON_NULL_ASSERT (3): 319, 359, 1210
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L822 | const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  [SSE_OR_PUSH_OR_CHAT] (3 hits):
+    L578 | if (endpoint.responseKind === 'sse' && contentType !== 'text/event-stream') fail(`${endpoint.name}: 
+    L812 | const headers: Record<string, string> = { accept: endpoint.responseKind === 'sse' ? 'text/event-stre
+    L1033 | if (endpoint.responseKind === 'sse' && endpoint.contentType !== 'text/event-stream') fail(`${endpoin
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L826 | response = await fetch(url, { method: endpoint.method, headers, body, signal: controller.signal, red
+  [SYNC_IO_OR_CPU_BLOCK] (12 hits):
+    L223 | source = readFileSync(resolvedPath, 'utf8');
+    L1078 | const root = realpathSync(process.cwd());
+    L1087 | if (existsSync(cursor)) {
+    L1092 | mkdirSync(cursor, { mode: 0o700 });
+    L1094 | const canonical = realpathSync(cursor);
+    L1099 | if (existsSync(output)) {
+    L1109 | const canonicalParent = realpathSync(parent);
+    L1146 | const canonicalRoot = realpathSync(process.cwd());
+    L1155 | writeFileSync(descriptor, `${JSON.stringify(artifact, null, 2)}\n`, 'utf8');
+    L1165 | if (existsSync(output)) fail('Output target already exists; concurrent publication refused');
+    L1173 | unlinkSync(temporary);
+    L1177 | if (existsSync(temporary)) unlinkSync(temporary);
+  [JSON_PARSE_SITES] (4 hits):
+    L231 | return JSON.parse(source) as T;
+    L587 | return JSON.parse(sample.body) as JsonValue;
+    L642 | data = JSON.parse(this.dataLines.join('\n')) as JsonValue;
+    L748 | JSON.parse(raw);
+  [PAYLOAD_BRANCH] (37 hits):
+    L25 | 'cms.player-image-fallback',
+    L78 | 'cms.player-image-fallback': '/api/v1/cms/players/{playerId}/image/fallback',
+    L225 | const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : 'UNKNOWN';
+    L253 | if (!value || typeof value !== 'object' || Array.isArray(value)) fail(`${description} must be an obj
+    L275 | if (typeof value === 'string' && (value.length > 512 || UNSAFE_VALUE_PATTERN.test(value) || isCreden
+    L285 | if (!Number.isInteger(value.captureTimeoutMs) || (value.captureTimeoutMs as number) < MIN_CAPTURE_TI
+    L291 | if (!/^[A-Za-z][A-Za-z0-9]*$/.test(parameter) || typeof envName !== 'string' || !/^[A-Z][A-Z0-9_]*$/
+    L314 | if (!Array.isArray(endpoint.expectedStatuses) || endpoint.expectedStatuses.length === 0 || endpoint.
+    L346 | assertExactKeys(policy, Object.hasOwn(policy, 'identity') && Object.hasOwn(policy, 'order') ? ['path
+    L350 | if (key !== undefined && (typeof key !== 'string' || !/^[A-Za-z_$][A-Za-z0-9_$-]*$/.test(key) || isC
+    L372 | const hasJson = Object.hasOwn(endpoint.fixture, 'json');
+    L373 | const hasBody = Object.hasOwn(endpoint.fixture, 'body');
+    L379 | if (hasJson || !hasBody || typeof endpoint.fixture.body !== 'string') fail(`${endpoint.name} SSE fix
+    L380 | } else if (hasJson || !hasBody || typeof endpoint.fixture.body !== 'string') {
+    L406 | if (!match.value || typeof match.value !== 'object' || Array.isArray(match.value)) continue;
+    ... (+22 more)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

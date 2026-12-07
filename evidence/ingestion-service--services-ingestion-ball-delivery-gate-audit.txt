@@ -1,0 +1,194 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/services/ingestion/ball-delivery-gate.ts, services/ingestion-service/src/config/env.js, services/ingestion-service/src/config/logger.js, services/ingestion-service/src/models/matchTimeline.ts
+Code files scanned (excluding tests): 4
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/ingestion-service/src/config/logger.js -> services/ingestion-service/src/config/env.js (L2, STATIC)
+    services/ingestion-service/src/services/ingestion/ball-delivery-gate.ts -> services/ingestion-service/src/config/logger.js (L1, STATIC)
+    services/ingestion-service/src/services/ingestion/ball-delivery-gate.ts -> services/ingestion-service/src/models/matchTimeline.ts (L2, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/services/ingestion/ball-delivery-gate.ts | DORMANT_OR_EXTERNAL_CALLER | 613 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  services/ingestion-service/src/config/env (.js, .ts)
+  services/ingestion-service/src/config/logger (.js, .ts)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/config/env.js | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 88
+IMPORTS: relative=0 | package=3
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | node:path
+  L3 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L76 | const | env
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L28 | SPORTRADAR_BASE_URL: z.string().url().default('https://api.sportradar.com'),
+    L46 | DATA_PROVIDER: z.enum(['sportradar', 'opta']).default('sportradar'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/config/logger.js | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 10
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | pino
+  L2 | REL | STATIC | ./env.js
+EXPORTS (1): line | kind | name
+  L3 | const | logger
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/models/matchTimeline.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 326
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (3): line | kind | name
+  L118 | type | TimelineEvent
+  L293 | const | matchTimelineSchema
+  L325 | type | MatchTimelineResponse
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | TimelineEvent | Public | - | 118-118 | 1 | - | -
+  TYPE | MatchTimelineResponse | Public | - | 325-325 | 1 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/ingestion/ball-delivery-gate.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 613 | FAT_FILE_CANDIDATE
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../../config/logger.js
+  L2 | REL | STATIC | ../../models/matchTimeline.js
+EXPORTS (8): line | kind | name
+  L4 | type | RawTimelineEvent
+  L8 | type | GateStage
+  L22 | type | ReEmitReason
+  L41 | type | EmitMeta
+  L54 | type | GateStageCapture
+  L196 | function | isDeliveryEvent
+  L223 | function | hasReadyData
+  L276 | class | BallDeliveryGate
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | RawTimelineEvent | Public | - | 4-4 | 1 | - | -
+  TYPE | GateStage | Public | - | 8-14 | 7 | - | -
+  TYPE | ReEmitReason | Public | - | 22-35 | 14 | - | -
+  TYPE | EmitMeta | Public | - | 41-46 | 6 | - | -
+  TYPE | GateStageCapture | Public | - | 54-62 | 9 | - | -
+  TYPE | DeliverySnapshot | Local | - | 71-77 | 7 | - | -
+  FUNCTION | snapshotEvent | Local | - | 79-87 | 9 | sync | -
+  FUNCTION | hasMeaningfulChange | Local | - | 89-101 | 13 | sync | -
+  FUNCTION | computeReEmitReason | Local | - | 103-131 | 29 | sync | -
+  FUNCTION | showAnimationForReEmit | Local | - | 133-144 | 12 | sync | -
+  TYPE | IdleState | Local | - | 146-152 | 7 | - | -
+  TYPE | WaitingState | Local | - | 154-172 | 19 | - | -
+  TYPE | PollingState | Local | - | 174-185 | 12 | - | -
+  TYPE | DeliveryState | Local | - | 187-187 | 1 | - | -
+  FUNCTION | isDeliveryEvent | Public | - | 196-198 | 3 | sync | -
+  FUNCTION | hasReadyData | Public | - | 223-247 | 25 | sync | -
+  CLASS | BallDeliveryGate | Public | - | 276-612 | 337 | - | -
+  CONSTRUCTOR | BallDeliveryGate.constructor | Public | - | 290-302 | 13 | sync | -
+  METHOD | BallDeliveryGate.process | Public | - | 313-332 | 20 | sync | -
+  METHOD | BallDeliveryGate.flush | Public | - | 340-347 | 8 | sync | -
+  METHOD | BallDeliveryGate.clear | Public | - | 353-359 | 7 | sync | -
+  METHOD | BallDeliveryGate.handleDelivery | Private | - | 363-432 | 70 | sync | FAT_FUNCTION_CANDIDATE
+  METHOD | BallDeliveryGate.enterWaiting | Private | - | 436-480 | 45 | sync | -
+  METHOD | BallDeliveryGate.enterPolling | Private | - | 482-499 | 18 | sync | -
+  METHOD | BallDeliveryGate.pollForReadyData | Private | - | 503-539 | 37 | async | -
+  METHOD | BallDeliveryGate.emitFromCacheOrFallback | Private | - | 548-570 | 23 | async | -
+  METHOD | BallDeliveryGate.resolveFreshEvent | Private | - | 578-587 | 10 | sync | -
+  METHOD | BallDeliveryGate.emit | Private | - | 589-595 | 7 | sync | -
+  METHOD | BallDeliveryGate.cancelTimers | Private | - | 597-605 | 9 | sync | -
+  METHOD | BallDeliveryGate.capture | Private | - | 607-611 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/ingestion-service/src/services/ingestion/ball-delivery-gate.ts (613 LOC)
+  FAT_FUNCTION_CANDIDATE: BallDeliveryGate.handleDelivery (L363-432, 70 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L277 | new Map() | class-field | BallDeliveryGate.states
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (3): 379, 441, 590
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (3 hits):
+    L448 | const timeoutHandle = setTimeout(() => {
+    L463 | const waitHandle = setTimeout(() => {
+    L492 | const pollHandle = setInterval(() => {
+  [PAYLOAD_BRANCH] (6 hits):
+    L450 | if (!s || s.phase === 'idle' || s.eventId !== eventId) return;
+    L505 | if (!state || state.phase !== 'polling' || state.eventId !== eventId) return;
+    L519 | if (!current || current.phase !== 'polling' || current.eventId !== eventId) return;
+    L568 | logger.debug({ matchId, eventId }, 'Timeout — emitting stale fallback event');
+    L582 | fallback: RawTimelineEvent
+    L586 | return data.timeline?.find((e) => e.id === eventId) ?? fallback;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

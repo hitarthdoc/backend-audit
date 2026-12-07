@@ -1,0 +1,164 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/services/cricket-replay-archive.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts | DORMANT_OR_EXTERNAL_CALLER | 513 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L1 (STATIC) -> ./cricket-ads/source.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L3 (STATIC) -> ../utils/cricket-replay-delivery.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L4 (STATIC) -> ../integrations/opta-archive/c14-scorecard-parser.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L5 (STATIC) -> ../utils/cricket-pre-gev.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L8 (STATIC) -> ../config/env.config.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L9 (STATIC) -> ./cricket-replay-identity.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L192 (DYNAMIC) -> ../config/redis.config.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L231 (DYNAMIC) -> ../config/redis.config.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L323 (DYNAMIC) -> ../config/redis.config.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L442 (DYNAMIC) -> ../config/redis.config.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L453 (DYNAMIC) -> ../config/redis.config.js (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-replay-archive.service.ts:L463 (DYNAMIC) -> ../config/redis.config.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/services/cricket-replay-archive.service.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 513 | FAT_FILE_CANDIDATE
+IMPORTS: relative=12 | package=3
+  L1 | REL | STATIC | ./cricket-ads/source.js
+  L2 | PKG | STATIC | @arena/s3-client
+  L3 | REL | STATIC | ../utils/cricket-replay-delivery.js
+  L4 | REL | STATIC | ../integrations/opta-archive/c14-scorecard-parser.js
+  L5 | REL | STATIC | ../utils/cricket-pre-gev.js
+  L6 | PKG | STATIC | @aws-sdk/client-s3
+  L7 | PKG | STATIC | fast-xml-parser
+  L8 | REL | STATIC | ../config/env.config.js
+  L9 | REL | STATIC | ./cricket-replay-identity.js
+  L192 | REL | DYNAMIC | ../config/redis.config.js
+  L231 | REL | DYNAMIC | ../config/redis.config.js
+  L323 | REL | DYNAMIC | ../config/redis.config.js
+  L442 | REL | DYNAMIC | ../config/redis.config.js
+  L453 | REL | DYNAMIC | ../config/redis.config.js
+  L463 | REL | DYNAMIC | ../config/redis.config.js
+EXPORTS (5): line | kind | name
+  L18 | type | CricketArchiveStorage
+  L83 | function | parseArchivedCricketBall
+  L165 | function | archiveCommentaryFinished
+  L174 | class | CricketReplayArchiveService
+  L512 | const | cricketReplayArchiveService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | ArchiveEntry | Local | - | 14-17 | 4 | - | -
+  INTERFACE | CricketArchiveStorage | Public | - | 18-23 | 6 | - | -
+  CLASS | S3CricketArchiveStorage | Local | implements CricketArchiveStorage | 25-73 | 49 | - | -
+  METHOD | S3CricketArchiveStorage.folders | Public | - | 28-44 | 17 | async | -
+  METHOD | S3CricketArchiveStorage.readHeader | Public | - | 45-48 | 4 | async | -
+  METHOD | S3CricketArchiveStorage.objects | Public | - | 49-68 | 20 | async | -
+  METHOD | S3CricketArchiveStorage.read | Public | - | 69-72 | 4 | async | -
+  FUNCTION | parseArchivedCricketBall | Public | - | 83-137 | 55 | sync | -
+  FUNCTION | mapLimited | Local | - | 139-151 | 13 | async | -
+  FUNCTION | archiveCommentaryFinished | Public | - | 165-172 | 8 | sync | -
+  CLASS | CricketReplayArchiveService | Public | - | 174-511 | 338 | - | -
+  CONSTRUCTOR | CricketReplayArchiveService.constructor | Public | - | 185-195 | 11 | sync | -
+  METHOD | CricketReplayArchiveService.warmIdentityIndex | Public | - | 201-245 | 45 | async | -
+  METHOD | CricketReplayArchiveService.archiveId | Private | - | 253-265 | 13 | async | -
+  METHOD | CricketReplayArchiveService.getBalls | Public | - | 272-296 | 25 | async | -
+  METHOD | CricketReplayArchiveService.recoverSummary | Public | - | 299-336 | 38 | async | -
+  METHOD | CricketReplayArchiveService.getMatchInformation | Public | - | 340-363 | 24 | async | -
+  METHOD | CricketReplayArchiveService.getCommentary | Public | - | 368-434 | 67 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | CricketReplayArchiveService.readStoredCommentary | Private | - | 439-448 | 10 | async | -
+  METHOD | CricketReplayArchiveService.storeCommentary | Private | - | 450-458 | 9 | async | -
+  METHOD | CricketReplayArchiveService.entries | Private | - | 460-492 | 33 | async | -
+  METHOD | CricketReplayArchiveService.load | Private | - | 494-510 | 17 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/schedule-match-service/src/services/cricket-replay-archive.service.ts (513 LOC)
+  FAT_FUNCTION_CANDIDATE: CricketReplayArchiveService.getCommentary (L368-434, 67 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (12): line | kind | scope | owner
+  L80 | new Set() | module-top-level | wicketIds
+  L175 | new Map() | class-field | CricketReplayArchiveService.cache
+  L179 | new Map() | class-field | CricketReplayArchiveService.objectsCache
+  L183 | new Map() | class-field | CricketReplayArchiveService.pending
+  L197 | new Map() | class-field | CricketReplayArchiveService.identities
+  L198 | new Map() | class-field | CricketReplayArchiveService.matchFolders
+  L298 | new Map() | class-field | CricketReplayArchiveService.summaryPending
+  L338 | new Map() | class-field | CricketReplayArchiveService.informationCache
+  L339 | new Map() | class-field | CricketReplayArchiveService.pendingInformation
+  L365 | new Map() | class-field | CricketReplayArchiveService.commentaryObjects
+  L366 | new Map() | class-field | CricketReplayArchiveService.commentaryCache
+  L367 | new Map() | class-field | CricketReplayArchiveService.pendingCommentary
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (4): 313, 313, 365, 388
+  TS_IGNORE (0): -
+  DOUBLE_CAST (1): 309
+  NON_NULL_ASSERT (7): 214, 257, 285, 353, 394, 419, 501
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (2 hits):
+    L361 | timer = setTimeout(() => resolve(cricketMatchInformation(null)), 8000);
+    L432 | return await Promise.race([pending, new Promise<unknown[]>(resolve => { timer = setTimeout(() => res
+  [S3_STORAGE] (18 hits):
+    L2 | import { s3OnlySource, sourceCacheKey } from '@arena/s3-client';
+    L6 | import { S3Client, ListObjectsV2Command, GetObjectCommand } from '@aws-sdk/client-s3';
+    L26 | private readonly client = new S3Client({ region: env.AWS_REGION });
+    L33 | new ListObjectsV2Command({
+    L46 | const response = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: key, Range:
+    L54 | new ListObjectsV2Command({
+    L70 | const result = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: key }));
+    L190 | if (!s3OnlySource()) return resolveCricketArchiveIdFromRedis(id);
+    L193 | try { return await redisClient.get(sourceCacheKey(`cricket:replay:provider-id:${id}`)); } catch { re
+    L235 | pipeline.set(sourceCacheKey(`cricket:replay:provider-id:${uuid}`), id, 'EX', 86400);
+    L236 | pipeline.set(sourceCacheKey(`arena:opta_match_alias:${uuid}`), JSON.stringify(id), 'EX', 86400);
+    L237 | pipeline.set(sourceCacheKey(`arena:opta_match_alias:${id}`), JSON.stringify(uuid), 'EX', 86400);
+    L239 | for (const [id, folders] of paths) pipeline.set(sourceCacheKey(`cricket:replay:archive-folders:${id}
+    L328 | transaction.set(sourceCacheKey(`arena:opta_scorecard:${key}`), JSON.stringify(scorecard), 'EX', 8640
+    L329 | transaction.set(sourceCacheKey(`arena:opta_lineups:${key}`), JSON.stringify(lineup), 'EX', 86400);
+    ... (+3 more)
+  [REDIS_OR_QUEUE] (17 hits):
+    L192 | const {redisClient}=await import('../config/redis.config.js');
+    L193 | try { return await redisClient.get(sourceCacheKey(`cricket:replay:provider-id:${id}`)); } catch { re
+    L231 | const { redisClient } = await import('../config/redis.config.js');
+    L232 | if (redisClient.status === 'ready') {
+    L233 | const pipeline = redisClient.pipeline();
+    L323 | const { redisClient } = await import('../config/redis.config.js');
+    L324 | if (redisClient.status === 'ready') {
+    L326 | const transaction = redisClient.multi();
+    L442 | const { redisClient } = await import('../config/redis.config.js');
+    L443 | if (redisClient.status !== 'ready') return null;
+    L444 | const raw = await redisClient.get(sourceCacheKey(COMMENTARY_STORED_PREFIX + id));
+    L453 | const { redisClient } = await import('../config/redis.config.js');
+    L454 | if (redisClient.status === 'ready') {
+    L455 | await redisClient.set(sourceCacheKey(COMMENTARY_STORED_PREFIX + id), JSON.stringify(messages), 'EX',
+    L463 | const { redisClient } = await import('../config/redis.config.js');
+    ... (+2 more)
+  [VENDOR_OPTA_SDAPI] (5 hits):
+    L4 | import { parseC14Scorecard } from '../integrations/opta-archive/c14-scorecard-parser.js';
+    L217 | const entries = (await this.storage.objects(folder + 'C14/')).filter(e => e.key.endsWith('.xml'))
+    L304 | const entries = await this.entries(id, 'C14'); const latest = entries.at(-1); if (!latest) return nu
+    L348 | const entries = await this.entries(id, 'C14');
+    L495 | const entries = await this.entries(matchId, 'C50');
+  [JSON_PARSE_SITES] (2 hits):
+    L445 | const messages: unknown = raw ? JSON.parse(raw) : null;
+    L467 | const paths: unknown = raw ? JSON.parse(raw) : null;
+  [PAYLOAD_BRANCH] (4 hits):
+    L404 | if (!message || !String(message['#text'] ?? '').trim()) continue;
+    L407 | const fallback = `${message.inn_id}:${message.over_num}:${message.type || ''}:${text}`;
+    L410 | : `${feed}:${message.id || fallback}`;
+    L508 | (a, b) => a.inning - b.inning || a.over - b.over || a.id - b.id
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L190 | if (!s3OnlySource()) return resolveCricketArchiveIdFromRedis(id);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

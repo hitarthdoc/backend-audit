@@ -1,0 +1,145 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/football-home-players-watch.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/football-home-players-watch.ts | DORMANT_OR_EXTERNAL_CALLER | 935 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/football-home-players-watch.ts:L1 (STATIC) -> ./football-driver-last-five (outside scanned batch)
+    services/football-service/src/services/football-home-players-watch.ts:L2 (STATIC) -> ./football-driver-pairs (outside scanned batch)
+    services/football-service/src/services/football-home-players-watch.ts:L3 (STATIC) -> ../cache/match-feature.keys (outside scanned batch)
+    services/football-service/src/services/football-home-players-watch.ts:L4 (STATIC) -> ../utils/pre-match-squad (outside scanned batch)
+    services/football-service/src/services/football-home-players-watch.ts:L5 (STATIC) -> ./football-player-form (outside scanned batch)
+    services/football-service/src/services/football-home-players-watch.ts:L9 (STATIC) -> ./football-players-to-watch (outside scanned batch)
+    services/football-service/src/services/football-home-players-watch.ts:L15 (STATIC) -> ./football-transfer-value (outside scanned batch)
+    services/football-service/src/services/football-home-players-watch.ts:L19 (STATIC) -> ./match-calendar.service (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/football-home-players-watch.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 935 | FAT_FILE_CANDIDATE
+IMPORTS: relative=8 | package=0
+  L1 | REL | STATIC | ./football-driver-last-five
+  L2 | REL | STATIC | ./football-driver-pairs
+  L3 | REL | STATIC | ../cache/match-feature.keys
+  L4 | REL | STATIC | ../utils/pre-match-squad
+  L5 | REL | STATIC | ./football-player-form
+  L9 | REL | STATIC | ./football-players-to-watch
+  L15 | REL | STATIC | ./football-transfer-value
+  L19 | REL | STATIC | ./match-calendar.service
+EXPORTS (25): line | kind | name
+  L21 | type | HomeWatchPlayer
+  L53 | type | FootballPlayersWatchReader
+  L57 | type | HomeWatchSeasonStatsReader
+  L64 | type | HomeWatchOptaFeeds
+  L76 | const | HOME_WATCH_UPCOMING_PER_LEAGUE
+  L77 | const | HOME_WATCH_TEAM_TIMEOUT_MS
+  L78 | const | HOME_WATCH_DEFAULT_TEAM_LIMIT
+  L79 | const | HOME_WATCH_FETCH_CONCURRENCY
+  L81 | class | WatchEnrichmentCircuitBreaker
+  L108 | const | watchCircuitBreaker
+  L218 | function | mixHomeWatchPlayers
+  L226 | function | applyPlayersToWatch
+  L298 | function | selectHomeWatchMatches
+  L360 | function | lastCompletedMatchByTeam
+  L403 | function | applyWatchFromLastMatch
+  L418 | function | recentCompletedByTeam
+  L446 | function | applyRecentWatchSelection
+  L488 | function | applyWatchForm
+  L541 | function | fillWatchFromSeasonStats
+  L623 | function | fillWatchFromSquad
+  L711 | function | formMatchIds
+  L760 | function | fillWatchTransferValues
+  L811 | function | fillWatchChancesCreated
+  L869 | const | noopFootballPlayersWatch
+  L873 | function | createFootballPlayersWatchReader
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | HomeWatchPlayer | Public | - | 21-51 | 31 | - | -
+  TYPE | FootballPlayersWatchReader | Public | - | 53-55 | 3 | - | -
+  TYPE | HomeWatchSeasonStatsReader | Public | - | 57-62 | 6 | - | -
+  TYPE | HomeWatchOptaFeeds | Public | - | 64-73 | 10 | - | -
+  CLASS | WatchEnrichmentCircuitBreaker | Public | - | 81-106 | 26 | - | -
+  METHOD | WatchEnrichmentCircuitBreaker.isOpen | Public | - | 87-89 | 3 | sync | -
+  METHOD | WatchEnrichmentCircuitBreaker.recordSuccess | Public | - | 91-93 | 3 | sync | -
+  METHOD | WatchEnrichmentCircuitBreaker.recordFailure | Public | - | 95-100 | 6 | sync | -
+  METHOD | WatchEnrichmentCircuitBreaker.reset | Public | - | 102-105 | 4 | sync | -
+  TYPE | UnknownRecord | Local | - | 110-110 | 1 | - | -
+  TYPE | TeamSide | Local | - | 111-111 | 1 | - | -
+  FUNCTION | record | Local | - | 113-115 | 3 | sync | -
+  FUNCTION | text | Local | - | 117-123 | 7 | sync | -
+  FUNCTION | number | Local | - | 125-128 | 4 | sync | -
+  FUNCTION | extractPlayersToWatch | Local | - | 130-136 | 7 | sync | -
+  FUNCTION | slimWatch | Local | - | 138-178 | 41 | sync | -
+  FUNCTION | fromMotm | Local | - | 180-216 | 37 | sync | -
+  FUNCTION | mixHomeWatchPlayers | Public | - | 218-224 | 7 | sync | -
+  FUNCTION | applyPlayersToWatch | Public | - | 226-243 | 18 | sync | -
+  FUNCTION | sleep | Local | - | 245-247 | 3 | sync | -
+  FUNCTION | mapPool | Local | - | 249-266 | 18 | async | -
+  FUNCTION | matchesSoonestFirst | Local | - | 268-273 | 6 | sync | -
+  FUNCTION | leagueKey | Local | - | 275-277 | 3 | sync | -
+  FUNCTION | kickoffKey | Local | - | 279-281 | 3 | sync | -
+  FUNCTION | missingWatch | Local | - | 283-285 | 3 | sync | -
+  FUNCTION | stampMixed | Local | - | 287-295 | 9 | sync | -
+  FUNCTION | selectHomeWatchMatches | Public | - | 298-334 | 37 | sync | -
+  FUNCTION | teamWatchKey | Local | - | 336-338 | 3 | sync | -
+  FUNCTION | fetchTimed | Local | - | 340-358 | 19 | async | -
+  FUNCTION | lastCompletedMatchByTeam | Public | - | 360-378 | 19 | sync | -
+  FUNCTION | watchFromLastMatchStats | Local | - | 380-401 | 22 | sync | -
+  FUNCTION | applyWatchFromLastMatch | Public | - | 403-416 | 14 | sync | -
+  FUNCTION | recentCompletedByTeam | Public | - | 418-443 | 26 | sync | -
+  FUNCTION | applyRecentWatchSelection | Public | - | 446-486 | 41 | sync | -
+  FUNCTION | applyWatchForm | Public | - | 488-522 | 35 | sync | -
+  FUNCTION | watchFromTeamPayload | Local | - | 524-539 | 16 | sync | -
+  FUNCTION | fillWatchFromSeasonStats | Public | - | 541-604 | 64 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | watchFromSquadPayload | Local | - | 606-621 | 16 | sync | -
+  FUNCTION | fillWatchFromSquad | Public | - | 623-679 | 57 | async | -
+  FUNCTION | loadMatchStats | Local | - | 681-709 | 29 | async | -
+  FUNCTION | formMatchIds | Public | - | 711-738 | 28 | sync | -
+  FUNCTION | loadInjuredIds | Local | - | 740-758 | 19 | async | -
+  FUNCTION | fillWatchTransferValues | Public | - | 760-809 | 50 | async | -
+  FUNCTION | fillWatchChancesCreated | Public | - | 811-867 | 57 | async | -
+  FUNCTION | createFootballPlayersWatchReader | Public | - | 873-934 | 62 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/football-home-players-watch.ts (935 LOC)
+  FAT_FUNCTION_CANDIDATE: fillWatchFromSeasonStats (L541-604, 64 LOC)
+  FAT_FUNCTION_CANDIDATE: createFootballPlayersWatchReader (L873-934, 62 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (3): 484, 862, 865
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 790
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L246 | return new Promise((resolve) => setTimeout(resolve, ms));
+  [PAYLOAD_BRANCH] (9 hits):
+    L276 | return String(match.competition.id || match.competition.name || 'league');
+    L280 | return `${match.localDate || match.date || ''}${match.localTime || match.time || ''}`;
+    L319 | if (!match || !id || seen.has(id)) return;
+    L453 | const rows = recent.get(String(team.id || '')) ?? [];
+    L463 | if (!player || players.has(player.playerId) || injured.has(footballPersonKey(player.playerId))) cont
+    L471 | player.imageUrl ||= retained?.imageUrl || '';
+    L472 | player.marketValue ||= retained?.marketValue || '';
+    L477 | || b.form.length - a.form.length || a.playerId.localeCompare(b.playerId));
+    L697 | statsByMatchId.set(id, cached[index * 2] ?? cached[index * 2 + 1] ?? null);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

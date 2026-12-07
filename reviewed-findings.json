@@ -1,0 +1,72 @@
+[
+  {
+    "id": "VER-01",
+    "code": "COPY_PASTE_DRIFT",
+    "severity": "HIGH",
+    "file": "services/schedule-match-service/src/cache/request-collapse.ts",
+    "line": "75\u201380",
+    "symbol": "collapseCacheMiss finally; cachedCoreQuery finally",
+    "evidence": "Token ownership is checked with GET and released with a separate DEL. The same pattern exists in services/core-data-service/src/cache/cache-aside.ts:97\u2013100. A lease can expire and be acquired by another owner between those operations.",
+    "impact": "A late owner can delete the next owner\u2019s lease and permit overlapping rebuilds. Replace the copied sequence with a shared atomic compare-and-delete primitive; preserve TTL/fail-open semantics intentionally."
+  },
+  {
+    "id": "VER-02",
+    "code": "FAT_CONTROLLER_OR_MONOLITH",
+    "severity": "MEDIUM",
+    "file": "services/schedule-match-service/src/controllers/leaderboard.controller.ts",
+    "line": "16\u2013120",
+    "symbol": "LeaderboardController.getLeaderboard",
+    "evidence": "One catch encloses schema parsing, active-league discovery, performer reads and cache writes, then reports every exception as HTTP 400 INVALID_LEADERBOARD_PARAMS.",
+    "impact": "Operational/provider/cache failures can be presented as invalid client input. Separate validation exceptions from service failures and trace the operational cause. No production failure frequency was measured."
+  },
+  {
+    "id": "VER-03",
+    "code": "STATEFUL_MEMORY_CACHE",
+    "severity": "MEDIUM",
+    "file": "services/football-service/src/services/football-leaderboard.service.ts",
+    "line": "111\u2013112,178\u2013184,248\u2013264",
+    "symbol": "retained refresh and enrichment maps",
+    "evidence": "Refresh and enrichment coalescing use process-local maps. retainedRefreshAt is capped at 128; jobs are removed on completion. Shared response data is cached separately.",
+    "impact": "Local jobs coalesce within a process, not necessarily across replicas. Audit lease ownership before widening replicas. This is not proof that response data is process-local or that bounded L1 caching must be removed."
+  },
+  {
+    "id": "VER-04",
+    "code": "PAYLOAD_BRANCH",
+    "severity": "MEDIUM",
+    "file": "services/football-service/src/services/football-leaderboard.service.ts",
+    "line": "152\u2013168,173\u2013198",
+    "symbol": "getLeaderboard",
+    "evidence": "Reads a v6 envelope then v5 fallback; returns/repairs a hot snapshot or tries a retained key before a full rebuild. Date, requested competition and source mode affect the chosen branch.",
+    "impact": "Migration aliases need explicit compatibility tests and a retirement criterion. They are intentional fallback behavior, not automatically stale-data bugs."
+  },
+  {
+    "id": "VER-05",
+    "code": "UI_PRESENTATION_LEAK",
+    "severity": "MEDIUM",
+    "file": "services/football-service/src/services/football-leaderboard-format.ts",
+    "line": "488\u2013499,534",
+    "symbol": "leader serialization / category statLabels",
+    "evidence": "The serialized leader includes stat1/stat2 slots, conversion display strings and lastFiveLabel. Category records carry statLabels.",
+    "impact": "UI slot definitions couple backend contracts to current card layouts. Keep numeric metrics alongside compatibility fields and version any future migration; do not silently remove existing fields."
+  },
+  {
+    "id": "VER-06",
+    "code": "VENDOR_COUPLED_SCHEMA",
+    "severity": "MEDIUM",
+    "file": "services/schedule-match-service/src/services/opta-metrics.service.ts",
+    "line": "321\u2013335,372",
+    "symbol": "OptaMetricsService.getLeaderboard",
+    "evidence": "The service interprets ranking, seasonTopPerformers.ranking, performers and sixesScored/sixeScored/sixes directly.",
+    "impact": "Provider schema aliases span application business logic. Extract a typed adapter and preserve known aliases with fixture tests."
+  },
+  {
+    "id": "VER-07",
+    "code": "STATEFUL_MEMORY_CACHE",
+    "severity": "MEDIUM",
+    "file": "packages/s3-client/src/read-priority.ts",
+    "line": "26\u201361",
+    "symbol": "PriorityLimiter interactiveQueue/backgroundQueue",
+    "evidence": "Active concurrency is bounded and interactive slots are reserved. Waiting arrays have no length cap or per-waiter cancellation in this class.",
+    "impact": "Sustained arrivals can accumulate waiters despite bounded active I/O. Add admission/cancellation at this boundary or establish that every caller provides an upstream bound. No overload or queue-memory benchmark was run."
+  }
+]

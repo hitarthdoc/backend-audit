@@ -1,0 +1,61 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/services/statsperform/player-cms-reconciliation.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/services/statsperform/player-cms-reconciliation.ts | DORMANT_OR_EXTERNAL_CALLER | 132 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/services/statsperform/player-cms-reconciliation.ts:L1 (STATIC) -> ../../data/identity/identity.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/services/statsperform/player-cms-reconciliation.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 132
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../../data/identity/identity.js
+EXPORTS (6): line | kind | name
+  L7 | type | SdapiPlayerIdentity
+  L14 | type | CmsPlayerIdentity
+  L23 | type | PlayerCmsReconciliationStatus
+  L29 | type | PlayerCmsReconciliationRow
+  L39 | type | PlayerCmsReconciliationReport
+  L58 | function | reconcileSdapiPlayers
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | SdapiPlayerIdentity | Public | - | 7-12 | 6 | - | -
+  INTERFACE | CmsPlayerIdentity | Public | - | 14-21 | 8 | - | -
+  TYPE | PlayerCmsReconciliationStatus | Public | - | 23-27 | 5 | - | -
+  INTERFACE | PlayerCmsReconciliationRow | Public | - | 29-37 | 9 | - | -
+  INTERFACE | PlayerCmsReconciliationReport | Public | - | 39-48 | 10 | - | -
+  FUNCTION | keyFor | Local | - | 50-52 | 3 | sync | -
+  FUNCTION | reconcileSdapiPlayers | Public | - | 58-131 | 74 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: reconcileSdapiPlayers (L58-131, 74 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L77-119 | 43 | sync | sdapiPlayers.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 109
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

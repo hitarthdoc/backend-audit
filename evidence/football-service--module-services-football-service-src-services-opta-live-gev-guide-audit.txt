@@ -1,0 +1,68 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/opta-live-gev-guide.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/opta-live-gev-guide.ts | DORMANT_OR_EXTERNAL_CALLER | 223 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/opta-live-gev-guide.ts:L1 (STATIC) -> ../dtos/gev-replay.dto (outside scanned batch)
+    services/football-service/src/services/opta-live-gev-guide.ts:L2 (STATIC) -> ../dtos/opta-archive.dto (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/opta-live-gev-guide.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 223
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../dtos/gev-replay.dto
+  L2 | REL | STATIC | ../dtos/opta-archive.dto
+EXPORTS (2): line | kind | name
+  L28 | function | guideLiveGevView
+  L49 | function | guideLiveGevFrames
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | guideLiveGevView | Public | - | 28-47 | 20 | sync | -
+  FUNCTION | guideLiveGevFrames | Public | - | 49-93 | 45 | sync | -
+  FUNCTION | applyChainTargets | Local | - | 95-130 | 36 | sync | -
+  FUNCTION | upcomingActions | Local | - | 132-136 | 5 | sync | -
+  FUNCTION | isAction | Local | - | 138-143 | 6 | sync | -
+  FUNCTION | uniqueByClock | Local | - | 145-149 | 5 | sync | -
+  FUNCTION | clockOf | Local | - | 151-153 | 3 | sync | -
+  FUNCTION | isBall | Local | - | 155-157 | 3 | sync | -
+  FUNCTION | ballOf | Local | - | 159-161 | 3 | sync | -
+  FUNCTION | nearestPlayer | Local | - | 163-179 | 17 | sync | -
+  FUNCTION | feetOf | Local | - | 181-193 | 13 | sync | -
+  FUNCTION | toward | Local | - | 195-211 | 17 | sync | -
+  FUNCTION | hypot | Local | - | 213-218 | 6 | sync | -
+  FUNCTION | clamp | Local | - | 220-222 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L55-92 | 38 | sync | frames.map(...)
+  L103-129 | 27 | sync | chain.forEach(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L9 | new Set() | module-top-level | SKIP
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L2 | import type { OptaMotionSegment, OptaMotionTimeline } from '../dtos/opta-archive.dto';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

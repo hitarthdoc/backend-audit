@@ -1,0 +1,64 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/copy-prod-cms-assets-to-staging.mjs
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/copy-prod-cms-assets-to-staging.mjs | DORMANT_OR_EXTERNAL_CALLER | 199 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/copy-prod-cms-assets-to-staging.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 199
+IMPORTS: relative=0 | package=4
+  L18 | PKG | STATIC | @supabase/supabase-js
+  L19 | PKG | STATIC | dotenv
+  L20 | PKG | STATIC | node:path
+  L21 | PKG | STATIC | node:url
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | required | Local | - | 32-36 | 5 | sync | -
+  FUNCTION | assertProject | Local | - | 38-48 | 11 | sync | -
+  FUNCTION | identityKey | Local | - | 74-76 | 3 | sync | -
+  FUNCTION | altKeys | Local | - | 78-85 | 8 | sync | -
+  FUNCTION | hasAsset | Local | - | 87-89 | 3 | sync | -
+  FUNCTION | missingColumn | Local | - | 91-95 | 5 | sync | -
+  FUNCTION | listAll | Local | - | 97-121 | 25 | async | -
+  FUNCTION | patchFor | Local | - | 123-132 | 10 | sync | -
+  FUNCTION | copyTable | Local | - | 134-183 | 50 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (3 hits):
+    L18 | import { createClient } from '@supabase/supabase-js';
+    L59 | const staging = createClient(stagingUrl, required('STAGING_SUPABASE_SERVICE_ROLE_KEY'), {
+    L62 | const prod = createClient(
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

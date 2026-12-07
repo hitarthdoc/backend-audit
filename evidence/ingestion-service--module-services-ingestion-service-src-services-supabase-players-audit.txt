@@ -1,0 +1,84 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/services/supabase/players.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/services/supabase/players.ts | DORMANT_OR_EXTERNAL_CALLER | 234 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/services/supabase/players.ts:L1 (STATIC) -> ../../config/env.js (outside scanned batch)
+    services/ingestion-service/src/services/supabase/players.ts:L2 (STATIC) -> ../../data/identity/identity.js (outside scanned batch)
+    services/ingestion-service/src/services/supabase/players.ts:L8 (STATIC) -> ../../utils/s3.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/services/supabase/players.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 234
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../../config/env.js
+  L2 | REL | STATIC | ../../data/identity/identity.js
+  L8 | REL | STATIC | ../../utils/s3.js
+EXPORTS (9): line | kind | name
+  L10 | type | PlayerTypeRow
+  L16 | type | PlayerDetailsRow
+  L26 | type | PlayerDetailsMap
+  L29 | type | CmsPlayerRecord
+  L41 | type | PlayerTypeMap
+  L62 | function | fetchCmsPlayersByProviderIds
+  L122 | function | fetchPlayerImagesByIds
+  L156 | function | fetchPlayerDetailsBySportradarIds
+  L202 | function | fetchPlayerTypesByIds
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | PlayerTypeRow | Public | - | 10-14 | 5 | - | -
+  INTERFACE | PlayerDetailsRow | Public | - | 16-24 | 9 | - | -
+  TYPE | PlayerDetailsMap | Public | - | 26-26 | 1 | - | -
+  INTERFACE | CmsPlayerRecord | Public | - | 29-35 | 7 | - | -
+  TYPE | PlayerTypeMap | Public | - | 41-41 | 1 | - | -
+  FUNCTION | authHeaders | Local | - | 45-50 | 6 | sync | -
+  FUNCTION | providerIdInFilter | Local | - | 52-55 | 4 | sync | -
+  FUNCTION | fetchCmsPlayersByProviderIds | Public | - | 62-115 | 54 | async | -
+  FUNCTION | fetchPlayerImagesByIds | Public | - | 122-149 | 28 | async | -
+  FUNCTION | fetchPlayerDetailsBySportradarIds | Public | - | 156-194 | 39 | async | -
+  FUNCTION | fetchPlayerTypesByIds | Public | - | 202-233 | 32 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (4 hits):
+    L76 | const timeout = setTimeout(() => controller.abort(), env.SPORTRADAR_REQUEST_TIMEOUT_MS);
+    L131 | const timeout = setTimeout(() => controller.abort(), env.SPORTRADAR_REQUEST_TIMEOUT_MS);
+    L165 | const timeout = setTimeout(() => controller.abort(), env.SPORTRADAR_REQUEST_TIMEOUT_MS);
+    L211 | const timeout = setTimeout(() => controller.abort(), env.SPORTRADAR_REQUEST_TIMEOUT_MS);
+  [EXTERNAL_HTTP_OR_SDK] (4 hits):
+    L79 | const response = await fetch(url.toString(), { signal: controller.signal, headers: authHeaders() });
+    L134 | const response = await fetch(url.toString(), { signal: controller.signal, headers: authHeaders() });
+    L168 | const response = await fetch(url.toString(), {
+    L214 | const response = await fetch(url.toString(), {
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L19 | provider: 'sportradar';
+    L161 | url.searchParams.set('provider', 'eq.sportradar');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

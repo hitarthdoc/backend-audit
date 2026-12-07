@@ -1,0 +1,135 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/app.ts, services/schedule-match-service/src/config/env.config.ts, services/schedule-match-service/src/middleware/internal-gateway-auth.ts
+Code files scanned (excluding tests): 3
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/schedule-match-service | API_ROUTER | services/schedule-match-service/src/app.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/schedule-match-service/src/app.ts -> services/schedule-match-service/src/config/env.config.ts (L3, STATIC)
+    services/schedule-match-service/src/app.ts -> services/schedule-match-service/src/middleware/internal-gateway-auth.ts (L4, STATIC)
+    services/schedule-match-service/src/middleware/internal-gateway-auth.ts -> services/schedule-match-service/src/config/env.config.ts (L3, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/app.ts | API_ROUTER | 34 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/app.ts:L5 (STATIC) -> ./routes/gev-replay.routes (outside scanned batch)
+    services/schedule-match-service/src/app.ts:L6 (STATIC) -> ./routes/schedule-match.routes (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/app.ts | deploy_unit: services/schedule-match-service | unit_type: API_ROUTER | total lines: 34
+IMPORTS: relative=4 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | @arena/s3-client
+  L3 | REL | STATIC | ./config/env.config
+  L4 | REL | STATIC | ./middleware/internal-gateway-auth
+  L5 | REL | STATIC | ./routes/gev-replay.routes
+  L6 | REL | STATIC | ./routes/schedule-match.routes
+EXPORTS (1): line | kind | name
+  L33 | named-export | app
+EXTRACTED_HTTP_ROUTES (3): line | method | path | callee
+  L21 | GET | /health | app.get
+  L30 | USE | /api/v1/cricket/gev | app.use
+  L31 | USE | /api/v1 | app.use
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (6 hits):
+    L15 | app.use(express.json({ limit: '1mb' }));
+    L16 | app.use(requireInternalGateway);
+    L18 | app.use((_req, _res, next) => withInteractiveRead(next));
+    L21 | app.get('/health', (_req, res) => {
+    L30 | app.use('/api/v1/cricket/gev', cricketGevReplayRouter);
+    L31 | app.use('/api/v1', scheduleMatchRoutes);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/schedule-match-service/src/config/env.config.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 85
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L84 | const | env
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L51 | SDAPI_BASE_URL: httpUrl.default('https://api.statsperform.com/sdapi/v1'),
+    L67 | OPTA_RAW_ARCHIVE_PREFIX: z.string().default('opta-raw'),
+  [PAYLOAD_BRANCH] (1 hits):
+    L6 | const appEnv = process.env.APP_ENV || process.env.NODE_ENV || 'development';
+  [DORMANT_OR_MODE_GATED] (3 hits):
+    L53 | SDAPI_API_KEY: isProdLike && ['hybrid', 'live'].includes(process.env.SDAPI_SOURCE_MODE || '') ? z.st
+    L54 | SDAPI_CLIENT_ID: isProdLike && ['hybrid', 'live'].includes(process.env.SDAPI_SOURCE_MODE || '') ? z.
+    L55 | SDAPI_CLIENT_SECRET: isProdLike && ['hybrid', 'live'].includes(process.env.SDAPI_SOURCE_MODE || '') 
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/schedule-match-service/src/middleware/internal-gateway-auth.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 39
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | express
+  L3 | REL | STATIC | ../config/env.config
+EXPORTS (1): line | kind | name
+  L16 | const | requireInternalGateway
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | safeEqual | Local | - | 5-10 | 6 | sync | -
+  ARROW_FN | requireInternalGateway | Public | - | 16-38 | 23 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L23 | return res.status(503).json({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

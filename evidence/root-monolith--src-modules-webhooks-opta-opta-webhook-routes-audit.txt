@@ -1,0 +1,445 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/modules/webhooks/opta/opta-webhook.routes.ts, src/config/env.ts, src/config/logger.ts, src/config/mail-from.ts, src/modules/webhooks/opta/opta-f24.ts, src/modules/webhooks/opta/opta-logger.ts, src/modules/webhooks/opta/opta-webhook.controller.ts, src/modules/webhooks/opta/opta-webhook.service.ts, src/services/redis/client.ts, src/services/s3/client.ts
+Code files scanned (excluding tests): 10
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  root-monolith | INGESTION_WEBHOOK | src/modules/webhooks/opta/opta-f24.ts
+  root-monolith | INGESTION_WEBHOOK | src/modules/webhooks/opta/opta-logger.ts
+  root-monolith | INGESTION_WEBHOOK | src/modules/webhooks/opta/opta-webhook.controller.ts
+  root-monolith | INGESTION_WEBHOOK | src/modules/webhooks/opta/opta-webhook.routes.ts
+  root-monolith | INGESTION_WEBHOOK | src/modules/webhooks/opta/opta-webhook.service.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    src/config/env.ts -> src/config/mail-from.ts (L4, STATIC)
+    src/config/logger.ts -> src/config/env.ts (L4, STATIC)
+    src/modules/webhooks/opta/opta-logger.ts -> src/config/logger.ts (L5, STATIC)
+    src/modules/webhooks/opta/opta-webhook.controller.ts -> src/config/env.ts (L3, STATIC)
+    src/modules/webhooks/opta/opta-webhook.controller.ts -> src/modules/webhooks/opta/opta-f24.ts (L4, STATIC)
+    src/modules/webhooks/opta/opta-webhook.controller.ts -> src/modules/webhooks/opta/opta-webhook.service.ts (L5, STATIC)
+    src/modules/webhooks/opta/opta-webhook.controller.ts -> src/modules/webhooks/opta/opta-logger.ts (L6, STATIC)
+    src/modules/webhooks/opta/opta-webhook.routes.ts -> src/config/env.ts (L4, STATIC)
+    src/modules/webhooks/opta/opta-webhook.routes.ts -> src/modules/webhooks/opta/opta-webhook.controller.ts (L5, STATIC)
+    src/modules/webhooks/opta/opta-webhook.service.ts -> src/config/env.ts (L3, STATIC)
+    src/modules/webhooks/opta/opta-webhook.service.ts -> src/services/redis/client.ts (L4, STATIC)
+    src/modules/webhooks/opta/opta-webhook.service.ts -> src/services/s3/client.ts (L5, STATIC)
+    src/modules/webhooks/opta/opta-webhook.service.ts -> src/modules/webhooks/opta/opta-logger.ts (L6, STATIC)
+    src/services/redis/client.ts -> src/config/env.ts (L3, STATIC)
+    src/services/redis/client.ts -> src/config/logger.ts (L4, STATIC)
+    src/services/s3/client.ts -> src/config/env.ts (L5, STATIC)
+    src/services/s3/client.ts -> src/config/logger.ts (L6, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/modules/webhooks/opta/opta-webhook.routes.ts | INGESTION_WEBHOOK | 57 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/services/s3/client.ts:L7 (STATIC) -> ../../utils/api-error (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/config/env.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 98
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+  L4 | REL | STATIC | ./mail-from
+EXPORTS (2): line | kind | name
+  L96 | const | env
+  L97 | const | corsOrigins
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (1 hits):
+    L34 | OPTA_WEBHOOK_SECRET: z.string().optional(),
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L48 | DATA_PROVIDER: z.enum(['sportradar', 'opta']).default('sportradar'),
+    L59 | OPTA_RAW_ARCHIVE_PREFIX: z.string().default('opta-raw'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/config/logger.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 29
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | pino
+  L2 | PKG | STATIC | pino
+  L4 | REL | STATIC | ./env
+EXPORTS (2): line | kind | name
+  L18 | const | logger
+  L24 | const | morganStream
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/config/mail-from.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 21
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L14 | function | resolveMailFromEmail
+  L18 | function | resolveMailFromName
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | firstDefined | Local | - | 4-12 | 9 | sync | -
+  FUNCTION | resolveMailFromEmail | Public | - | 14-16 | 3 | sync | -
+  FUNCTION | resolveMailFromName | Public | - | 18-20 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/webhooks/opta/opta-f24.ts | deploy_unit: root-monolith | unit_type: INGESTION_WEBHOOK | total lines: 16
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L2 | function | isOptaFootballFeed
+  L10 | function | isOptaFootballF24Feed
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | isOptaFootballFeed | Public | - | 2-7 | 6 | sync | -
+  FUNCTION | isOptaFootballF24Feed | Public | - | 10-15 | 6 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L13 | if (value.includes('soccer:f24')) return true;
+    L14 | return /^f24(?:p|b)?(?:$|[:/_-])/i.test(value) || value === 'f24' || value === 'f24p' || value === '
+  [PAYLOAD_BRANCH] (1 hits):
+    L14 | return /^f24(?:p|b)?(?:$|[:/_-])/i.test(value) || value === 'f24' || value === 'f24p' || value === '
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/webhooks/opta/opta-logger.ts | deploy_unit: root-monolith | unit_type: INGESTION_WEBHOOK | total lines: 28
+IMPORTS: relative=1 | package=3
+  L1 | PKG | STATIC | fs
+  L2 | PKG | STATIC | path
+  L3 | PKG | STATIC | pino
+  L5 | REL | STATIC | ../../../config/logger
+EXPORTS (1): line | kind | name
+  L27 | const | optaLogger
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | createOptaLogger | Local | - | 7-25 | 19 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (3 hits):
+    L12 | const dest = pino.destination(path.join(logDir, 'opta-webhook.log'));
+    L18 | { name: 'opta-webhook' },
+    L23 | return logger.child({ name: 'opta-webhook' });
+  [VENDOR_OPTA_SDAPI] (5 hits):
+    L12 | const dest = pino.destination(path.join(logDir, 'opta-webhook.log'));
+    L14 | logger.warn({ err }, '[opta-logger] log file write failed, events will be lost');
+    L18 | { name: 'opta-webhook' },
+    L22 | logger.warn({ err }, '[opta-logger] could not open log file, falling back to stdout');
+    L23 | return logger.child({ name: 'opta-webhook' });
+  [SYNC_IO_OR_CPU_BLOCK] (1 hits):
+    L10 | fs.mkdirSync(logDir, { recursive: true });
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/webhooks/opta/opta-webhook.controller.ts | deploy_unit: root-monolith | unit_type: INGESTION_WEBHOOK | total lines: 132
+IMPORTS: relative=4 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ../../../config/env
+  L4 | REL | STATIC | ./opta-f24
+  L5 | REL | STATIC | ./opta-webhook.service
+  L6 | REL | STATIC | ./opta-logger
+EXPORTS (2): line | kind | name
+  L8 | type | OptaFeedMeta
+  L37 | function | handleOptaWebhook
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaFeedMeta | Public | - | 8-25 | 18 | - | -
+  FUNCTION | detectFormat | Local | - | 27-35 | 9 | sync | -
+  FUNCTION | handleOptaWebhook | Public | - | 37-89 | 53 | async | -
+  FUNCTION | forwardF24ToFootballService | Local | - | 91-131 | 41 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (3 hits):
+    L5 | import { saveFeed } from './opta-webhook.service';
+    L37 | export async function handleOptaWebhook(req: Request, res: Response): Promise<void> {
+    L38 | optaLogger.info({ headers: req.headers }, 'opta webhook received');
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L105 | const response = await fetch(url, {
+  [VENDOR_OPTA_SDAPI] (8 hits):
+    L4 | import { isOptaFootballFeed } from './opta-f24';
+    L5 | import { saveFeed } from './opta-webhook.service';
+    L6 | import { optaLogger } from './opta-logger';
+    L38 | optaLogger.info({ headers: req.headers }, 'opta webhook received');
+    L98 | 'F24 received but FOOTBALL_SERVICE_URL or INTERNAL_GATEWAY_TOKEN is not set',
+    L103 | const url = `${env.FOOTBALL_SERVICE_URL.replace(/\/$/, '')}/api/v1/football/f24-push`;
+    L118 | 'football f24-push returned non-2xx',
+    L128 | optaLogger.warn({ err }, 'failed to forward F24 to football-service');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/webhooks/opta/opta-webhook.routes.ts | deploy_unit: root-monolith | unit_type: INGESTION_WEBHOOK | total lines: 57
+IMPORTS: relative=2 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | express-rate-limit
+  L4 | REL | STATIC | ../../../config/env
+  L5 | REL | STATIC | ./opta-webhook.controller
+EXPORTS (2): line | kind | name
+  L49 | const | optaWebhookRouter
+  L56 | const | optaPublicWebhookRouter
+EXTRACTED_HTTP_ROUTES (1): line | method | path | callee
+  L32 | POST | / | router.post
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | optaApiKeyMiddleware | Local | - | 14-21 | 8 | sync | -
+  FUNCTION | createOptaWebhookRouter | Local | - | 23-46 | 24 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (1 hits):
+    L32 | router.post(
+  [WEBHOOKS] (7 hits):
+    L5 | import { handleOptaWebhook } from './opta-webhook.controller';
+    L15 | const secret = req.headers['x-webhook-secret'];
+    L16 | if (!env.OPTA_WEBHOOK_SECRET || secret !== env.OPTA_WEBHOOK_SECRET) {
+    L23 | function createOptaWebhookRouter(options: { requireSecret: boolean }): Router {
+    L39 | handleOptaWebhook(req, res).catch((err: unknown) => {
+    L49 | export const optaWebhookRouter = createOptaWebhookRouter({ requireSecret: true });
+    L56 | export const optaPublicWebhookRouter = createOptaWebhookRouter({ requireSecret: false });
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L5 | import { handleOptaWebhook } from './opta-webhook.controller';
+  [DORMANT_OR_MODE_GATED] (2 hits):
+    L36 | if (process.env.SDAPI_SOURCE_MODE === 's3' || (process.env.NODE_ENV !== 'test' && process.env.APP_EN
+    L37 | res.status(409).json({success:false,message:'Only S3 sports data is enabled'});return;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/webhooks/opta/opta-webhook.service.ts | deploy_unit: root-monolith | unit_type: INGESTION_WEBHOOK | total lines: 99
+IMPORTS: relative=4 | package=1
+  L1 | PKG | STATIC | crypto
+  L3 | REL | STATIC | ../../../config/env
+  L4 | REL | STATIC | ../../../services/redis/client
+  L5 | REL | STATIC | ../../../services/s3/client
+  L6 | REL | STATIC | ./opta-logger
+EXPORTS (1): line | kind | name
+  L8 | function | saveFeed
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | saveFeed | Public | - | 8-63 | 56 | async | -
+  FUNCTION | notifyIngestion | Local | - | 65-98 | 34 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (2 hits):
+    L34 | path: '/webhook/opta',
+    L77 | fetch(`${env.INGESTION_SERVICE_URL}/api/webhook/opta`, {
+  [VENDOR_OPTA_SDAPI] (6 hits):
+    L6 | import { optaLogger } from './opta-logger';
+    L21 | const keyBase = `opta-feeds/${dateStr}/${now}_${stem}`;
+    L34 | path: '/webhook/opta',
+    L52 | }, 'opta feed saved to s3');
+    L57 | optaLogger.warn({ err, feedType }, 'failed to increment opta feed count in redis');
+    L77 | fetch(`${env.INGESTION_SERVICE_URL}/api/webhook/opta`, {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/redis/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 86
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | ioredis
+  L3 | REL | STATIC | ../../config/env
+  L4 | REL | STATIC | ../../config/logger
+EXPORTS (3): line | kind | name
+  L8 | function | getRedisClient
+  L29 | function | closeRedis
+  L39 | const | cacheKey
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | getRedisClient | Public | - | 8-27 | 20 | sync | -
+  FUNCTION | closeRedis | Public | - | 29-35 | 7 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (2 hits):
+    L1 | import Redis from 'ioredis';
+    L12 | redis = new Redis(env.REDIS_URL, {
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L50 | optaFeedCount: (feedType: string) => `opta:feed_count:${feedType}`,
+    L51 | sseOptaClients: (matchId: string) => `sse:opta:clients:${matchId}`,
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/s3/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 104
+IMPORTS: relative=3 | package=3
+  L1 | PKG | STATIC | @aws-sdk/client-s3
+  L2 | PKG | STATIC | @aws-sdk/s3-request-presigner
+  L3 | PKG | STATIC | crypto
+  L5 | REL | STATIC | ../../config/env
+  L6 | REL | STATIC | ../../config/logger
+  L7 | REL | STATIC | ../../utils/api-error
+EXPORTS (5): line | kind | name
+  L13 | function | uploadFile
+  L48 | function | uploadBuffer
+  L66 | function | uploadContent
+  L82 | function | generatePresignedUploadUrl
+  L97 | function | deleteFile
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | uploadFile | Public | - | 13-46 | 34 | async | -
+  FUNCTION | uploadBuffer | Public | - | 48-64 | 17 | async | -
+  FUNCTION | uploadContent | Public | - | 66-80 | 15 | async | -
+  FUNCTION | generatePresignedUploadUrl | Public | - | 82-95 | 14 | async | -
+  FUNCTION | deleteFile | Public | - | 97-103 | 7 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (7 hits):
+    L1 | import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+    L9 | const s3 = new S3Client({
+    L22 | new PutObjectCommand({
+    L54 | new PutObjectCommand({
+    L72 | new PutObjectCommand({
+    L87 | const command = new PutObjectCommand({
+    L99 | await s3.send(new DeleteObjectCommand({ Bucket: env.S3_BUCKET, Key: key }));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

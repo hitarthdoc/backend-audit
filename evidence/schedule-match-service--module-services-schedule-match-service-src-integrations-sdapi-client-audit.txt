@@ -1,0 +1,172 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/integrations/sdapi.client.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/integrations/sdapi.client.ts | DORMANT_OR_EXTERNAL_CALLER | 943 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/integrations/sdapi.client.ts:L1 (STATIC) -> ../services/official-squad-store (outside scanned batch)
+    services/schedule-match-service/src/integrations/sdapi.client.ts:L2 (STATIC) -> ../utils/cricket-official-series-squads (outside scanned batch)
+    services/schedule-match-service/src/integrations/sdapi.client.ts:L4 (STATIC) -> ./sdapi-archive-index.json (outside scanned batch)
+    services/schedule-match-service/src/integrations/sdapi.client.ts:L6 (STATIC) -> ../config/env.config (outside scanned batch)
+    services/schedule-match-service/src/integrations/sdapi.client.ts:L7 (STATIC) -> ../config/redis.config (outside scanned batch)
+    services/schedule-match-service/src/integrations/sdapi.client.ts:L8 (STATIC) -> ../utils/logger (outside scanned batch)
+    services/schedule-match-service/src/integrations/sdapi.client.ts:L9 (STATIC) -> ../utils/cricket-tmcl (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/integrations/sdapi.client.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 943 | FAT_FILE_CANDIDATE
+IMPORTS: relative=7 | package=2
+  L1 | REL | STATIC | ../services/official-squad-store
+  L2 | REL | STATIC | ../utils/cricket-official-series-squads
+  L3 | PKG | STATIC | @arena/s3-client
+  L4 | REL | STATIC | ./sdapi-archive-index.json
+  L5 | PKG | STATIC | node:crypto
+  L6 | REL | STATIC | ../config/env.config
+  L7 | REL | STATIC | ../config/redis.config
+  L8 | REL | STATIC | ../utils/logger
+  L9 | REL | STATIC | ../utils/cricket-tmcl
+EXPORTS (5): line | kind | name
+  L20 | function | isSdapiRosterCacheKey
+  L24 | function | sdapiFeedCacheTtlSec
+  L28 | function | isSdapiCircuitFailureStatus
+  L41 | class | SdapiClient
+  L942 | const | sdapiClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | isSdapiRosterCacheKey | Public | - | 20-22 | 3 | sync | -
+  FUNCTION | sdapiFeedCacheTtlSec | Public | - | 24-26 | 3 | sync | -
+  FUNCTION | isSdapiCircuitFailureStatus | Public | - | 28-30 | 3 | sync | -
+  CLASS | SdapiClient | Public | - | 41-940 | 900 | - | -
+  METHOD | SdapiClient.archiveDiagnostics | Public | - | 46-46 | 1 | sync | -
+  METHOD | SdapiClient.#isCircuitOpen | Private | - | 58-60 | 3 | sync | -
+  METHOD | SdapiClient.#markRequestFailure | Private | - | 62-71 | 10 | sync | -
+  METHOD | SdapiClient.#markRequestSuccess | Private | - | 73-75 | 3 | sync | -
+  METHOD | SdapiClient.#isRetryableStatus | Private | - | 77-79 | 3 | sync | -
+  METHOD | SdapiClient.#sleep | Private | - | 81-83 | 3 | async | -
+  METHOD | SdapiClient.#executeWithRetry | Private | - | 85-112 | 28 | async | -
+  METHOD | SdapiClient.getAccessToken | Public | - | 117-192 | 76 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | SdapiClient.fetchFixturesAndResults | Public | - | 202-372 | 171 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | SdapiClient.fetchLineupFixture | Public | - | 375-379 | 5 | async | -
+  METHOD | SdapiClient.fetchScorecard | Public | - | 384-394 | 11 | async | -
+  METHOD | SdapiClient.fetchManhattan | Public | - | 399-408 | 10 | async | -
+  METHOD | SdapiClient.fetchWagonWheel | Public | - | 411-413 | 3 | async | -
+  METHOD | SdapiClient.fetchMatchEvents | Public | - | 415-417 | 3 | async | -
+  METHOD | SdapiClient.fetchCompetitionStats | Public | - | 419-421 | 3 | async | -
+  METHOD | SdapiClient.fetchTeamSpatialFeed | Private | - | 423-428 | 6 | async | -
+  METHOD | SdapiClient.fetchLiveBallByBall | Public | - | 433-440 | 8 | async | -
+  METHOD | SdapiClient.fetchStandings | Public | - | 445-467 | 23 | async | -
+  METHOD | SdapiClient.fetchTopPerformers | Public | - | 472-494 | 23 | async | -
+  METHOD | SdapiClient.fetchSquads | Public | - | 500-503 | 4 | async | -
+  METHOD | SdapiClient.fetchTeamSquad | Public | - | 506-520 | 15 | async | -
+  METHOD | SdapiClient.fetchTournamentSquads | Public | - | 523-549 | 27 | async | -
+  METHOD | SdapiClient.fetchSeasonStats | Public | - | 554-589 | 36 | async | -
+  METHOD | SdapiClient.fetchPlayerCareer | Public | - | 594-605 | 12 | async | -
+  METHOD | SdapiClient.fetchPlayerById | Public | - | 610-614 | 5 | async | -
+  METHOD | SdapiClient.fetchFixturesByGameTypeAndDateRange | Public | - | 620-642 | 23 | async | -
+  METHOD | SdapiClient.fetchMatchPreview | Public | - | 648-650 | 3 | async | -
+  METHOD | SdapiClient.fetchMatchPredictions | Public | - | 656-658 | 3 | async | -
+  METHOD | SdapiClient.fetchMatchFacts | Public | - | 663-665 | 3 | async | -
+  METHOD | SdapiClient.fetchMatchInsights | Public | - | 670-680 | 11 | async | -
+  METHOD | SdapiClient.#fetchCricketFixtureFeed | Private | - | 682-698 | 17 | async | -
+  METHOD | SdapiClient.fetchLiveWinProbability | Public | - | 704-712 | 9 | async | -
+  METHOD | SdapiClient.#resolveFixtureUuid | Private | - | 717-745 | 29 | async | -
+  METHOD | SdapiClient.#readCachedFeed | Private | - | 747-756 | 10 | async | -
+  METHOD | SdapiClient.#writeCachedFeed | Private | - | 758-770 | 13 | async | -
+  METHOD | SdapiClient.#executeGetRequest | Private | - | 775-813 | 39 | async | -
+  METHOD | SdapiClient.#executeGetRequestOnce | Private | - | 815-939 | 125 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/schedule-match-service/src/integrations/sdapi.client.ts (943 LOC)
+  FAT_FUNCTION_CANDIDATE: SdapiClient.getAccessToken (L117-192, 76 LOC)
+  FAT_FUNCTION_CANDIDATE: SdapiClient.fetchFixturesAndResults (L202-372, 171 LOC)
+  FAT_FUNCTION_CANDIDATE: SdapiClient.#executeGetRequestOnce (L815-939, 125 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L35 | new Map() | module-top-level | sharedInFlightRequests
+  L39 | new Map() | module-top-level | sharedUnavailableRosterUntil
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 786, 828
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (3 hits):
+    L82 | await new Promise((resolve) => setTimeout(resolve, ms));
+    L155 | const timeoutId = setTimeout(() => controller.abort(), this.requestTimeoutMs);
+    L858 | const timeoutId = setTimeout(() => controller.abort(), this.requestTimeoutMs);
+  [S3_STORAGE] (7 hits):
+    L3 | import { getScrapeSdapiSource, ScrapeSdapiSource, s3OnlySource, SdapiArchiveReader, metricsArchiveEn
+    L118 | if (s3OnlySource()) return null;
+    L203 | if (s3OnlySource()) return { match: this.scrape.fixtures({ calendar: compId }) };
+    L376 | if (!s3OnlySource()) return null;
+    L511 | if (!s3OnlySource() && !/^\d+$/.test(cleanId)) return null;
+    L531 | .filter((candidate) => s3OnlySource() || /^\d+$/.test(candidate));
+    L780 | if (s3OnlySource()) return await this.scrape.lookupUrl(url) ?? (cacheEtagKey ? await this.archive.lo
+  [REDIS_OR_QUEUE] (13 hits):
+    L7 | import { redisClient } from '../config/redis.config';
+    L44 | private get scrape(): ScrapeSdapiSource { return this.scrapeSource ?? getScrapeSdapiSource('cricket'
+    L45 | private readonly archive = new SdapiArchiveReader({ sport: 'cricket', index: archiveIndex as SdapiAr
+    L121 | await redisClient.set(this.tokenCacheKey, env.SDAPI_ACCESS_TOKEN, 'EX', 1800);
+    L137 | cachedToken = await redisClient.get(this.tokenCacheKey);
+    L182 | await redisClient.set(this.tokenCacheKey, accessToken, 'EX', Math.max(expiresIn - 60, 60));
+    L722 | const cached = await redisClient.get(cacheKey);
+    L738 | await redisClient.set(cacheKey, uuid, 'EX', 7 * 24 * 3600);
+    L750 | const cachedBody = await redisClient.get(`body:${cacheEtagKey}`);
+    L765 | await redisClient.set(`body:${cacheEtagKey}`, JSON.stringify(data), 'EX', ttl);
+    L766 | if (etag) await redisClient.set(`etag:${cacheEtagKey}`, etag, 'EX', ttl);
+    L830 | async (value: unknown) => { await redisClient.set(`body:${cacheEtagKey}`, JSON.stringify(value), 'EX
+    L848 | const storedEtag = await redisClient.get(`etag:${cacheEtagKey}`);
+  [EXTERNAL_HTTP_OR_SDK] (3 hits):
+    L157 | return await fetch(url, {
+    L860 | return await fetch(url, {
+    L886 | const retryRes = await fetch(url, {
+  [VENDOR_OPTA_SDAPI] (59 hits):
+    L4 | import archiveIndex from './sdapi-archive-index.json';
+    L50 | private readonly tokenCacheKey = 'sdapi:access_token';
+    L68 | 'SDAPI circuit breaker opened after consecutive failures'
+    L108 | logger.warn({ attempt, backoffMs, description }, 'Retrying SDAPI request after recoverable failure')
+    L129 | logger.warn('SDAPI credentials are not configured in environment variables');
+    L144 | logger.info('Fetching new SDAPI access token');
+    L168 | 'SDAPI access token fetch'
+    L173 | logger.error({ status: response.status, errorText }, 'Failed to fetch SDAPI access token');
+    L186 | logger.info({ expiresIn }, 'Successfully fetched SDAPI access token');
+    L189 | logger.error({ message: (error as Error).message, stack: (error as Error).stack }, 'Error fetching S
+    L219 | ? `&tmcl=urn:perform:opta:tournamentcalendar:${compId}`
+    L233 | `MA1 Fixtures & Results [page ${page}]`
+    L340 | logger.warn('MA1 fixtures pagination returned no matches');
+    L369 | 'MA1 fixtures pages merged (near-today first)'
+    L377 | const id = matchId.replace(/^urn:perform:opta:fixture:/, '').trim();
+    ... (+44 more)
+  [JSON_PARSE_SITES] (1 hits):
+    L752 | return JSON.parse(cachedBody) as Record<string, unknown>;
+  [PAYLOAD_BRANCH] (4 hits):
+    L128 | if (!env.SDAPI_API_KEY || !env.SDAPI_CLIENT_ID || !env.SDAPI_CLIENT_SECRET) {
+    L631 | if (!Number.isFinite(gameTypeId) || !from || !to) return null;
+    L696 | const fallback = `${this.baseUrl}/cricketdata/${resource}?fx=${uuid}&_fmt=json${extraQuery}`;
+    L697 | return this.#executeGetRequest(fallback, `${description} query [${uuid}]`);
+  [DORMANT_OR_MODE_GATED] (6 hits):
+    L118 | if (s3OnlySource()) return null;
+    L203 | if (s3OnlySource()) return { match: this.scrape.fixtures({ calendar: compId }) };
+    L376 | if (!s3OnlySource()) return null;
+    L511 | if (!s3OnlySource() && !/^\d+$/.test(cleanId)) return null;
+    L531 | .filter((candidate) => s3OnlySource() || /^\d+$/.test(candidate));
+    L780 | if (s3OnlySource()) return await this.scrape.lookupUrl(url) ?? (cacheEtagKey ? await this.archive.lo
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

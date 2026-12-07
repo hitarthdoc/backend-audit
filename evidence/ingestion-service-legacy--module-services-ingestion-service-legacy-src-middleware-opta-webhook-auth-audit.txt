@@ -1,0 +1,94 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/ingestion-service-legacy | INGESTION_WEBHOOK | services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts | INGESTION_WEBHOOK | 170 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts:L3 (STATIC) -> ../config/env.config (outside scanned batch)
+    services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts:L4 (STATIC) -> ../utils/logger (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts | deploy_unit: services/ingestion-service-legacy | unit_type: INGESTION_WEBHOOK | total lines: 170
+IMPORTS: relative=2 | package=2
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | express
+  L3 | REL | STATIC | ../config/env.config
+  L4 | REL | STATIC | ../utils/logger
+EXPORTS (3): line | kind | name
+  L23 | function | resolveTrustedClientIp
+  L90 | function | optaWebhookAuthMiddleware
+  L149 | function | internalRouteAuthMiddleware
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | timingSafeStringEqual | Local | - | 10-17 | 8 | sync | -
+  FUNCTION | resolveTrustedClientIp | Public | - | 23-30 | 8 | sync | -
+  FUNCTION | ipv4ToInt | Local | - | 32-46 | 15 | sync | -
+  FUNCTION | isIpv4InCidr | Local | - | 48-61 | 14 | sync | -
+  FUNCTION | isSourceIpAllowed | Local | - | 63-71 | 9 | sync | -
+  FUNCTION | getWebhookApiKey | Local | - | 73-85 | 13 | sync | -
+  FUNCTION | optaWebhookAuthMiddleware | Public | - | 90-128 | 39 | sync | -
+  FUNCTION | getProvidedInternalToken | Local | - | 132-144 | 13 | sync | -
+  FUNCTION | internalRouteAuthMiddleware | Public | - | 149-169 | 21 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (20 hits):
+    L73 | function getWebhookApiKey(req: Request): string | undefined {
+    L77 | (req.headers['x-webhook-secret'] as string | undefined) ||
+    L78 | (req.headers['x-opta-webhook-secret'] as string | undefined);
+    L90 | export function optaWebhookAuthMiddleware(req: Request, res: Response, next: NextFunction) {
+    L91 | const sourceAllowlist = env.OPTA_WEBHOOK_SOURCE_ALLOWLIST
+    L92 | ? env.OPTA_WEBHOOK_SOURCE_ALLOWLIST.split(',').map((entry) => entry.trim()).filter(Boolean)
+    L94 | const apiKeyConfigured = Boolean(env.OPTA_WEBHOOK_SECRET);
+    L96 | isProdLike || env.OPTA_WEBHOOK_REQUIRE_API_KEY || sourceAllowlist.length === 0;
+    L99 | logger.error('Neither OPTA allowlist nor OPTA_WEBHOOK_SECRET configured; refusing webhook');
+    L100 | return res.status(503).json({ success: false, error: 'Webhook trust controls are not configured' });
+    L107 | logger.warn({ clientIp }, 'Rejected OPTA webhook request from non-allowlisted source');
+    L108 | return res.status(403).json({ success: false, error: 'Webhook source is not allowed' });
+    L113 | logger.error('OPTA_WEBHOOK_SECRET is required but not configured');
+    L114 | return res.status(503).json({ success: false, error: 'Webhook API key is not configured' });
+    L116 | const provided = getWebhookApiKey(req);
+    ... (+5 more)
+  [VENDOR_OPTA_SDAPI] (3 hits):
+    L78 | (req.headers['x-opta-webhook-secret'] as string | undefined);
+    L99 | logger.error('Neither OPTA allowlist nor OPTA_WEBHOOK_SECRET configured; refusing webhook');
+    L107 | logger.warn({ clientIp }, 'Rejected OPTA webhook request from non-allowlisted source');
+  [PAYLOAD_BRANCH] (5 hits):
+    L40 | if (!Number.isInteger(octet) || octet < 0 || octet > 255) {
+    L53 | if (ipInt === null || networkInt === null || !Number.isInteger(prefix) || prefix < 0 || prefix > 32)
+    L76 | const legacy =
+    L79 | if (legacy?.trim()) return legacy.trim();
+    L96 | isProdLike || env.OPTA_WEBHOOK_REQUIRE_API_KEY || sourceAllowlist.length === 0;
+  [DORMANT_OR_MODE_GATED] (3 hits):
+    L100 | return res.status(503).json({ success: false, error: 'Webhook trust controls are not configured' });
+    L114 | return res.status(503).json({ success: false, error: 'Webhook API key is not configured' });
+    L155 | return res.status(503).json({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

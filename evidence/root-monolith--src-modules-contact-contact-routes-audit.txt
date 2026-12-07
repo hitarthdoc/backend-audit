@@ -1,0 +1,270 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/modules/contact/contact.routes.ts, src/lib/emailTemplates.ts, src/lib/mailer.ts, src/modules/contact/contact.controller.ts, src/modules/contact/contact.service.ts, src/modules/contact/contact.validators.ts, src/services/supabase/client.ts
+Code files scanned (excluding tests): 7
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  root-monolith | API_ROUTER | src/modules/contact/contact.controller.ts
+  root-monolith | API_ROUTER | src/modules/contact/contact.routes.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    src/modules/contact/contact.controller.ts -> src/modules/contact/contact.validators.ts (L4, STATIC)
+    src/modules/contact/contact.controller.ts -> src/modules/contact/contact.service.ts (L5, STATIC)
+    src/modules/contact/contact.routes.ts -> src/modules/contact/contact.controller.ts (L3, STATIC)
+    src/modules/contact/contact.service.ts -> src/lib/emailTemplates.ts (L1, STATIC)
+    src/modules/contact/contact.service.ts -> src/lib/mailer.ts (L2, STATIC)
+    src/modules/contact/contact.service.ts -> src/services/supabase/client.ts (L3, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/modules/contact/contact.routes.ts | API_ROUTER | 182 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/lib/mailer.ts:L1 (STATIC) -> ../config/env (outside scanned batch)
+    src/lib/mailer.ts:L2 (STATIC) -> ./providers/mail-provider.interface (outside scanned batch)
+    src/lib/mailer.ts:L3 (STATIC) -> ./providers/ses.provider (outside scanned batch)
+    src/lib/mailer.ts:L4 (STATIC) -> ./providers/sendgrid.provider (outside scanned batch)
+    src/services/supabase/client.ts:L3 (STATIC) -> ../../config/env (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/lib/emailTemplates.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 330
+IMPORTS: relative=0 | package=0
+EXPORTS (4): line | kind | name
+  L1 | type | ContactInput
+  L9 | type | SubmissionResult
+  L80 | const | teamNotificationTemplate
+  L184 | const | autoReplyTemplate
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | ContactInput | Public | - | 1-7 | 7 | - | -
+  INTERFACE | SubmissionResult | Public | - | 9-11 | 3 | - | -
+  ARROW_FN | baseWrapper | Local | - | 13-78 | 66 | sync | FAT_FUNCTION_CANDIDATE
+  ARROW_FN | teamNotificationTemplate | Public | - | 80-182 | 103 | sync | FAT_FUNCTION_CANDIDATE
+  ARROW_FN | autoReplyTemplate | Public | - | 184-329 | 146 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: baseWrapper (L13-78, 66 LOC)
+  FAT_FUNCTION_CANDIDATE: teamNotificationTemplate (L80-182, 103 LOC)
+  FAT_FUNCTION_CANDIDATE: autoReplyTemplate (L184-329, 146 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [UI_PRESENTATION_LEAK] (2 hits):
+    L126 | <span style="font-size:14px; color:${data.mobile ? '#1c1c1c' : '#bbb'};">${data.mobile ?? '—'}</span
+    L134 | <span style="font-size:14px; color:${data.company ? '#1c1c1c' : '#bbb'};">${data.company ?? '—'}</sp
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/lib/mailer.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 33
+IMPORTS: relative=4 | package=0
+  L1 | REL | STATIC | ../config/env
+  L2 | REL | STATIC | ./providers/mail-provider.interface
+  L3 | REL | STATIC | ./providers/ses.provider
+  L4 | REL | STATIC | ./providers/sendgrid.provider
+EXPORTS (3): line | kind | name
+  L6 | type | MailOptions
+  L26 | function | sendMail
+  L30 | function | verifyMailer
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | MailOptions | Public | - | 6-13 | 8 | - | -
+  FUNCTION | createProvider | Local | - | 15-22 | 8 | sync | -
+  FUNCTION | sendMail | Public | - | 26-28 | 3 | async | -
+  FUNCTION | verifyMailer | Public | - | 30-32 | 3 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/contact/contact.controller.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 52
+IMPORTS: relative=2 | package=1
+  L2 | PKG | STATIC | express
+  L4 | REL | STATIC | ./contact.validators
+  L5 | REL | STATIC | ./contact.service
+EXPORTS (2): line | kind | name
+  L7 | const | submitContact
+  L36 | const | getContacts
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | submitContact | Public | - | 7-34 | 28 | async | -
+  ARROW_FN | getContacts | Public | - | 36-51 | 16 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/contact/contact.routes.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 182
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ./contact.controller
+EXPORTS (1): line | kind | name
+  L181 | const | contactUsRoutes
+EXTRACTED_HTTP_ROUTES (2): line | method | path | callee
+  L110 | POST | / | router.post
+  L179 | GET | / | router.get
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (2 hits):
+    L110 | router.post('/', submitContact);
+    L179 | router.get('/', getContacts);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/contact/contact.service.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 55
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../../lib/emailTemplates
+  L2 | REL | STATIC | ../../lib/mailer
+  L3 | REL | STATIC | ../../services/supabase/client
+EXPORTS (3): line | kind | name
+  L5 | type | ContactInput
+  L13 | const | createContactSubmission
+  L45 | const | getAllContactSubmissions
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | ContactInput | Public | - | 5-11 | 7 | - | -
+  ARROW_FN | createContactSubmission | Public | - | 13-43 | 31 | async | -
+  ARROW_FN | getAllContactSubmissions | Public | - | 45-54 | 10 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 32
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/contact/contact.validators.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 35
+IMPORTS: relative=0 | package=1
+  L2 | PKG | STATIC | zod
+EXPORTS (2): line | kind | name
+  L4 | const | contactSchema
+  L34 | type | ContactInput
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | ContactInput | Public | - | 34-34 | 1 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/supabase/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 18
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | @supabase/supabase-js
+  L3 | REL | STATIC | ../../config/env
+EXPORTS (2): line | kind | name
+  L5 | const | supabaseAnonClient
+  L12 | const | supabaseAdminClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (3 hits):
+    L1 | import { createClient } from '@supabase/supabase-js';
+    L5 | export const supabaseAnonClient = createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY, {
+    L12 | export const supabaseAdminClient = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

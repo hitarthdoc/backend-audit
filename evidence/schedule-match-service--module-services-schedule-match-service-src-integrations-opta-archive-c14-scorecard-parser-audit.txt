@@ -1,0 +1,60 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/integrations/opta-archive/c14-scorecard-parser.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/integrations/opta-archive/c14-scorecard-parser.ts | DORMANT_OR_EXTERNAL_CALLER | 268 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/integrations/opta-archive/c14-scorecard-parser.ts:L2 (STATIC) -> ./c14Summary (outside scanned batch)
+    services/schedule-match-service/src/integrations/opta-archive/c14-scorecard-parser.ts:L3 (STATIC) -> ./xml-parser (outside scanned batch)
+    services/schedule-match-service/src/integrations/opta-archive/c14-scorecard-parser.ts:L4 (STATIC) -> ./scorecard.types (outside scanned batch)
+    services/schedule-match-service/src/integrations/opta-archive/c14-scorecard-parser.ts:L17 (STATIC) -> ./opta-status-map (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/integrations/opta-archive/c14-scorecard-parser.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 268
+IMPORTS: relative=4 | package=0
+  L2 | REL | STATIC | ./c14Summary
+  L3 | REL | STATIC | ./xml-parser
+  L4 | REL | STATIC | ./scorecard.types
+  L17 | REL | STATIC | ./opta-status-map
+EXPORTS (1): line | kind | name
+  L51 | function | parseC14Scorecard
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | TeamRow | Local | - | 18-18 | 1 | - | -
+  FUNCTION | parseC14Scorecard | Public | - | 51-267 | 217 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseC14Scorecard (L51-267, 217 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (7): 80, 155, 157, 159, 159, 160, 160
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L17 | import { mapOptaStatus } from './opta-status-map';
+  [PAYLOAD_BRANCH] (1 hits):
+    L112 | dismissalId === 0 || dismissalId === 9 || dismissalId === 16 || dismissalId === 17;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,143 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-engine/engine.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-engine/engine.ts | DORMANT_OR_EXTERNAL_CALLER | 769 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/gev-engine/engine.ts:L10 (STATIC) -> ./vector (outside scanned batch)
+    services/football-service/src/services/gev-engine/engine.ts:L11 (STATIC) -> ./kinematics (outside scanned batch)
+    services/football-service/src/services/gev-engine/engine.ts:L12 (STATIC) -> ./ball (outside scanned batch)
+    services/football-service/src/services/gev-engine/engine.ts:L13 (STATIC) -> ./dispatcher (outside scanned batch)
+    services/football-service/src/services/gev-engine/engine.ts:L14 (STATIC) -> ./formation (outside scanned batch)
+    services/football-service/src/services/gev-engine/engine.ts:L15 (STATIC) -> ./agent (outside scanned batch)
+    services/football-service/src/services/gev-engine/engine.ts:L16 (STATIC) -> ./tactics (outside scanned batch)
+    services/football-service/src/services/gev-engine/engine.ts:L17 (STATIC) -> ./brain-state (outside scanned batch)
+    services/football-service/src/services/gev-engine/engine.ts:L18 (STATIC) -> ./brain (outside scanned batch)
+    services/football-service/src/services/gev-engine/engine.ts:L19 (STATIC) -> ./parser (outside scanned batch)
+    services/football-service/src/services/gev-engine/engine.ts:L24 (STATIC) -> ./timeline (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-engine/engine.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 769 | FAT_FILE_CANDIDATE
+IMPORTS: relative=11 | package=0
+  L10 | REL | STATIC | ./vector
+  L11 | REL | STATIC | ./kinematics
+  L12 | REL | STATIC | ./ball
+  L13 | REL | STATIC | ./dispatcher
+  L14 | REL | STATIC | ./formation
+  L15 | REL | STATIC | ./agent
+  L16 | REL | STATIC | ./tactics
+  L17 | REL | STATIC | ./brain-state
+  L18 | REL | STATIC | ./brain
+  L19 | REL | STATIC | ./parser
+  L24 | REL | STATIC | ./timeline
+EXPORTS (16): line | kind | name
+  L26 | const | DEFAULT_FORMATION
+  L27 | const | BALL_SPOT_MAX_SPEED
+  L29 | const | BALL_STAGING_SECS
+  L30 | const | HOLD_STAGING_SECS
+  L31 | const | BALL_SETTLE_STEP
+  L32 | const | BALL_CLAIM_RADIUS
+  L33 | const | PICKUP_HORIZON_SECS
+  L34 | const | EVENT_FEED_CAPACITY
+  L36 | const | TEAM_HOME
+  L37 | const | TEAM_AWAY
+  L38 | const | TEAM_BALL
+  L40 | type | SimulationConfig
+  L47 | const | DEFAULT_CONFIG
+  L49 | type | EventRecord
+  L78 | function | ballSpotExpected
+  L143 | class | SimulationEngine
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | SimulationConfig | Public | - | 40-45 | 6 | - | -
+  INTERFACE | EventRecord | Public | - | 49-56 | 8 | - | -
+  TYPE | SetPieceKind | Local | - | 58-58 | 1 | - | -
+  INTERFACE | SetPiece | Local | - | 60-66 | 7 | - | -
+  INTERFACE | LineBlock | Local | - | 68-75 | 8 | - | -
+  FUNCTION | ballSpotExpected | Public | - | 78-80 | 3 | sync | -
+  FUNCTION | initialBlock | Local | - | 82-96 | 15 | sync | -
+  FUNCTION | desiredLineProgs | Local | - | 99-111 | 13 | sync | -
+  FUNCTION | approachProg | Local | - | 114-119 | 6 | sync | -
+  FUNCTION | approachScalar | Local | - | 121-125 | 5 | sync | -
+  FUNCTION | minBy | Local | - | 128-136 | 9 | sync | -
+  FUNCTION | cmpStr | Local | - | 139-141 | 3 | sync | -
+  CLASS | SimulationEngine | Public | - | 143-768 | 626 | - | -
+  CONSTRUCTOR | SimulationEngine.constructor | Public | - | 174-242 | 69 | sync | FAT_FUNCTION_CANDIDATE
+  METHOD | SimulationEngine.ballPos | Public | - | 244-246 | 3 | sync | -
+  METHOD | SimulationEngine.anchors | Public | - | 248-250 | 3 | sync | -
+  METHOD | SimulationEngine.holdLines | Public | - | 252-254 | 3 | sync | -
+  METHOD | SimulationEngine.setPieceKind | Public | - | 256-258 | 3 | sync | -
+  METHOD | SimulationEngine.agentIndex | Public | - | 260-262 | 3 | sync | -
+  METHOD | SimulationEngine.step | Public | - | 264-266 | 3 | sync | -
+  METHOD | SimulationEngine.tick | Public | - | 268-298 | 31 | sync | -
+  METHOD | SimulationEngine.eventBallSpot | Private | - | 300-302 | 3 | sync | -
+  METHOD | SimulationEngine.nextBallEvent | Private | - | 305-312 | 8 | sync | -
+  METHOD | SimulationEngine.prePositionBall | Private | - | 315-346 | 32 | sync | -
+  METHOD | SimulationEngine.pickupLooseBall | Private | - | 349-359 | 11 | sync | -
+  METHOD | SimulationEngine.bringBallTo | Private | - | 362-367 | 6 | sync | -
+  METHOD | SimulationEngine.choreograph | Private | - | 370-418 | 49 | sync | -
+  METHOD | SimulationEngine.shotTarget | Private | - | 421-433 | 13 | sync | -
+  METHOD | SimulationEngine.offsideLineX | Public | - | 436-444 | 9 | sync | -
+  METHOD | SimulationEngine.recordEvent | Private | - | 446-477 | 32 | sync | -
+  METHOD | SimulationEngine.updateBall | Private | - | 479-484 | 6 | sync | -
+  METHOD | SimulationEngine.updateSetPiece | Private | - | 486-493 | 8 | sync | -
+  METHOD | SimulationEngine.restartUntil | Private | - | 496-500 | 5 | sync | -
+  METHOD | SimulationEngine.preparePeriodRestart | Private | - | 503-509 | 7 | sync | -
+  METHOD | SimulationEngine.applySubstitutions | Private | - | 512-524 | 13 | sync | -
+  METHOD | SimulationEngine.reidentify | Private | - | 527-557 | 31 | sync | -
+  METHOD | SimulationEngine.startKickoff | Private | - | 559-564 | 6 | sync | -
+  METHOD | SimulationEngine.updateAnchors | Private | - | 567-639 | 73 | sync | FAT_FUNCTION_CANDIDATE
+  METHOD | SimulationEngine.nearestTaker | Private | - | 641-643 | 3 | sync | -
+  METHOD | SimulationEngine.assignSlots | Private | - | 646-660 | 15 | sync | -
+  METHOD | SimulationEngine.positionSetPiece | Private | - | 662-674 | 13 | sync | -
+  METHOD | SimulationEngine.positionKickoff | Private | - | 677-698 | 22 | sync | -
+  METHOD | SimulationEngine.enforceKickoffCircle | Private | - | 701-715 | 15 | sync | -
+  METHOD | SimulationEngine.positionCorner | Private | - | 718-735 | 18 | sync | -
+  METHOD | SimulationEngine.positionFreeKick | Private | - | 738-749 | 12 | sync | -
+  METHOD | SimulationEngine.updatePossession | Private | - | 751-753 | 3 | sync | -
+  METHOD | SimulationEngine.runFor | Public | - | 755-758 | 4 | sync | -
+  METHOD | SimulationEngine.runToEnd | Public | - | 760-763 | 4 | sync | -
+  METHOD | SimulationEngine.agentCount | Public | - | 765-767 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/gev-engine/engine.ts (769 LOC)
+  FAT_FUNCTION_CANDIDATE: SimulationEngine.constructor (L174-242, 69 LOC)
+  FAT_FUNCTION_CANDIDATE: SimulationEngine.updateAnchors (L567-639, 73 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (5): line | kind | scope | owner
+  L164 | new Map() | class-field | SimulationEngine.laneY
+  L166 | new Map() | class-field | SimulationEngine.eventLookup
+  L169 | new Map() | class-field | SimulationEngine.agentIdx
+  L170 | new Map() | class-field | SimulationEngine.pendingSubs
+  L172 | new Map() | class-field | SimulationEngine.anchorBuffer
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 230
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (4 hits):
+    L79 | return isDeadBallEvent(typeId) || typeId === EVENT_TYPE_FOUL || isBallEvent(typeId);
+    L93 | const d = (s: number, n: number, fallback: number) => (n > 0 ? f32(s / n) : fallback);
+    L408 | : receiverEta ?? nextEta ?? natural;
+    L690 | if (agent.isGoalkeeper || agent.id === taker || agent.id === second) continue;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

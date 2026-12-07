@@ -1,0 +1,58 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/scripts/replay-ball-turns-report.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/scripts/replay-ball-turns-report.ts | DORMANT_OR_EXTERNAL_CALLER | 36 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/scripts/replay-ball-turns-report.ts:L7 (DYNAMIC) -> ../src/services/opta-archive-gev.service (outside scanned batch)
+    services/football-service/scripts/replay-ball-turns-report.ts:L8 (DYNAMIC) -> ../src/services/opta-feed-catalog.service (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/scripts/replay-ball-turns-report.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 36
+IMPORTS: relative=2 | package=3
+  L2 | PKG | STATIC | node:fs
+  L2 | PKG | STATIC | node:os
+  L2 | PKG | STATIC | node:path
+  L7 | REL | DYNAMIC | ../src/services/opta-archive-gev.service
+  L8 | REL | DYNAMIC | ../src/services/opta-feed-catalog.service
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (6): 11, 13, 13, 16, 24, 24
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (3): 3, 3, 16
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L7 | const { OptaArchiveGevService } = await import('../src/services/opta-archive-gev.service');
+    L8 | const { optaFeedCatalogService } = await import('../src/services/opta-feed-catalog.service');
+  [SYNC_IO_OR_CPU_BLOCK] (1 hits):
+    L3 | for (const line of fs.readFileSync(path.resolve(__dirname, '../../../.env'), 'utf8').split(/\r?\n/))
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

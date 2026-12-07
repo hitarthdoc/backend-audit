@@ -1,0 +1,315 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/controllers/football-leaderboard.controller.ts, services/football-service/src/services/football-leaderboard.service.ts, services/football-service/src/services/football-leaderboard-format.ts
+Code files scanned (excluding tests): 3
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/football-service | API_ROUTER | services/football-service/src/controllers/football-leaderboard.controller.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/football-service/src/controllers/football-leaderboard.controller.ts -> services/football-service/src/services/football-leaderboard.service.ts (L3, STATIC)
+    services/football-service/src/services/football-leaderboard.service.ts -> services/football-service/src/services/football-leaderboard-format.ts (L18, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/controllers/football-leaderboard.controller.ts | API_ROUTER | 90 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/controllers/football-leaderboard.controller.ts:L1 (STATIC) -> ../services/football-player-names (outside scanned batch)
+    services/football-service/src/controllers/football-leaderboard.controller.ts:L4 (STATIC) -> ../services/football-standings.service (outside scanned batch)
+    services/football-service/src/controllers/football-leaderboard.controller.ts:L5 (STATIC) -> ../services/football-home-schedule.service (outside scanned batch)
+    services/football-service/src/controllers/football-leaderboard.controller.ts:L6 (STATIC) -> ../utils/logger (outside scanned batch)
+    services/football-service/src/services/football-leaderboard-format.ts:L1 (STATIC) -> ../utils/opta-xg (outside scanned batch)
+    services/football-service/src/services/football-leaderboard.service.ts:L2 (STATIC) -> ./football-metrics.service (outside scanned batch)
+    services/football-service/src/services/football-leaderboard.service.ts:L3 (STATIC) -> ../config/env.config (outside scanned batch)
+    services/football-service/src/services/football-leaderboard.service.ts:L4 (STATIC) -> ../config/redis.config (outside scanned batch)
+    services/football-service/src/services/football-leaderboard.service.ts:L5 (STATIC) -> ../integrations/sdapi.client (outside scanned batch)
+    services/football-service/src/services/football-leaderboard.service.ts:L6 (STATIC) -> ../utils/football-competition-name (outside scanned batch)
+    services/football-service/src/services/football-leaderboard.service.ts:L7 (STATIC) -> ./football-competition-priority (outside scanned batch)
+    services/football-service/src/services/football-leaderboard.service.ts:L11 (STATIC) -> ./football-home-schedule.service (outside scanned batch)
+    services/football-service/src/services/football-leaderboard.service.ts:L27 (STATIC) -> ./football-player-match-aggregation (outside scanned batch)
+    services/football-service/src/services/football-leaderboard.service.ts:L28 (STATIC) -> ./football-season-metrics-format (outside scanned batch)
+    services/football-service/src/services/football-leaderboard.service.ts:L29 (STATIC) -> ./match-calendar.service (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/controllers/football-leaderboard.controller.ts | deploy_unit: services/football-service | unit_type: API_ROUTER | total lines: 90
+IMPORTS: relative=5 | package=1
+  L1 | REL | STATIC | ../services/football-player-names
+  L2 | PKG | STATIC | express
+  L3 | REL | STATIC | ../services/football-leaderboard.service
+  L4 | REL | STATIC | ../services/football-standings.service
+  L5 | REL | STATIC | ../services/football-home-schedule.service
+  L6 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L17 | class | FootballLeaderboardController
+  L89 | const | footballLeaderboardController
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | parsePage | Local | - | 8-11 | 4 | sync | -
+  FUNCTION | competitionId | Local | - | 13-15 | 3 | sync | -
+  CLASS | FootballLeaderboardController | Public | - | 17-87 | 71 | - | -
+  METHOD | FootballLeaderboardController.getLeagues | Public | - | 18-44 | 27 | async | -
+  METHOD | FootballLeaderboardController.getRankings | Public | - | 46-65 | 20 | async | -
+  METHOD | FootballLeaderboardController.getStandings | Public | - | 67-86 | 20 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (3 hits):
+    L8 | function parsePage(value: unknown, fallback: number): number {
+    L10 | return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+    L14 | return String(req.query.competitionId || req.query.tournamentId || req.query.compId || '').trim();
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-leaderboard-format.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 660 | FAT_FILE_CANDIDATE
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../utils/opta-xg
+EXPORTS (15): line | kind | name
+  L3 | type | FootballLeaderboardTrend
+  L5 | type | LeaderboardSeasonAttacking
+  L14 | type | FootballLeaderboardLeader
+  L45 | type | FootballLeaderboardCategory
+  L108 | const | FOOTBALL_FEATURED_STAT_LABELS
+  L227 | function | shortFootballPosition
+  L239 | function | formatLeaderboardLastFive
+  L245 | function | leaderboardFormHits
+  L249 | function | leaderboardTrend
+  L512 | function | extractFootballRankings
+  L522 | function | formatFootballLeaderboardCategories
+  L563 | function | foldFootballPersonId
+  L570 | function | applyLeaderboardRecentForm
+  L595 | function | applyLeaderboardSeasonAttacking
+  L657 | function | footballLeaderboardHasRenderableData
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | FootballLeaderboardTrend | Public | - | 3-3 | 1 | - | -
+  TYPE | LeaderboardSeasonAttacking | Public | - | 5-12 | 8 | - | -
+  TYPE | FootballLeaderboardLeader | Public | - | 14-43 | 30 | - | -
+  TYPE | FootballLeaderboardCategory | Public | - | 45-50 | 6 | - | -
+  TYPE | RankingPlayer | Local | - | 52-77 | 26 | - | -
+  TYPE | RankingCategory | Local | - | 79-82 | 4 | - | -
+  FUNCTION | asList | Local | - | 192-195 | 4 | sync | -
+  FUNCTION | num | Local | - | 197-200 | 4 | sync | -
+  FUNCTION | optionalNum | Local | - | 202-206 | 5 | sync | -
+  FUNCTION | foldKey | Local | - | 208-210 | 3 | sync | -
+  FUNCTION | playerName | Local | - | 212-218 | 7 | sync | -
+  FUNCTION | firstHttpUrl | Local | - | 220-225 | 6 | sync | -
+  FUNCTION | shortFootballPosition | Public | - | 227-237 | 11 | sync | -
+  FUNCTION | formatLeaderboardLastFive | Public | - | 239-243 | 5 | sync | -
+  FUNCTION | leaderboardFormHits | Public | - | 245-247 | 3 | sync | -
+  FUNCTION | leaderboardTrend | Public | - | 249-257 | 9 | sync | -
+  FUNCTION | parseLastFive | Local | - | 259-272 | 14 | sync | -
+  FUNCTION | rankingMap | Local | - | 274-285 | 12 | sync | -
+  FUNCTION | lookupValue | Local | - | 287-293 | 7 | sync | -
+  FUNCTION | lookupOptional | Local | - | 295-310 | 16 | sync | -
+  FUNCTION | playerStatValue | Local | - | 312-322 | 11 | sync | -
+  FUNCTION | estimatedLeaderboardXg | Local | - | 324-331 | 8 | sync | -
+  FUNCTION | formatGoalConversion | Local | - | 333-342 | 10 | sync | -
+  FUNCTION | resolveList | Local | - | 344-350 | 7 | sync | -
+  FUNCTION | formatXg | Local | - | 352-355 | 4 | sync | -
+  FUNCTION | formatConversion | Local | - | 357-360 | 4 | sync | -
+  FUNCTION | featuredStats | Local | - | 362-392 | 31 | sync | -
+  FUNCTION | statsFor | Local | - | 394-452 | 59 | sync | -
+  FUNCTION | toLeader | Local | - | 454-510 | 57 | sync | -
+  FUNCTION | extractFootballRankings | Public | - | 512-520 | 9 | sync | -
+  FUNCTION | formatFootballLeaderboardCategories | Public | - | 522-561 | 40 | sync | -
+  FUNCTION | foldFootballPersonId | Public | - | 563-568 | 6 | sync | -
+  FUNCTION | applyLeaderboardRecentForm | Public | - | 570-593 | 24 | sync | -
+  FUNCTION | applyLeaderboardSeasonAttacking | Public | - | 595-655 | 61 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | footballLeaderboardHasRenderableData | Public | - | 657-659 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/football-leaderboard-format.ts (660 LOC)
+  FAT_FUNCTION_CANDIDATE: applyLeaderboardSeasonAttacking (L595-655, 61 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L600-654 | 55 | sync | categories.map(...)
+  L604-652 | 49 | sync | category.leaders.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L157 | new Set() | module-top-level | SKIP_RANKINGS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 234
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L1 | import { calculateEstimatedMatchXg } from '../utils/opta-xg';
+    L565 | .replace(/^urn:perform:opta:person:/i, '')
+  [UI_PRESENTATION_LEAK] (34 hits):
+    L31 | stat1: string;
+    L32 | stat2: string;
+    L33 | stat3: string;
+    L34 | stat4: string;
+    L35 | stat5: string;
+    L36 | listMetric: string;
+    L37 | listValue: string;
+    L39 | lastFiveLabel: string;
+    L48 | statLabels: string[];
+    L116 | listMetric: string;
+    L125 | listMetric: 'G/A',
+    L134 | listMetric: 'G/A',
+    L143 | listMetric: 'YC',
+    L152 | listMetric: 'RC',
+    L465 | const listValue =
+    ... (+19 more)
+  [PAYLOAD_BRANCH] (19 hits):
+    L215 | const short = `${player.shortFirstName || ''} ${player.shortLastName || player.lastName || ''}`.trim
+    L217 | return `${player.firstName || ''} ${player.lastName || ''}`.trim() || 'Player';
+    L227 | export function shortFootballPosition(raw: string, fallback = ''): string {
+    L229 | if (!value) return fallback;
+    L236 | return fallback || value.slice(0, 3).toUpperCase();
+    L260 | const raw = player.lastFive ?? player.last5 ?? player.recentGoals;
+    L303 | const list = map.get(key) ?? map.get(foldKey(key)) ?? [];
+    L305 | (player) => foldFootballPersonId(String(player.id || player.playerId || '')) === wanted,
+    L316 | const key = foldKey(String(row.type || row.name || ''));
+    L330 | return calculateEstimatedMatchXg(shots ?? 0, onTarget ?? 0, goals);
+    L410 | const playerId = String(player.id || player.playerId || '');
+    L475 | playerId: String(player.id || player.playerId || `${player.matchName}_${index}`),
+    L477 | teamName: String(player.contestantName || contestant?.name || 'Team'),
+    L478 | teamId: String(player.contestantId || contestant?.id || ''),
+    L489 | role: shortFootballPosition(String(player.position || player.type || ''), spec.role),
+    ... (+4 more)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-leaderboard.service.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 673 | FAT_FILE_CANDIDATE
+IMPORTS: relative=11 | package=1
+  L1 | PKG | STATIC | @arena/s3-client
+  L2 | REL | STATIC | ./football-metrics.service
+  L3 | REL | STATIC | ../config/env.config
+  L4 | REL | STATIC | ../config/redis.config
+  L5 | REL | STATIC | ../integrations/sdapi.client
+  L6 | REL | STATIC | ../utils/football-competition-name
+  L7 | REL | STATIC | ./football-competition-priority
+  L11 | REL | STATIC | ./football-home-schedule.service
+  L18 | REL | STATIC | ./football-leaderboard-format
+  L27 | REL | STATIC | ./football-player-match-aggregation
+  L28 | REL | STATIC | ./football-season-metrics-format
+  L29 | REL | STATIC | ./match-calendar.service
+EXPORTS (6): line | kind | name
+  L31 | type | FootballLeaderboardLeague
+  L39 | type | FootballLeaderboardScreen
+  L62 | function | footballLeaderboardCacheKey
+  L71 | function | footballLeaderboardLeaguesCacheKey
+  L110 | class | FootballLeaderboardService
+  L666 | const | footballLeaderboardService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | FootballLeaderboardLeague | Public | - | 31-37 | 7 | - | -
+  TYPE | FootballLeaderboardScreen | Public | - | 39-47 | 9 | - | -
+  TYPE | ScheduleReader | Local | - | 49-52 | 4 | - | -
+  TYPE | RedisCache | Local | - | 54-57 | 4 | - | -
+  FUNCTION | footballLeaderboardCacheKey | Public | - | 62-69 | 8 | sync | -
+  FUNCTION | footballLeaderboardLeaguesCacheKey | Public | - | 71-73 | 3 | sync | -
+  TYPE | PerformersReader | Local | - | 75-83 | 9 | - | -
+  FUNCTION | flattenSchedule | Local | - | 89-91 | 3 | sync | -
+  FUNCTION | foldName | Local | - | 93-100 | 8 | sync | -
+  FUNCTION | utcDate | Local | - | 102-104 | 3 | sync | -
+  FUNCTION | matchDay | Local | - | 106-108 | 3 | sync | -
+  CLASS | FootballLeaderboardService | Public | - | 110-571 | 462 | - | -
+  CONSTRUCTOR | FootballLeaderboardService.constructor | Public | - | 114-120 | 7 | sync | -
+  METHOD | FootballLeaderboardService.getActiveLeagues | Public | - | 122-131 | 10 | async | -
+  METHOD | FootballLeaderboardService.getLeaderboard | Public | - | 133-199 | 67 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballLeaderboardService.#buildLeaderboard | Private | - | 201-246 | 46 | async | -
+  METHOD | FootballLeaderboardService.#enrichStored | Private | - | 248-265 | 18 | sync | -
+  METHOD | FootballLeaderboardService.#discover | Private | - | 267-306 | 40 | async | -
+  METHOD | FootballLeaderboardService.#withRecentForm | Private | - | 308-377 | 70 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballLeaderboardService.#withSeasonAttacking | Private | - | 379-428 | 50 | async | -
+  METHOD | FootballLeaderboardService.#scheduleForLeagues | Private | - | 430-435 | 6 | async | -
+  METHOD | FootballLeaderboardService.#readEnvelope | Private | - | 437-448 | 12 | async | -
+  METHOD | FootballLeaderboardService.#writeEnvelope | Private | - | 450-466 | 17 | async | -
+  METHOD | FootballLeaderboardService.#readLeagues | Private | - | 468-479 | 12 | async | -
+  METHOD | FootballLeaderboardService.#writeLeagues | Private | - | 481-489 | 9 | async | -
+  METHOD | FootballLeaderboardService.#leaguesFromMatches | Private | - | 491-554 | 64 | sync | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballLeaderboardService.#matchesLeague | Private | - | 556-570 | 15 | sync | -
+  FUNCTION | nearestDistance | Local | - | 573-591 | 19 | sync | -
+  FUNCTION | contestantIdForLeader | Local | - | 593-607 | 15 | sync | -
+  FUNCTION | pickFormMatchIds | Local | - | 609-652 | 44 | sync | -
+  FUNCTION | emptyScreen | Local | - | 654-664 | 11 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/football-leaderboard.service.ts (673 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballLeaderboardService.getLeaderboard (L133-199, 67 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballLeaderboardService.#withRecentForm (L308-377, 70 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballLeaderboardService.#leaguesFromMatches (L491-554, 64 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (3): line | kind | scope | owner
+  L111 | new Map() | class-field | FootballLeaderboardService.#retainedRefresh
+  L112 | new Map() | class-field | FootballLeaderboardService.#retainedRefreshAt
+  L113 | new Map() | class-field | FootballLeaderboardService.#enrichments
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (7): 184, 215, 222, 254, 333, 351, 405
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (11 hits):
+    L1 | import { sourceCacheKey, s3OnlySource } from '@arena/s3-client';
+    L68 | return sourceCacheKey(`football:cache:schedule:leaderboard:v6:${date}:${competitionId || '_'}:${page
+    L72 | return sourceCacheKey(`football:cache:schedule:leagues:leaderboard:v1:${date}`);
+    L155 | if (s3OnlySource()) {
+    L176 | const retained = await this.#readEnvelope(sourceCacheKey(`football:retained:leaderboard:v1:${request
+    L192 | if (s3OnlySource()) this.#enrichStored(envelopeKey, built, targetDate, page, limit);
+    L195 | const retained = await this.#readEnvelope(sourceCacheKey(`football:retained:leaderboard:v1:${query.c
+    L230 | if (!s3OnlySource() || query.awaitEnrichment) {
+    L455 | if (s3OnlySource()) await this.cache.set(key, body);
+    L460 | await this.cache.set(sourceCacheKey(`football:retained:leaderboard:v1:${id}:${value.pagination.page}
+    L484 | if (s3OnlySource()) await this.cache.set(key, JSON.stringify(value));
+  [REDIS_OR_QUEUE] (2 hits):
+    L4 | import { redisClient } from '../config/redis.config';
+    L670 | redisClient,
+  [VENDOR_OPTA_SDAPI] (9 hits):
+    L5 | import { sdapiClient } from '../integrations/sdapi.client';
+    L116 | private readonly sdapi: PerformersReader = sdapiClient,
+    L286 | performers.set(league.id, await this.sdapi.fetchTopPerformers(league.id));
+    L298 | performers.set(league.id, await this.sdapi.fetchTopPerformers(league.id));
+    L313 | if (!this.sdapi.fetchMatchStats) return categories;
+    L351 | return await this.sdapi.fetchMatchStats!(matchId, { onlyCached: true });
+    L384 | if (!this.sdapi.fetchSeasonStats) return categories;
+    L392 | const key = teamId.replace(/^urn:perform:opta:contestant:/i, '').trim().toLowerCase();
+    L405 | return await this.sdapi.fetchSeasonStats!(league.id, teamId, { onlyCached: true });
+  [JSON_PARSE_SITES] (2 hits):
+    L442 | const parsed = JSON.parse(raw) as FootballLeaderboardScreen;
+    L473 | const parsed = JSON.parse(raw) as FootballLeaderboardLeague[];
+  [PAYLOAD_BRANCH] (7 hits):
+    L107 | return String(match.localDate || match.date || '').replace(/Z$/i, '').slice(0, 10);
+    L153 | ?? await this.#readEnvelope(envelopeKey.replace(':leaderboard:v6:', ':leaderboard:v5:'));
+    L334 | const played = (profile?.recentMatches ?? []).filter(match => match.minutes > 0 || match.goals > 0 |
+    L569 | return competition.id === requested || foldName(String(competition.name || '')) === foldName(request
+    L629 | .map((value) => foldName(value) || String(value || '').trim().toLowerCase())
+    L642 | const homeCount = Math.max(counts.get(home) ?? 0, counts.get(homeName) ?? 0);
+    L643 | const awayCount = Math.max(counts.get(away) ?? 0, counts.get(awayName) ?? 0);
+  [DORMANT_OR_MODE_GATED] (5 hits):
+    L155 | if (s3OnlySource()) {
+    L192 | if (s3OnlySource()) this.#enrichStored(envelopeKey, built, targetDate, page, limit);
+    L230 | if (!s3OnlySource() || query.awaitEnrichment) {
+    L455 | if (s3OnlySource()) await this.cache.set(key, body);
+    L484 | if (s3OnlySource()) await this.cache.set(key, JSON.stringify(value));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

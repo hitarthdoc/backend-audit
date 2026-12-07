@@ -1,0 +1,690 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/app.ts, services/ingestion-service/src/config/env.js, services/ingestion-service/src/config/logger.js, services/ingestion-service/src/config/swagger.ts, services/ingestion-service/src/middlewares/auth.middleware.ts, services/ingestion-service/src/middlewares/error.middleware.ts, services/ingestion-service/src/middlewares/http-logger.middleware.ts, services/ingestion-service/src/middlewares/not-found.middleware.ts, services/ingestion-service/src/middlewares/request-context.middleware.ts, services/ingestion-service/src/models/opta/opta-feed-metadata.ts, services/ingestion-service/src/models/webhookEvent.ts, services/ingestion-service/src/services/cache/redis.client.js, services/ingestion-service/src/services/queue/opta-feed-job.ts, services/ingestion-service/src/services/queue/opta-feed.queue.ts, services/ingestion-service/src/services/queue/webhook.queue.ts, services/ingestion-service/src/services/supabase/client.ts, services/ingestion-service/src/types/auth.ts
+Code files scanned (excluding tests): 17
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/ingestion-service | API_ROUTER | services/ingestion-service/src/app.ts
+  services/ingestion-service | INGESTION_WEBHOOK | services/ingestion-service/src/models/webhookEvent.ts
+  services/ingestion-service | INGESTION_WEBHOOK | services/ingestion-service/src/services/queue/webhook.queue.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/ingestion-service/src/app.ts -> services/ingestion-service/src/config/env.js (L8, STATIC)
+    services/ingestion-service/src/app.ts -> services/ingestion-service/src/config/swagger.ts (L9, STATIC)
+    services/ingestion-service/src/app.ts -> services/ingestion-service/src/middlewares/http-logger.middleware.ts (L10, STATIC)
+    services/ingestion-service/src/app.ts -> services/ingestion-service/src/middlewares/request-context.middleware.ts (L11, STATIC)
+    services/ingestion-service/src/app.ts -> services/ingestion-service/src/middlewares/not-found.middleware.ts (L12, STATIC)
+    services/ingestion-service/src/app.ts -> services/ingestion-service/src/middlewares/error.middleware.ts (L13, STATIC)
+    services/ingestion-service/src/app.ts -> services/ingestion-service/src/services/queue/webhook.queue.ts (L15, STATIC)
+    services/ingestion-service/src/app.ts -> services/ingestion-service/src/services/queue/opta-feed.queue.ts (L16, STATIC)
+    services/ingestion-service/src/app.ts -> services/ingestion-service/src/middlewares/auth.middleware.ts (L17, STATIC)
+    services/ingestion-service/src/config/logger.js -> services/ingestion-service/src/config/env.js (L2, STATIC)
+    services/ingestion-service/src/config/swagger.ts -> services/ingestion-service/src/config/env.js (L2, STATIC)
+    services/ingestion-service/src/middlewares/auth.middleware.ts -> services/ingestion-service/src/config/env.js (L3, STATIC)
+    services/ingestion-service/src/middlewares/auth.middleware.ts -> services/ingestion-service/src/services/supabase/client.ts (L4, STATIC)
+    services/ingestion-service/src/middlewares/auth.middleware.ts -> services/ingestion-service/src/types/auth.ts (L5, STATIC)
+    services/ingestion-service/src/middlewares/error.middleware.ts -> services/ingestion-service/src/config/logger.js (L2, STATIC)
+    services/ingestion-service/src/middlewares/http-logger.middleware.ts -> services/ingestion-service/src/config/logger.js (L2, STATIC)
+    services/ingestion-service/src/services/cache/redis.client.js -> services/ingestion-service/src/config/env.js (L2, STATIC)
+    services/ingestion-service/src/services/cache/redis.client.js -> services/ingestion-service/src/config/logger.js (L3, STATIC)
+    services/ingestion-service/src/services/queue/opta-feed-job.ts -> services/ingestion-service/src/models/opta/opta-feed-metadata.ts (L1, STATIC)
+    services/ingestion-service/src/services/queue/opta-feed.queue.ts -> services/ingestion-service/src/services/cache/redis.client.js (L2, STATIC)
+    services/ingestion-service/src/services/queue/opta-feed.queue.ts -> services/ingestion-service/src/config/env.js (L3, STATIC)
+    services/ingestion-service/src/services/queue/opta-feed.queue.ts -> services/ingestion-service/src/services/queue/opta-feed-job.ts (L4, STATIC)
+    services/ingestion-service/src/services/queue/opta-feed.queue.ts -> services/ingestion-service/src/services/queue/opta-feed-job.ts (L6, RE_EXPORT)
+    services/ingestion-service/src/services/queue/opta-feed.queue.ts -> services/ingestion-service/src/services/queue/opta-feed-job.ts (L7, RE_EXPORT)
+    services/ingestion-service/src/services/queue/webhook.queue.ts -> services/ingestion-service/src/services/cache/redis.client.js (L2, STATIC)
+    services/ingestion-service/src/services/queue/webhook.queue.ts -> services/ingestion-service/src/config/env.js (L3, STATIC)
+    services/ingestion-service/src/services/queue/webhook.queue.ts -> services/ingestion-service/src/models/webhookEvent.ts (L4, STATIC)
+    services/ingestion-service/src/services/supabase/client.ts -> services/ingestion-service/src/config/env.js (L1, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/app.ts | API_ROUTER | 73 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/app.ts:L7 (STATIC) -> ./constants/app.js (outside scanned batch)
+    services/ingestion-service/src/app.ts:L14 (STATIC) -> ./routes/index.js (outside scanned batch)
+    services/ingestion-service/src/app.ts:L18 (STATIC) -> ./modules/metrics/metrics.routes.js (outside scanned batch)
+    services/ingestion-service/src/config/swagger.ts:L1 (STATIC) -> ../constants/app.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  services/ingestion-service/src/config/env (.js, .ts)
+  services/ingestion-service/src/config/logger (.js, .ts)
+  services/ingestion-service/src/services/cache/redis.client (.js, .ts)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/app.ts | deploy_unit: services/ingestion-service | unit_type: API_ROUTER | total lines: 73
+IMPORTS: relative=12 | package=6
+  L1 | PKG | STATIC | cors
+  L2 | PKG | STATIC | express
+  L3 | PKG | STATIC | helmet
+  L4 | PKG | STATIC | @bull-board/api
+  L5 | PKG | STATIC | @bull-board/api/bullMQAdapter
+  L6 | PKG | STATIC | @bull-board/express
+  L7 | REL | STATIC | ./constants/app.js
+  L8 | REL | STATIC | ./config/env.js
+  L9 | REL | STATIC | ./config/swagger.js
+  L10 | REL | STATIC | ./middlewares/http-logger.middleware.js
+  L11 | REL | STATIC | ./middlewares/request-context.middleware.js
+  L12 | REL | STATIC | ./middlewares/not-found.middleware.js
+  L13 | REL | STATIC | ./middlewares/error.middleware.js
+  L14 | REL | STATIC | ./routes/index.js
+  L15 | REL | STATIC | ./services/queue/webhook.queue.js
+  L16 | REL | STATIC | ./services/queue/opta-feed.queue.js
+  L17 | REL | STATIC | ./middlewares/auth.middleware.js
+  L18 | REL | STATIC | ./modules/metrics/metrics.routes.js
+EXPORTS (1): line | kind | name
+  L20 | function | createApp
+EXTRACTED_HTTP_ROUTES (3): line | method | path | callee
+  L64 | USE | /health | app.use
+  L65 | USE | /metrics | app.use
+  L66 | USE | /queues | app.use
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | createApp | Public | - | 20-72 | 53 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (14 hits):
+    L33 | app.use(
+    L45 | app.use(
+    L51 | app.use(express.json({ limit: '2mb' }));
+    L52 | app.use(requestContextMiddleware);
+    L53 | app.use(httpLoggerMiddleware);
+    L55 | app.get(`${APP_CONSTANTS.DOCS_PATH}/openapi.json`, (_req, res) => {
+    L58 | app.get(APP_CONSTANTS.DOCS_PATH, (_req, res) => {
+    L62 | app.use(APP_CONSTANTS.API_BASE, apiRouter);
+    L63 | app.use(`/${APP_CONSTANTS.API_VERSION}`, apiRouter);
+    L64 | app.use('/health', apiRouter);
+    L65 | app.use('/metrics', metricsRouter);
+    L66 | app.use('/queues', requireApiKey, boardAdapter.getRouter());
+    L68 | app.use(notFoundMiddleware);
+    L69 | app.use(errorMiddleware);
+  [WEBHOOKS] (2 hits):
+    L15 | import { webhookQueue } from './services/queue/webhook.queue.js';
+    L28 | queues: [new BullMQAdapter(webhookQueue), new BullMQAdapter(optaFeedQueue)],
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L16 | import { optaFeedQueue } from './services/queue/opta-feed.queue.js';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/config/env.js | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 88
+IMPORTS: relative=0 | package=3
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | node:path
+  L3 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L76 | const | env
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L28 | SPORTRADAR_BASE_URL: z.string().url().default('https://api.sportradar.com'),
+    L46 | DATA_PROVIDER: z.enum(['sportradar', 'opta']).default('sportradar'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/config/logger.js | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 10
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | pino
+  L2 | REL | STATIC | ./env.js
+EXPORTS (1): line | kind | name
+  L3 | const | logger
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/config/swagger.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 240
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../constants/app.js
+  L2 | REL | STATIC | ./env.js
+EXPORTS (2): line | kind | name
+  L4 | function | buildOpenApiSpec
+  L212 | function | getSwaggerUiHtml
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | buildOpenApiSpec | Public | - | 4-210 | 207 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | getSwaggerUiHtml | Public | - | 212-239 | 28 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: buildOpenApiSpec (L4-210, 207 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L12 | description: 'Sportradar match timeline ingestion, stream control, and cache read APIs.'
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/middlewares/auth.middleware.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 91
+IMPORTS: relative=3 | package=2
+  L1 | PKG | STATIC | jose
+  L2 | PKG | STATIC | express
+  L3 | REL | STATIC | ../config/env.js
+  L4 | REL | STATIC | ../services/supabase/client.js
+  L5 | REL | STATIC | ../types/auth.js
+EXPORTS (4): line | kind | name
+  L40 | function | verifyAccessToken
+  L52 | function | verifyBearerHeader
+  L57 | function | requireApiKey
+  L69 | function | requireAuth
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | readScopesFromJwtClaims | Local | - | 7-19 | 13 | sync | -
+  FUNCTION | readRoles | Local | - | 21-31 | 11 | sync | -
+  FUNCTION | getBearerToken | Local | - | 33-38 | 6 | sync | -
+  FUNCTION | verifyAccessToken | Public | - | 40-50 | 11 | async | -
+  FUNCTION | verifyBearerHeader | Public | - | 52-55 | 4 | async | -
+  FUNCTION | requireApiKey | Public | - | 57-67 | 11 | sync | -
+  FUNCTION | requireAuth | Public | - | 69-90 | 22 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L45 | sub: String(user.id ?? payload.sub ?? ''),
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L60 | return res.status(503).json({ error: 'Internal API key not configured' });
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/middlewares/error.middleware.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 9
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ../config/logger.js
+EXPORTS (1): line | kind | name
+  L4 | function | errorMiddleware
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | errorMiddleware | Public | - | 4-8 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/middlewares/http-logger.middleware.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 24
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ../config/logger.js
+EXPORTS (1): line | kind | name
+  L4 | function | httpLoggerMiddleware
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | httpLoggerMiddleware | Public | - | 4-23 | 20 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/middlewares/not-found.middleware.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 6
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (1): line | kind | name
+  L3 | function | notFoundMiddleware
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | notFoundMiddleware | Public | - | 3-5 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/middlewares/request-context.middleware.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 8
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | node:crypto
+EXPORTS (1): line | kind | name
+  L4 | function | requestContextMiddleware
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | requestContextMiddleware | Public | - | 4-7 | 4 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/models/opta/opta-feed-metadata.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 28
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L1 | type | OptaFeedMetadata
+  L19 | function | toOptaFeedMetadata
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | OptaFeedMetadata | Public | - | 1-5 | 5 | - | -
+  TYPE | HeaderValue | Local | - | 7-7 | 1 | - | -
+  FUNCTION | firstNonEmpty | Local | - | 9-13 | 5 | sync | -
+  FUNCTION | toOptaFeedMetadata | Public | - | 19-27 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L23 | feedType: firstNonEmpty(headers['x-meta-feed-type']) ?? firstNonEmpty(headers['x-meta-feedtype']) ??
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/models/webhookEvent.ts | deploy_unit: services/ingestion-service | unit_type: INGESTION_WEBHOOK | total lines: 40
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (5): line | kind | name
+  L5 | const | rawWebhookPayloadSchema
+  L20 | const | matchEventSchema
+  L32 | type | RawWebhookPayload
+  L33 | type | MatchEvent
+  L37 | function | resolveJobPriority
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | RawWebhookPayload | Public | - | 32-32 | 1 | - | -
+  TYPE | MatchEvent | Public | - | 33-33 | 1 | - | -
+  FUNCTION | resolveJobPriority | Public | - | 37-39 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L35 | new Set() | module-top-level | HIGH_PRIORITY_TYPES
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (2 hits):
+    L5 | export const rawWebhookPayloadSchema = z
+    L32 | export type RawWebhookPayload = z.infer<typeof rawWebhookPayloadSchema>;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/cache/redis.client.js | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 134
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | ioredis
+  L2 | REL | STATIC | ../../config/env.js
+  L3 | REL | STATIC | ../../config/logger.js
+EXPORTS (6): line | kind | name
+  L4 | const | redis
+  L15 | function | bullMQConnectionOpts
+  L27 | const | pubRedis
+  L33 | const | cacheKey
+  L127 | function | setJson
+  L130 | function | getJson
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | bullMQConnectionOpts | Public | - | 15-25 | 11 | sync | -
+  FUNCTION | setJson | Public | - | 127-129 | 3 | async | -
+  FUNCTION | getJson | Public | - | 130-133 | 4 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (3 hits):
+    L1 | import { Redis } from 'ioredis';
+    L4 | export const redis = new Redis(env.REDIS_URL, {
+    L27 | export const pubRedis = new Redis(env.REDIS_PUBSUB_URL, {
+  [JSON_PARSE_SITES] (1 hits):
+    L132 | return raw ? JSON.parse(raw) : null;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/queue/opta-feed-job.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 32
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../../models/opta/opta-feed-metadata.js
+EXPORTS (2): line | kind | name
+  L3 | type | OptaFeedJobData
+  L17 | function | buildOptaFeedJobData
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaFeedJobData | Public | - | 3-14 | 12 | - | -
+  FUNCTION | buildOptaFeedJobData | Public | - | 17-31 | 15 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 7
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import type { OptaFeedMetadata } from '../../models/opta/opta-feed-metadata.js';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/queue/opta-feed.queue.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 47
+IMPORTS: relative=5 | package=1
+  L1 | PKG | STATIC | bullmq
+  L2 | REL | STATIC | ../cache/redis.client.js
+  L3 | REL | STATIC | ../../config/env.js
+  L4 | REL | STATIC | ./opta-feed-job.js
+  L6 | REL | RE_EXPORT | ./opta-feed-job.js
+  L7 | REL | RE_EXPORT | ./opta-feed-job.js
+EXPORTS (9): line | kind | name
+  L6 | re-export | ./opta-feed-job.js
+  L7 | re-export | ./opta-feed-job.js
+  L9 | type | OptaFallbackJobData
+  L18 | type | OptaQueueJobData
+  L20 | const | C50_FALLBACK_DELAY_MS
+  L22 | function | isOptaFallbackJob
+  L26 | function | c50FallbackJobId
+  L31 | const | optaFeedQueue
+  L41 | function | scheduleC50Fallback
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaFallbackJobData | Public | - | 9-16 | 8 | - | -
+  TYPE | OptaQueueJobData | Public | - | 18-18 | 1 | - | -
+  FUNCTION | isOptaFallbackJob | Public | - | 22-24 | 3 | sync | -
+  FUNCTION | c50FallbackJobId | Public | - | 26-29 | 4 | sync | -
+  FUNCTION | scheduleC50Fallback | Public | - | 41-46 | 6 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (2 hits):
+    L1 | import { Queue } from 'bullmq';
+    L31 | export const optaFeedQueue = new Queue<OptaQueueJobData, void, string>('opta-feeds', {
+  [VENDOR_OPTA_SDAPI] (7 hits):
+    L4 | import type { OptaFeedJobData } from './opta-feed-job.js';
+    L6 | export type { OptaFeedJobData } from './opta-feed-job.js';
+    L7 | export { buildOptaFeedJobData } from './opta-feed-job.js';
+    L10 | kind: 'c50-fallback';
+    L23 | return 'kind' in data && data.kind === 'c50-fallback';
+    L28 | return `c50-fallback-${safeGameId}-${data.inningsId}-${data.over}-${data.ball}`;
+    L31 | export const optaFeedQueue = new Queue<OptaQueueJobData, void, string>('opta-feeds', {
+  [PAYLOAD_BRANCH] (3 hits):
+    L10 | kind: 'c50-fallback';
+    L23 | return 'kind' in data && data.kind === 'c50-fallback';
+    L28 | return `c50-fallback-${safeGameId}-${data.inningsId}-${data.over}-${data.ball}`;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/queue/webhook.queue.ts | deploy_unit: services/ingestion-service | unit_type: INGESTION_WEBHOOK | total lines: 21
+IMPORTS: relative=3 | package=1
+  L1 | PKG | STATIC | bullmq
+  L2 | REL | STATIC | ../cache/redis.client.js
+  L3 | REL | STATIC | ../../config/env.js
+  L4 | REL | STATIC | ../../models/webhookEvent.js
+EXPORTS (2): line | kind | name
+  L6 | type | WebhookJobData
+  L12 | const | webhookQueue
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | WebhookJobData | Public | - | 6-9 | 4 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (4 hits):
+    L4 | import type { RawWebhookPayload } from '../../models/webhookEvent.js';
+    L6 | export type WebhookJobData = {
+    L7 | payload: RawWebhookPayload;
+    L12 | export const webhookQueue = new Queue<WebhookJobData, void, string>('sportradar-webhooks', {
+  [REDIS_OR_QUEUE] (2 hits):
+    L1 | import { Queue } from 'bullmq';
+    L12 | export const webhookQueue = new Queue<WebhookJobData, void, string>('sportradar-webhooks', {
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L12 | export const webhookQueue = new Queue<WebhookJobData, void, string>('sportradar-webhooks', {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/supabase/client.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 60
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../../config/env.js
+EXPORTS (2): line | kind | name
+  L10 | function | validateSupabaseAccessToken
+  L31 | function | getActiveTournamentIds
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | SupabaseUserResponse | Local | - | 3-8 | 6 | - | -
+  FUNCTION | validateSupabaseAccessToken | Public | - | 10-24 | 15 | async | -
+  FUNCTION | getActiveTournamentIds | Public | - | 31-59 | 29 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L38 | const timeout = setTimeout(() => controller.abort(), env.SPORTRADAR_REQUEST_TIMEOUT_MS);
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L41 | const response = await fetch(url.toString(), {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/types/auth.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 7
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | type | AuthContext
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | AuthContext | Public | - | 1-6 | 6 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

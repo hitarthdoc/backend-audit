@@ -1,0 +1,1722 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts
+Code files scanned (excluding tests): 33
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  scripts | API_ROUTER | scripts/verify-critical-security.mjs
+  scripts | API_ROUTER | scripts/verify-low-security.mjs
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    scripts/discover-cms-assets.ts -> scripts/lib/cms-asset-importer.ts (L6, STATIC)
+    scripts/import-cms-assets.ts -> scripts/lib/cms-asset-importer.ts (L9, STATIC)
+    scripts/verify-critical-security.mjs -> scripts/validate-compose.mjs (L11, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/analyze-opta-archive-gaps.mjs | DORMANT_OR_EXTERNAL_CALLER | 84 LOC
+    scripts/analyze-opta-f50-time.mjs | DORMANT_OR_EXTERNAL_CALLER | 28 LOC
+    scripts/assets/build-player-portrait-fallbacks.mjs | DORMANT_OR_EXTERNAL_CALLER | 79 LOC
+    scripts/audit-canonical-identity-coverage.ts | DORMANT_OR_EXTERNAL_CALLER | 299 LOC
+    scripts/build-scrape-catalog-overlay.cjs | DORMANT_OR_EXTERNAL_CALLER | 223 LOC
+    scripts/cache/build-shared-metrics-local.cjs | DORMANT_OR_EXTERNAL_CALLER | 394 LOC
+    scripts/cache/migrate-processed-cache.cjs | DORMANT_OR_EXTERNAL_CALLER | 35 LOC
+    scripts/cache/run-staging-migration.cjs | DORMANT_OR_EXTERNAL_CALLER | 47 LOC
+    scripts/contracts/capture-staging-contracts.ts | DORMANT_OR_EXTERNAL_CALLER | 1227 LOC
+    scripts/copy-prod-cms-assets-to-staging.mjs | DORMANT_OR_EXTERNAL_CALLER | 199 LOC
+    scripts/copy-staging-cms-assets.mjs | DORMANT_OR_EXTERNAL_CALLER | 200 LOC
+    scripts/diagnostics/cricket-ad-audit.cjs | DORMANT_OR_EXTERNAL_CALLER | 43 LOC
+    scripts/discover-cms-assets.ts | DORMANT_OR_EXTERNAL_CALLER | 93 LOC
+    scripts/generate-backend-merge-deletion-review.mjs | DORMANT_OR_EXTERNAL_CALLER | 251 LOC
+    scripts/import-cms-assets.ts | DORMANT_OR_EXTERNAL_CALLER | 140 LOC
+    scripts/lib/cricket-catalog-fixture.cjs | DORMANT_OR_EXTERNAL_CALLER | 18 LOC
+    scripts/presort-scrape-catalog.cjs | DORMANT_OR_EXTERNAL_CALLER | 21 LOC
+    scripts/reconcile-opta-c40-identities.ts | DORMANT_OR_EXTERNAL_CALLER | 136 LOC
+    scripts/reconcile-player-stat-scopes.ts | DORMANT_OR_EXTERNAL_CALLER | 501 LOC
+    scripts/recover-opta-scorecard.ts | DORMANT_OR_EXTERNAL_CALLER | 74 LOC
+    scripts/refresh-scrape-catalog.cjs | DORMANT_OR_EXTERNAL_CALLER | 113 LOC
+    scripts/refresh-sdapi-archive-index.ts | DORMANT_OR_EXTERNAL_CALLER | 64 LOC
+    scripts/split-scrape-catalog.cjs | DORMANT_OR_EXTERNAL_CALLER | 42 LOC
+    scripts/upload-pl-cms-assets.mjs | DORMANT_OR_EXTERNAL_CALLER | 452 LOC
+    scripts/upload-pl-cms-via-admin.mjs | DORMANT_OR_EXTERNAL_CALLER | 508 LOC
+    scripts/verify-backend-merge-structure.mjs | DORMANT_OR_EXTERNAL_CALLER | 347 LOC
+    scripts/verify-critical-security.mjs | API_ROUTER | 171 LOC
+    scripts/verify-high-security.mjs | DORMANT_OR_EXTERNAL_CALLER | 147 LOC
+    scripts/verify-live-push-security.mjs | DORMANT_OR_EXTERNAL_CALLER | 86 LOC
+    scripts/verify-low-security.mjs | API_ROUTER | 102 LOC
+    scripts/verify-medium-security.mjs | DORMANT_OR_EXTERNAL_CALLER | 165 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    scripts/recover-opta-scorecard.ts:L8 (STATIC) -> ../services/ingestion-service/src/services/opta/parsers/c14-scorecard-parser.js (outside scanned batch)
+    scripts/recover-opta-scorecard.ts:L9 (STATIC) -> ../services/ingestion-service/src/services/opta/parsers/c14-summary-parser.js (outside scanned batch)
+    scripts/refresh-sdapi-archive-index.ts:L3 (STATIC) -> ../packages/s3-client/src (outside scanned batch)
+    scripts/refresh-sdapi-archive-index.ts:L4 (STATIC) -> ../packages/s3-client/src (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/analyze-opta-archive-gaps.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 84
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | node:fs/promises
+  L2 | PKG | STATIC | node:path
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | gaps | Local | - | 49-68 | 20 | sync | -
+  FUNCTION | top | Local | - | 70-72 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L9 | new Map() | module-top-level | f50Types
+  L10 | new Map() | module-top-level | f13Types
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L4 | const root = path.resolve(process.cwd(), '../opta-archive-2026-08-20');
+    L16 | const feed = /Opta::Feed::XML::Soccer::(F\d+)/i.exec(xml.slice(0, 1200))?.[1]?.toUpperCase()
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/analyze-opta-f50-time.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 28
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | node:fs/promises
+  L2 | PKG | STATIC | node:path
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L6 | new Map() | module-top-level | times
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L4 | const root = path.resolve(process.cwd(), '../opta-archive-2026-08-20');
+    L9 | if (!xml.includes('Opta::Feed::XML::Soccer::F50') || !xml.includes('2650780')) continue;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/assets/build-player-portrait-fallbacks.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 79
+IMPORTS: relative=0 | package=3
+  L3 | PKG | STATIC | node:fs
+  L4 | PKG | STATIC | dotenv
+  L5 | PKG | STATIC | @supabase/supabase-js
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | canonical | Local | - | 10-15 | 6 | sync | -
+  FUNCTION | put | Local | - | 42-49 | 8 | sync | -
+  ARROW_FN | stamp | Local | - | 60-60 | 1 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (5): line | kind | scope | owner
+  L25 | new Map() | module-top-level | groups
+  L31 | new Set() | module-top-level | urls
+  L33 | new Set() | module-top-level | valid
+  L41 | new Set() | module-top-level | conflicts
+  L55 | new Set() | module-top-level | dobs
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L5 | import { createClient } from '@supabase/supabase-js';
+    L8 | const db = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY,
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L36 | const res=await fetch(url,{method:'HEAD',signal:AbortSignal.timeout(12000)});
+  [SYNC_IO_OR_CPU_BLOCK] (3 hits):
+    L7 | const env = {...parse(fs.readFileSync('.env.staging')), ...process.env};
+    L72 | fs.mkdirSync(target, {recursive:true});
+    L73 | fs.writeFileSync(`${target}/verified-player-portraits.json`, JSON.stringify(maps));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/audit-canonical-identity-coverage.ts | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 299
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | @supabase/supabase-js
+EXPORTS (3): line | kind | name
+  L36 | type | CanonicalIdentityAudit
+  L56 | function | canonicalIdentityReleaseDecision
+  L101 | function | auditCanonicalIdentitySnapshot
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | EntityKind | Local | - | 3-3 | 1 | - | -
+  TYPE | EntityRow | Local | - | 5-5 | 1 | - | -
+  TYPE | MappingRow | Local | - | 6-6 | 1 | - | -
+  TYPE | SeasonRow | Local | - | 7-7 | 1 | - | -
+  TYPE | PlayerStatRow | Local | - | 8-8 | 1 | - | -
+  TYPE | MatchRow | Local | - | 9-15 | 7 | - | -
+  TYPE | IdentitySnapshot | Local | - | 17-23 | 7 | - | -
+  TYPE | AuditCount | Local | - | 25-25 | 1 | - | -
+  TYPE | DatabaseIdentityCoverage | Local | - | 27-34 | 8 | - | -
+  TYPE | CanonicalIdentityAudit | Public | - | 36-44 | 9 | - | -
+  FUNCTION | canonicalIdentityReleaseDecision | Public | - | 56-64 | 9 | sync | -
+  ARROW_FN | emptyEntityRecord | Local | - | 66-68 | 3 | sync | -
+  ARROW_FN | emptyMappingRecord | Local | - | 70-72 | 3 | sync | -
+  FUNCTION | countDuplicateKeys | Local | - | 74-81 | 8 | sync | -
+  FUNCTION | countSharedAcrossProviders | Local | - | 83-91 | 9 | sync | -
+  FUNCTION | countMissingOrWrongMappings | Local | - | 93-99 | 7 | sync | -
+  FUNCTION | auditCanonicalIdentitySnapshot | Public | - | 101-184 | 84 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | fetchAllRows | Local | - | 213-234 | 22 | async | -
+  FUNCTION | loadIdentitySnapshot | Local | - | 236-271 | 36 | async | -
+  FUNCTION | main | Local | - | 273-291 | 19 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: auditCanonicalIdentitySnapshot (L101-184, 84 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L46 | new Set() | module-top-level | blockingInformationChecks
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L1 | import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+    L282 | const supabase = createClient(url, serviceKey, { auth: { persistSession: false } });
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L281 | const providers = requestedProvider ? [requestedProvider] : ['opta', 'sportradar'];
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/build-scrape-catalog-overlay.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 223
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | option | Local | - | 18-18 | 1 | sync | -
+  ARROW_FN | list | Local | - | 26-26 | 1 | sync | -
+  ARROW_FN | logical | Local | - | 27-27 | 1 | sync | -
+  ARROW_FN | seasonPrefixOf | Local | - | 28-31 | 4 | sync | -
+  FUNCTION | read | Local | - | 32-44 | 13 | async | -
+  FUNCTION | parallel | Local | - | 45-54 | 10 | async | -
+  FUNCTION | listPrefix | Local | - | 55-67 | 13 | async | -
+  ARROW_FN | newestByLogical | Local | - | 69-76 | 8 | sync | -
+  FUNCTION | build | Local | - | 77-181 | 105 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | publish | Local | - | 185-194 | 10 | async | -
+  FUNCTION | scraperCursor | Local | - | 195-198 | 4 | async | -
+  FUNCTION | runOnce | Local | - | 199-204 | 6 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: build (L77-181, 105 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L25 | new Map() | module-top-level | objectVersions
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L220 | await new Promise((resolve) => setTimeout(resolve, watchMinutes * 60_000));
+  [S3_STORAGE] (7 hits):
+    L15 | const { S3Client, ListObjectsV2Command, GetObjectCommand, HeadObjectCommand, PutObjectCommand } = re
+    L23 | const client = new S3Client({ region: process.env.AWS_REGION || 'ap-south-1', maxAttempts: 3 });
+    L37 | const result = await client.send(new GetObjectCommand({ Bucket: bucket, Key: key }), { abortSignal: 
+    L59 | const page = await client.send(new ListObjectsV2Command({ Bucket: bucket, Prefix: prefix, Continuati
+    L189 | await client.send(new PutObjectCommand({ Bucket: processedBucket, Key: `${key}.summary.json`, Conten
+    L191 | await client.send(new PutObjectCommand({ Bucket: processedBucket, Key: `${key}.json.gz`, ContentType
+    L196 | const head = await client.send(new HeadObjectCommand({ Bucket: bucket, Key: `${continuous}_state/cur
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L21 | const bucket = process.env.S3_SCRAPE_BUCKET || 'scrape-opta-data';
+  [SYNC_IO_OR_CPU_BLOCK] (1 hits):
+    L176 | await fs.writeFile(file + '.tmp', gzipSync(JSON.stringify(catalog), { level: 9 }));
+  [JSON_PARSE_SITES] (2 hits):
+    L35 | if ((await fs.readFile(file + '.version', 'utf8')) === objectVersions.get(key)) return JSON.parse(aw
+    L39 | const data = JSON.parse(text);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/cache/build-shared-metrics-local.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 394 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | option | Local | - | 9-14 | 6 | sync | -
+  ARROW_FN | moduleAt | Local | - | 66-66 | 1 | sync | -
+  ARROW_FN | report | Local | - | 67-70 | 4 | sync | -
+  FUNCTION | child | Local | - | 71-245 | 175 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | run | Local | - | 246-282 | 37 | sync | -
+  FUNCTION | main | Local | - | 283-389 | 107 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: scripts/cache/build-shared-metrics-local.cjs (394 LOC)
+  FAT_FUNCTION_CANDIDATE: child (L71-245, 175 LOC)
+  FAT_FUNCTION_CANDIDATE: main (L283-389, 107 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L260 | const timer = setTimeout(() => proc.kill('SIGKILL'), timeout);
+  [S3_STORAGE] (3 hits):
+    L158 | const store = new source.S3JsonObjectStore(bucket, prefix);
+    L160 | source.sourceCacheKey(`${s}:metrics-charts:v1`)
+    L286 | const revision = source.sourceCacheKey(`${sport}:metrics-charts:v1`);
+  [REDIS_OR_QUEUE] (4 hits):
+    L72 | const { redisClient, awaitRedisReady } = moduleAt('config/redis.config.js');
+    L243 | await redisClient.quit();
+    L342 | const Redis = require(path.join(serviceRoot, 'node_modules/ioredis'));
+    L343 | const localRedis = new Redis(redis.href);
+  [SYNC_IO_OR_CPU_BLOCK] (12 hits):
+    L23 | const parsed = dotenv.parse(fs.readFileSync(credentialFile));
+    L41 | fs.mkdirSync(stateDir, { recursive: true });
+    L288 | if (fs.existsSync(lock)) {
+    L289 | const old = Number(fs.readFileSync(lock, 'utf8'));
+    L297 | fs.unlinkSync(lock);
+    L299 | fs.writeFileSync(lock, String(process.pid), { flag: 'wx' });
+    L302 | if (args.includes('--resume') && fs.existsSync(manifestFile)) {
+    L303 | const m = JSON.parse(fs.readFileSync(manifestFile));
+    L310 | fs.writeFileSync(
+    L328 | if (args.includes('--resume') && fs.existsSync(progress))
+    L329 | for (const l of fs.readFileSync(progress, 'utf8').split('\n').filter(Boolean)) {
+    L387 | fs.unlinkSync(lock);
+  [JSON_PARSE_SITES] (4 hits):
+    L156 | const scope = JSON.parse(Buffer.from(option('target'), 'base64').toString());
+    L267 | result = JSON.parse(line.slice(19));
+    L303 | const m = JSON.parse(fs.readFileSync(manifestFile));
+    L331 | const r = JSON.parse(l);
+  [PAYLOAD_BRANCH] (1 hits):
+    L110 | const calendar = String(league.id || league.tournamentCalendarId || '');
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L47 | SDAPI_SOURCE_MODE: 's3',
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/cache/migrate-processed-cache.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 35
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L10 | new TieredCache() | module-top-level | cache
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (2 hits):
+    L6 | const { S3SnapshotArchive, TieredCache, retainS3CacheValue, selectiveRedisTtl } = load('@arena/s3-cl
+    L9 | const archive = new S3SnapshotArchive(process.env.S3_PROCESSED_CACHE_BUCKET, process.env.S3_PROCESSE
+  [REDIS_OR_QUEUE] (2 hits):
+    L5 | const Redis = load('ioredis');
+    L11 | const redis = new Redis(process.env.REDIS_URL, { maxRetriesPerRequest: 1 });
+  [PAYLOAD_BRANCH] (1 hits):
+    L19 | if (!/^s3:[a-f0-9]{16}:(football|cricket):/.test(key) || /:(hydration|lock|lease|dedupe|pending|warm
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/cache/run-staging-migration.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 47
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | save | Local | - | 9-9 | 1 | async | -
+  FUNCTION | processKey | Local | - | 10-28 | 19 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (3 hits):
+    L31 | timer=setInterval(()=>void r.eval("if redis.call('GET',KEYS[1])==ARGV[1] then return redis.call('EXP
+    L36 | if(available<1024**3){state.phase='memory-paused';await save();await new Promise(resolve=>setTimeout
+    L43 | await new Promise(resolve=>setTimeout(resolve,50));
+  [S3_STORAGE] (2 hits):
+    L4 | const {S3SnapshotArchive,ArenaS3Client,buildSnapshot,retainS3CacheValue,selectiveRedisTtl}=load('@ar
+    L6 | const r=new Redis(process.env.REDIS_URL,{maxRetriesPerRequest:1});const archive=new S3SnapshotArchiv
+  [REDIS_OR_QUEUE] (2 hits):
+    L3 | const load=createRequire(path.resolve(process.cwd(),'package.json'));const Redis=load('ioredis');
+    L6 | const r=new Redis(process.env.REDIS_URL,{maxRetriesPerRequest:1});const archive=new S3SnapshotArchiv
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L6 | const r=new Redis(process.env.REDIS_URL,{maxRetriesPerRequest:1});const archive=new S3SnapshotArchiv
+  [SYNC_IO_OR_CPU_BLOCK] (1 hits):
+    L17 | const original=JSON.parse(await rawArchive.getObjectAsString(raw[2]));const cached=JSON.parse(gunzip
+  [JSON_PARSE_SITES] (2 hits):
+    L17 | const original=JSON.parse(await rawArchive.getObjectAsString(raw[2]));const cached=JSON.parse(gunzip
+    L32 | try{const prior=JSON.parse(await fs.readFile(checkpoint,'utf8'));if(!pilot)state={...state,...prior,
+  [PAYLOAD_BRANCH] (2 hits):
+    L5 | if(process.env.S3_PROCESSED_CACHE_BUCKET!=='arena-processed-staging-950119649418'||process.env.S3_PR
+    L25 | if(!stored||stored.key!==key||stored.value!==value||stored.writtenAt!==snapshot.writtenAt)throw Erro
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/contracts/capture-staging-contracts.ts | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 1227 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=3
+  L3 | PKG | STATIC | node:crypto
+  L4 | PKG | STATIC | node:fs
+  L5 | PKG | STATIC | node:path
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | JsonValue | Local | - | 104-104 | 1 | - | -
+  TYPE | StringFormat | Local | - | 105-105 | 1 | - | -
+  INTERFACE | FixtureResponse | Local | - | 107-112 | 6 | - | -
+  INTERFACE | ArrayPolicy | Local | - | 114-118 | 5 | - | -
+  INTERFACE | EndpointConfig | Local | - | 120-135 | 16 | - | -
+  INTERFACE | CaptureManifest | Local | - | 137-143 | 7 | - | -
+  TYPE | Schema | Local | - | 145-151 | 7 | - | -
+  INTERFACE | ContractEndpoint | Local | - | 153-164 | 12 | - | -
+  INTERFACE | ExpectedValuePolicy | Local | - | 166-170 | 5 | - | -
+  INTERFACE | EndpointPolicy | Local | - | 172-178 | 7 | - | -
+  INTERFACE | ContractArtifact | Local | - | 180-188 | 9 | - | -
+  INTERFACE | ResponseSample | Local | - | 190-195 | 6 | - | -
+  FUNCTION | fail | Local | - | 197-199 | 3 | sync | -
+  FUNCTION | parseArgs | Local | - | 201-217 | 17 | sync | -
+  FUNCTION | readJsonFile | Local | - | 219-235 | 17 | sync | -
+  FUNCTION | compareCodeUnits | Local | - | 237-239 | 3 | sync | -
+  FUNCTION | stableStringify | Local | - | 241-246 | 6 | sync | -
+  FUNCTION | sha256 | Local | - | 248-250 | 3 | sync | -
+  FUNCTION | assertPlainObject | Local | - | 252-254 | 3 | sync | -
+  FUNCTION | assertJsonPath | Local | - | 256-260 | 5 | sync | -
+  FUNCTION | assertSafePolicyJsonPath | Local | - | 262-266 | 5 | sync | -
+  FUNCTION | assertUniqueStrings | Local | - | 268-270 | 3 | sync | -
+  FUNCTION | assertSafeExpectedValue | Local | - | 272-278 | 7 | sync | -
+  FUNCTION | validateManifest | Local | - | 280-395 | 116 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | getPathMatches | Local | - | 397-419 | 23 | sync | -
+  FUNCTION | pathMatches | Local | - | 421-426 | 6 | sync | -
+  FUNCTION | validateArenaIdentifiers | Local | - | 428-449 | 22 | sync | -
+  FUNCTION | comparableValue | Local | - | 451-453 | 3 | sync | -
+  FUNCTION | validateArrays | Local | - | 455-489 | 35 | sync | -
+  FUNCTION | stringFormat | Local | - | 491-497 | 7 | sync | -
+  FUNCTION | normalizeSchema | Local | - | 499-530 | 32 | sync | -
+  FUNCTION | expectedValueSchema | Local | - | 532-537 | 6 | sync | -
+  FUNCTION | sortedPolicyPaths | Local | - | 539-541 | 3 | sync | -
+  FUNCTION | createEndpointPolicy | Local | - | 543-563 | 21 | sync | -
+  FUNCTION | normalizeContentType | Local | - | 565-581 | 17 | sync | -
+  FUNCTION | parseJsonSample | Local | - | 583-591 | 9 | sync | -
+  CLASS | FirstDataEventParser | Local | - | 593-661 | 69 | - | -
+  CONSTRUCTOR | FirstDataEventParser.constructor | Public | - | 603-605 | 3 | sync | -
+  METHOD | FirstDataEventParser.feed | Public | - | 607-635 | 29 | sync | -
+  METHOD | FirstDataEventParser.consumeLine | Private | - | 637-660 | 24 | sync | -
+  FUNCTION | parseSse | Local | - | 663-666 | 4 | sync | -
+  FUNCTION | normalizeSample | Local | - | 668-694 | 27 | sync | -
+  FUNCTION | fixtureSample | Local | - | 696-704 | 9 | sync | -
+  FUNCTION | substitutePath | Local | - | 706-712 | 7 | sync | -
+  FUNCTION | assertSafeEndpointPath | Local | - | 714-719 | 6 | sync | -
+  FUNCTION | resolveSameOriginEndpointUrl | Local | - | 721-729 | 9 | sync | -
+  FUNCTION | validateLiveConfig | Local | - | 731-755 | 25 | sync | -
+  FUNCTION | readBoundedBody | Local | - | 757-807 | 51 | async | -
+  FUNCTION | liveSample | Local | - | 809-856 | 48 | async | -
+  FUNCTION | createArtifact | Local | - | 858-864 | 7 | sync | -
+  FUNCTION | assertExactKeys | Local | - | 866-870 | 5 | sync | -
+  FUNCTION | assertAllowedKeys | Local | - | 872-875 | 4 | sync | -
+  FUNCTION | canonicalCredentialKey | Local | - | 877-879 | 3 | sync | -
+  FUNCTION | credentialKeyTokens | Local | - | 881-888 | 8 | sync | -
+  FUNCTION | isCredentialKey | Local | - | 890-903 | 14 | sync | -
+  FUNCTION | validateSchema | Local | - | 905-941 | 37 | sync | -
+  FUNCTION | validateEndpointPolicy | Local | - | 943-993 | 51 | sync | -
+  FUNCTION | validateRequiredEndpointCollection | Local | - | 995-1011 | 17 | sync | -
+  FUNCTION | validateArtifact | Local | - | 1013-1053 | 41 | sync | -
+  FUNCTION | compareArtifacts | Local | - | 1055-1068 | 14 | sync | -
+  FUNCTION | isContained | Local | - | 1070-1073 | 4 | sync | -
+  FUNCTION | prepareConfinedOutputPath | Local | - | 1075-1103 | 29 | sync | -
+  FUNCTION | assertCanonicalOutputParent | Local | - | 1105-1114 | 10 | sync | -
+  FUNCTION | filesystemErrorCode | Local | - | 1116-1118 | 3 | sync | -
+  FUNCTION | syncPublishedDirectory | Local | - | 1120-1142 | 23 | sync | -
+  FUNCTION | writeArtifact | Local | - | 1144-1180 | 37 | sync | -
+  FUNCTION | main | Local | - | 1182-1220 | 39 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: scripts/contracts/capture-staging-contracts.ts (1227 LOC)
+  FAT_FUNCTION_CANDIDATE: validateManifest (L280-395, 116 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L299-385 | 87 | sync | endpoints.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L36 | new Set() | module-top-level | CREDENTIAL_KEY_DENYLIST
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (3): 301, 394, 1052
+  NON_NULL_ASSERT (3): 319, 359, 1210
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L822 | const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  [SSE_OR_PUSH_OR_CHAT] (3 hits):
+    L578 | if (endpoint.responseKind === 'sse' && contentType !== 'text/event-stream') fail(`${endpoint.name}: 
+    L812 | const headers: Record<string, string> = { accept: endpoint.responseKind === 'sse' ? 'text/event-stre
+    L1033 | if (endpoint.responseKind === 'sse' && endpoint.contentType !== 'text/event-stream') fail(`${endpoin
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L826 | response = await fetch(url, { method: endpoint.method, headers, body, signal: controller.signal, red
+  [SYNC_IO_OR_CPU_BLOCK] (12 hits):
+    L223 | source = readFileSync(resolvedPath, 'utf8');
+    L1078 | const root = realpathSync(process.cwd());
+    L1087 | if (existsSync(cursor)) {
+    L1092 | mkdirSync(cursor, { mode: 0o700 });
+    L1094 | const canonical = realpathSync(cursor);
+    L1099 | if (existsSync(output)) {
+    L1109 | const canonicalParent = realpathSync(parent);
+    L1146 | const canonicalRoot = realpathSync(process.cwd());
+    L1155 | writeFileSync(descriptor, `${JSON.stringify(artifact, null, 2)}\n`, 'utf8');
+    L1165 | if (existsSync(output)) fail('Output target already exists; concurrent publication refused');
+    L1173 | unlinkSync(temporary);
+    L1177 | if (existsSync(temporary)) unlinkSync(temporary);
+  [JSON_PARSE_SITES] (4 hits):
+    L231 | return JSON.parse(source) as T;
+    L587 | return JSON.parse(sample.body) as JsonValue;
+    L642 | data = JSON.parse(this.dataLines.join('\n')) as JsonValue;
+    L748 | JSON.parse(raw);
+  [PAYLOAD_BRANCH] (37 hits):
+    L25 | 'cms.player-image-fallback',
+    L78 | 'cms.player-image-fallback': '/api/v1/cms/players/{playerId}/image/fallback',
+    L225 | const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : 'UNKNOWN';
+    L253 | if (!value || typeof value !== 'object' || Array.isArray(value)) fail(`${description} must be an obj
+    L275 | if (typeof value === 'string' && (value.length > 512 || UNSAFE_VALUE_PATTERN.test(value) || isCreden
+    L285 | if (!Number.isInteger(value.captureTimeoutMs) || (value.captureTimeoutMs as number) < MIN_CAPTURE_TI
+    L291 | if (!/^[A-Za-z][A-Za-z0-9]*$/.test(parameter) || typeof envName !== 'string' || !/^[A-Z][A-Z0-9_]*$/
+    L314 | if (!Array.isArray(endpoint.expectedStatuses) || endpoint.expectedStatuses.length === 0 || endpoint.
+    L346 | assertExactKeys(policy, Object.hasOwn(policy, 'identity') && Object.hasOwn(policy, 'order') ? ['path
+    L350 | if (key !== undefined && (typeof key !== 'string' || !/^[A-Za-z_$][A-Za-z0-9_$-]*$/.test(key) || isC
+    L372 | const hasJson = Object.hasOwn(endpoint.fixture, 'json');
+    L373 | const hasBody = Object.hasOwn(endpoint.fixture, 'body');
+    L379 | if (hasJson || !hasBody || typeof endpoint.fixture.body !== 'string') fail(`${endpoint.name} SSE fix
+    L380 | } else if (hasJson || !hasBody || typeof endpoint.fixture.body !== 'string') {
+    L406 | if (!match.value || typeof match.value !== 'object' || Array.isArray(match.value)) continue;
+    ... (+22 more)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/copy-prod-cms-assets-to-staging.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 199
+IMPORTS: relative=0 | package=4
+  L18 | PKG | STATIC | @supabase/supabase-js
+  L19 | PKG | STATIC | dotenv
+  L20 | PKG | STATIC | node:path
+  L21 | PKG | STATIC | node:url
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | required | Local | - | 32-36 | 5 | sync | -
+  FUNCTION | assertProject | Local | - | 38-48 | 11 | sync | -
+  FUNCTION | identityKey | Local | - | 74-76 | 3 | sync | -
+  FUNCTION | altKeys | Local | - | 78-85 | 8 | sync | -
+  FUNCTION | hasAsset | Local | - | 87-89 | 3 | sync | -
+  FUNCTION | missingColumn | Local | - | 91-95 | 5 | sync | -
+  FUNCTION | listAll | Local | - | 97-121 | 25 | async | -
+  FUNCTION | patchFor | Local | - | 123-132 | 10 | sync | -
+  FUNCTION | copyTable | Local | - | 134-183 | 50 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (3 hits):
+    L18 | import { createClient } from '@supabase/supabase-js';
+    L59 | const staging = createClient(stagingUrl, required('STAGING_SUPABASE_SERVICE_ROLE_KEY'), {
+    L62 | const prod = createClient(
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/copy-staging-cms-assets.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 200
+IMPORTS: relative=0 | package=1
+  L18 | PKG | STATIC | @supabase/supabase-js
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | required | Local | - | 56-62 | 7 | sync | -
+  FUNCTION | assertProject | Local | - | 64-74 | 11 | sync | -
+  FUNCTION | identityKey | Local | - | 76-78 | 3 | sync | -
+  FUNCTION | altKeys | Local | - | 80-92 | 13 | sync | -
+  FUNCTION | hasAsset | Local | - | 94-96 | 3 | sync | -
+  FUNCTION | missingColumn | Local | - | 98-102 | 5 | sync | -
+  FUNCTION | listAll | Local | - | 104-128 | 25 | async | -
+  FUNCTION | patchFor | Local | - | 130-139 | 10 | sync | -
+  FUNCTION | copyTable | Local | - | 141-189 | 49 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (3 hits):
+    L18 | import { createClient } from '@supabase/supabase-js';
+    L31 | const staging = createClient(stagingUrl, required('STAGING_SUPABASE_SERVICE_ROLE_KEY'), {
+    L34 | const prod = createClient(prodUrl, required('PROD_SUPABASE_SERVICE_ROLE_KEY'), {
+  [PAYLOAD_BRANCH] (1 hits):
+    L152 | if (!row.provider || !row.external_id || !row.sport_id) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/diagnostics/cricket-ad-audit.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 43
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SYNC_IO_OR_CPU_BLOCK] (2 hits):
+    L8 | const rules=parseAdConfig(JSON.parse(fs.readFileSync(process.env.CRICKET_AD_RULES_FILE,'utf8')));
+    L40 | console.log('MAIN_COMMAND',fs.readFileSync('/proc/1/cmdline','utf8').replaceAll('\u0000',' '));
+  [JSON_PARSE_SITES] (1 hits):
+    L8 | const rules=parseAdConfig(JSON.parse(fs.readFileSync(process.env.CRICKET_AD_RULES_FILE,'utf8')));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/discover-cms-assets.ts | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 93
+IMPORTS: relative=1 | package=2
+  L2 | PKG | STATIC | dotenv/config
+  L4 | PKG | STATIC | @supabase/supabase-js
+  L6 | REL | STATIC | ./lib/cms-asset-importer
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Options | Local | - | 14-14 | 1 | - | -
+  FUNCTION | usage | Local | - | 16-18 | 3 | sync | -
+  FUNCTION | parseArgs | Local | - | 20-35 | 16 | sync | -
+  FUNCTION | required | Local | - | 37-41 | 5 | sync | -
+  FUNCTION | main | Local | - | 43-87 | 45 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L4 | import { createClient } from '@supabase/supabase-js';
+    L45 | const supabase = createClient(required('SUPABASE_URL'), required('SUPABASE_SERVICE_ROLE_KEY'), {
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L67 | const response = await fetch(commonsSearchUrl(name, options.entity), {
+  [PAYLOAD_BRANCH] (1 hits):
+    L33 | if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error('--limit must be between 1
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/generate-backend-merge-deletion-review.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 251
+IMPORTS: relative=0 | package=4
+  L3 | PKG | STATIC | node:child_process
+  L4 | PKG | STATIC | node:fs
+  L5 | PKG | STATIC | node:path
+  L6 | PKG | STATIC | node:url
+EXPORTS (6): line | kind | name
+  L8 | const | MERGE_COMMIT
+  L9 | const | OPTIMIZED_PARENT
+  L10 | const | CANONICAL_PARENT
+  L11 | const | ARTIFACT
+  L177 | function | collectDeletionReview
+  L192 | function | buildDeletionReview
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | gitLines | Local | - | 46-55 | 10 | sync | -
+  FUNCTION | existsAtHead | Local | - | 57-68 | 12 | sync | -
+  FUNCTION | dbOpsEvidence | Local | - | 70-83 | 14 | sync | -
+  FUNCTION | describe | Local | - | 85-175 | 91 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | collectDeletionReview | Public | - | 177-186 | 10 | sync | -
+  FUNCTION | cell | Local | - | 188-190 | 3 | sync | -
+  FUNCTION | buildDeletionReview | Public | - | 192-225 | 34 | sync | -
+  FUNCTION | reviewSummary | Local | - | 248-250 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: describe (L85-175, 91 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (3): line | kind | scope | owner
+  L13 | new Set() | module-top-level | ROOT_TESTS
+  L20 | new Set() | module-top-level | DB_OPS
+  L40 | new Set() | module-top-level | DATA_ARTIFACTS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L79 | if (/opta|players|teams|tournament|schedule|venue|metrics|derby/i.test(pathName)) {
+  [SYNC_IO_OR_CPU_BLOCK] (5 hits):
+    L47 | const output = execFileSync(
+    L58 | if (existsSync(path.join(root, relativePath))) return true;
+    L60 | execFileSync('git', ['cat-file', '-e', `HEAD:${relativePath}`], {
+    L233 | writeFileSync(artifactPath, expected);
+    L236 | const actual = readFileSync(artifactPath, 'utf8');
+  [PAYLOAD_BRANCH] (1 hits):
+    L113 | reason: 'The artifact targets the obsolete CodeDeploy/build layout and legacy Compose service names.
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/import-cms-assets.ts | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 140
+IMPORTS: relative=1 | package=5
+  L2 | PKG | STATIC | dotenv/config
+  L4 | PKG | STATIC | @aws-sdk/client-s3
+  L5 | PKG | STATIC | @supabase/supabase-js
+  L6 | PKG | STATIC | node:fs/promises
+  L7 | PKG | STATIC | node:path
+  L9 | REL | STATIC | ./lib/cms-asset-importer
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | CliOptions | Local | - | 16-21 | 6 | - | -
+  FUNCTION | usage | Local | - | 23-27 | 5 | sync | -
+  FUNCTION | parseArgs | Local | - | 29-46 | 18 | sync | -
+  FUNCTION | required | Local | - | 48-52 | 5 | sync | -
+  FUNCTION | main | Local | - | 54-130 | 77 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | selectorFor | Local | - | 132-134 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: main (L54-130, 77 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 75
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (3 hits):
+    L4 | import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+    L62 | const s3 = new S3Client({ region });
+    L88 | await s3.send(new PutObjectCommand({
+  [SUPABASE] (2 hits):
+    L5 | import { createClient } from '@supabase/supabase-js';
+    L59 | const supabase = createClient(required('SUPABASE_URL'), required('SUPABASE_SERVICE_ROLE_KEY'), {
+  [PAYLOAD_BRANCH] (1 hits):
+    L133 | return entry.entityId ?? entry.externalId ?? entry.name ?? 'unknown';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/lib/cms-asset-importer.ts | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 238
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | node:crypto
+EXPORTS (14): line | kind | name
+  L3 | type | AssetSport
+  L4 | type | AssetEntityKind
+  L6 | type | AssetManifestEntry
+  L19 | type | ResolvedAssetEntity
+  L25 | type | AssetImportDependencies
+  L34 | type | AssetImportOptions
+  L40 | type | AssetImportResult
+  L69 | function | commonsSearchUrl
+  L89 | function | selectCommonsCandidate
+  L136 | function | parseManifest
+  L153 | function | validateManifestEntry
+  L171 | function | buildCmsObjectKey
+  L185 | function | fetchImage
+  L213 | function | importAsset
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | AssetSport | Public | - | 3-3 | 1 | - | -
+  TYPE | AssetEntityKind | Public | - | 4-4 | 1 | - | -
+  INTERFACE | AssetManifestEntry | Public | - | 6-17 | 12 | - | -
+  INTERFACE | ResolvedAssetEntity | Public | - | 19-23 | 5 | - | -
+  INTERFACE | AssetImportDependencies | Public | - | 25-32 | 8 | - | -
+  INTERFACE | AssetImportOptions | Public | - | 34-38 | 5 | - | -
+  INTERFACE | AssetImportResult | Public | - | 40-46 | 7 | - | -
+  TYPE | CommonsMetadataValue | Local | - | 48-48 | 1 | - | -
+  TYPE | CommonsResponse | Local | - | 49-60 | 12 | - | -
+  FUNCTION | commonsSearchUrl | Public | - | 69-83 | 15 | sync | -
+  FUNCTION | plainText | Local | - | 85-87 | 3 | sync | -
+  FUNCTION | selectCommonsCandidate | Public | - | 89-111 | 23 | sync | -
+  FUNCTION | isAllowedHost | Local | - | 113-119 | 7 | sync | -
+  FUNCTION | validateSourceUrl | Local | - | 121-134 | 14 | sync | -
+  FUNCTION | parseManifest | Public | - | 136-151 | 16 | sync | -
+  FUNCTION | validateManifestEntry | Public | - | 153-169 | 17 | sync | -
+  FUNCTION | buildCmsObjectKey | Public | - | 171-183 | 13 | sync | -
+  FUNCTION | fetchImage | Public | - | 185-211 | 27 | async | -
+  FUNCTION | importAsset | Public | - | 213-237 | 25 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 199, 223
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [JSON_PARSE_SITES] (1 hits):
+    L139 | parsed = JSON.parse(contents);
+  [PAYLOAD_BRANCH] (2 hits):
+    L96 | if (!image?.url || !image.descriptionurl || !image.mime || !CONTENT_TYPES[image.mime]) continue;
+    L143 | if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/lib/cricket-catalog-fixture.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 18
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | preferCricketFixture | Local | - | 2-16 | 15 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/presort-scrape-catalog.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 21
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SYNC_IO_OR_CPU_BLOCK] (4 hits):
+    L8 | let src = fs.readFileSync(file, 'utf8');
+    L12 | const catalog = JSON.parse(zlib.gunzipSync(Buffer.from(gz, 'base64')).toString());
+    L17 | return head + zlib.gzipSync(Buffer.from(JSON.stringify(catalog)), { level: 9 }).toString('base64') +
+    L19 | fs.writeFileSync(file, src);
+  [JSON_PARSE_SITES] (1 hits):
+    L12 | const catalog = JSON.parse(zlib.gunzipSync(Buffer.from(gz, 'base64')).toString());
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/reconcile-opta-c40-identities.ts | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 136
+IMPORTS: relative=0 | package=3
+  L1 | PKG | STATIC | node:fs/promises
+  L2 | PKG | STATIC | @supabase/supabase-js
+  L3 | PKG | STATIC | zod
+EXPORTS (3): line | kind | name
+  L16 | type | C40IdentityMapping
+  L18 | function | parseC40IdentityMappingFile
+  L22 | function | toC40ReconciliationRequests
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | C40IdentityMapping | Public | - | 16-16 | 1 | - | -
+  FUNCTION | parseC40IdentityMappingFile | Public | - | 18-20 | 3 | sync | -
+  FUNCTION | toC40ReconciliationRequests | Public | - | 22-28 | 7 | sync | -
+  TYPE | CanonicalTarget | Local | - | 30-33 | 4 | - | -
+  TYPE | PreviewCounts | Local | - | 35-39 | 5 | - | -
+  FUNCTION | resolveCanonicalTarget | Local | - | 41-64 | 24 | async | -
+  FUNCTION | countPreviewRows | Local | - | 66-89 | 24 | async | -
+  FUNCTION | argumentValue | Local | - | 91-94 | 4 | sync | -
+  FUNCTION | main | Local | - | 96-128 | 33 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L2 | import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+    L110 | const supabase = createClient(url, serviceKey, { auth: { persistSession: false } });
+  [VENDOR_OPTA_SDAPI] (5 hits):
+    L25 | provider: 'opta' as const,
+    L48 | .eq('provider', 'opta')
+    L57 | .eq('provider', 'opta')
+    L76 | .eq('provider', 'opta')
+    L99 | if (!file) throw new Error('Usage: tsx scripts/reconcile-opta-c40-identities.ts --file <reviewed-map
+  [JSON_PARSE_SITES] (1 hits):
+    L106 | const mappings = parseC40IdentityMappingFile(JSON.parse(await readFile(file, 'utf8')));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/reconcile-player-stat-scopes.ts | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 501 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=3
+  L1 | PKG | STATIC | node:fs/promises
+  L2 | PKG | STATIC | @supabase/supabase-js
+  L3 | PKG | STATIC | zod
+EXPORTS (13): line | kind | name
+  L80 | type | PlayerStatScopeMapping
+  L85 | type | ScopeResolution
+  L92 | type | IncompletePlayerStatRow
+  L107 | type | PlayerStatScopeReport
+  L167 | function | parseReconciliationArguments
+  L214 | function | parsePlayerStatScopeMappingFile
+  L218 | function | parsePlayerStatScopeMappingText
+  L235 | function | readPlayerStatScopeMappingFile
+  L246 | function | validateCanonicalMappingTarget
+  L269 | function | classifyPlayerStatScopeRows
+  L341 | function | fetchIncompletePlayerStatPages
+  L362 | function | resolveReviewedScopeMappings
+  L450 | function | runPlayerStatScopeDryRun
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | PlayerStatScopeMapping | Public | - | 80-80 | 1 | - | -
+  TYPE | CanonicalScopeMapping | Local | - | 81-84 | 4 | - | -
+  TYPE | ScopeResolution | Public | - | 85-90 | 6 | - | -
+  TYPE | IncompletePlayerStatRow | Public | - | 92-99 | 8 | - | -
+  TYPE | ReviewedScopeResolution | Local | - | 101-104 | 4 | - | -
+  TYPE | ReviewCategory | Local | - | 106-106 | 1 | - | -
+  TYPE | PlayerStatScopeReport | Public | - | 107-110 | 4 | - | -
+  FUNCTION | sourceScopeKey | Local | - | 112-114 | 3 | sync | -
+  FUNCTION | sourceCompetitionKey | Local | - | 116-118 | 3 | sync | -
+  FUNCTION | providerExternalKey | Local | - | 120-122 | 3 | sync | -
+  FUNCTION | encodedInFilterBytes | Local | - | 124-129 | 6 | sync | -
+  FUNCTION | chunkTypedLookupValues | Local | - | 131-152 | 22 | sync | -
+  FUNCTION | groupTypedLookupValuesByProvider | Local | - | 154-165 | 12 | sync | -
+  FUNCTION | parseReconciliationArguments | Public | - | 167-212 | 46 | sync | -
+  FUNCTION | parsePlayerStatScopeMappingFile | Public | - | 214-216 | 3 | sync | -
+  FUNCTION | parsePlayerStatScopeMappingText | Public | - | 218-223 | 6 | sync | -
+  TYPE | MappingFileAccess | Local | - | 225-228 | 4 | - | -
+  FUNCTION | readPlayerStatScopeMappingFile | Public | - | 235-244 | 10 | async | -
+  FUNCTION | validateCanonicalMappingTarget | Public | - | 246-267 | 22 | sync | -
+  FUNCTION | classifyPlayerStatScopeRows | Public | - | 269-339 | 71 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | fetchIncompletePlayerStatPages | Public | - | 341-360 | 20 | async | -
+  FUNCTION | resolveReviewedScopeMappings | Public | - | 362-448 | 87 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | runPlayerStatScopeDryRun | Public | - | 450-477 | 28 | async | -
+  FUNCTION | main | Local | - | 479-493 | 15 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: scripts/reconcile-player-stat-scopes.ts (501 LOC)
+  FAT_FUNCTION_CANDIDATE: classifyPlayerStatScopeRows (L269-339, 71 LOC)
+  FAT_FUNCTION_CANDIDATE: resolveReviewedScopeMappings (L362-448, 87 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L2 | import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+    L489 | const supabase = createClient(url, serviceRoleKey, { auth: { persistSession: false } });
+  [JSON_PARSE_SITES] (1 hits):
+    L222 | return parsePlayerStatScopeMappingFile(JSON.parse(text));
+  [PAYLOAD_BRANCH] (2 hits):
+    L208 | if (!Number.isInteger(sampleLimit) || sampleLimit < 0 || sampleLimit > 20) {
+    L304 | (reviewedCompetitions.get(key) ?? false) || resolution !== 'unresolved_tournament'
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/recover-opta-scorecard.ts | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 74
+IMPORTS: relative=2 | package=2
+  L6 | PKG | STATIC | node:fs
+  L7 | PKG | STATIC | ioredis
+  L8 | REL | STATIC | ../services/ingestion-service/src/services/opta/parsers/c14-scorecard-parser.js
+  L9 | REL | STATIC | ../services/ingestion-service/src/services/opta/parsers/c14-summary-parser.js
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | main | Local | - | 11-69 | 59 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (2 hits):
+    L7 | import Redis from 'ioredis';
+    L44 | const redis = new Redis(url, {
+  [VENDOR_OPTA_SDAPI] (4 hits):
+    L8 | import { parseC14Scorecard } from '../services/ingestion-service/src/services/opta/parsers/c14-score
+    L9 | import { parseC14Summary } from '../services/ingestion-service/src/services/opta/parsers/c14-summary
+    L13 | if (!file) throw new Error('Supply the archived C14 XML file');
+    L20 | throw new Error('Archive must contain both Opta game identities');
+  [SYNC_IO_OR_CPU_BLOCK] (1 hits):
+    L14 | const xml = readFileSync(file, 'utf8');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/refresh-scrape-catalog.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 113
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | list | Local | - | 11-11 | 1 | sync | -
+  FUNCTION | read | Local | - | 12-24 | 13 | async | -
+  FUNCTION | parallel | Local | - | 25-30 | 6 | async | -
+  FUNCTION | main | Local | - | 31-111 | 81 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: main (L31-111, 81 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L10 | new Map() | module-top-level | objectVersions
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (4 hits):
+    L6 | const { S3Client, ListObjectsV2Command, GetObjectCommand } = require('../packages/s3-client/node_mod
+    L8 | const client = new S3Client({ region: process.env.AWS_REGION || 'ap-south-1', maxAttempts: 3 });
+    L17 | const result = await client.send(new GetObjectCommand({ Bucket: bucket, Key: key }), { abortSignal: 
+    L37 | const page = await client.send(new ListObjectsV2Command({ Bucket: bucket, Prefix: `${sport}/`, Conti
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L7 | const bucket = process.env.S3_SCRAPE_BUCKET || 'scrape-opta-data';
+  [SYNC_IO_OR_CPU_BLOCK] (1 hits):
+    L106 | const encoded = gzipSync(JSON.stringify(catalogs), { level: 9 }).toString('base64');
+  [JSON_PARSE_SITES] (2 hits):
+    L15 | if (await fs.readFile(file+'.version','utf8') === objectVersions.get(key)) return JSON.parse(await f
+    L19 | const data = JSON.parse(text);
+  [PAYLOAD_BRANCH] (1 hits):
+    L70 | if (!old || String(m.matchInfo.lastUpdated || '') >= String(old.matchInfo.lastUpdated || '')) fixtur
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/refresh-sdapi-archive-index.ts | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 64
+IMPORTS: relative=2 | package=3
+  L2 | PKG | STATIC | dotenv/config
+  L3 | REL | STATIC | ../packages/s3-client/src
+  L4 | REL | STATIC | ../packages/s3-client/src
+  L5 | PKG | STATIC | node:fs/promises
+  L6 | PKG | STATIC | node:path
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | list | Local | - | 7-7 | 1 | sync | -
+  FUNCTION | refresh | Local | - | 9-62 | 54 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 7, 7
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (3): 45, 46, 53
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (2 hits):
+    L3 | import { ArenaS3Client } from '../packages/s3-client/src';
+    L8 | const client = new ArenaS3Client({ bucket: process.env.S3_RAW_FEED_BUCKET || process.env.S3_BUCKET |
+  [VENDOR_OPTA_SDAPI] (8 hits):
+    L14 | const prefixes = [`sd-raw/${sport}/pe2/`, `sd-raw/${sport}/tm4/`, `opta-feeds/old-data-23-26/player-
+    L23 | const id = String(person.id || '').replace(/^urn:perform:opta:person:/, '');
+    L28 | if (!object.key.includes('/tm4/') && !object.key.includes('seasonstats')) continue;
+    L32 | const id = String(calendar.id || '').replace(/^urn:perform:opta:tournamentcalendar:/, '');
+    L35 | const teamId = String(team.id || team.opId || '').replace(/^urn:perform:opta:contestant:/, '');
+    L50 | const matches = (await Promise.all([client.listPrefix(`sd-raw/${sport}/`,{suffix:'.json'}),client.li
+    L55 | put(`${sport === 'football' ? 'matchstats' : 'ma2'}:${id}`,{kind:'match',identity:id,keys:[key]},obj
+    L58 | const output = path.resolve(`services/${service}/src/integrations/sdapi-archive-index.json`);
+  [JSON_PARSE_SITES] (1 hits):
+    L20 | const data = JSON.parse(await client.getObjectAsString(object.key));
+  [PAYLOAD_BRANCH] (3 hits):
+    L8 | const client = new ArenaS3Client({ bucket: process.env.S3_RAW_FEED_BUCKET || process.env.S3_BUCKET |
+    L31 | const calendar = comp.tournamentCalendar || root.tournamentCalendar || {};
+    L35 | const teamId = String(team.id || team.opId || '').replace(/^urn:perform:opta:contestant:/, '');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/split-scrape-catalog.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 42
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | sha | Local | - | 14-14 | 1 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SYNC_IO_OR_CPU_BLOCK] (4 hits):
+    L9 | const src = fs.readFileSync(file, 'utf8');
+    L16 | const catalogs = JSON.parse(zlib.gunzipSync(Buffer.from(legacy, 'base64')).toString());
+    L22 | bySport[sport] = zlib.gzipSync(Buffer.from(JSON.stringify(catalog)), { level: 9 }).toString('base64'
+    L36 | fs.writeFileSync(file, out);
+  [JSON_PARSE_SITES] (1 hits):
+    L16 | const catalogs = JSON.parse(zlib.gunzipSync(Buffer.from(legacy, 'base64')).toString());
+  [PAYLOAD_BRANCH] (4 hits):
+    L12 | const legacy = m[1];
+    L15 | const catalogRevision = sha('s3-only-v3:' + legacy);
+    L16 | const catalogs = JSON.parse(zlib.gunzipSync(Buffer.from(legacy, 'base64')).toString());
+    L40 | legacyBytes: legacy.length,
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/upload-pl-cms-assets.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 452 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=7
+  L12 | PKG | STATIC | @supabase/supabase-js
+  L13 | PKG | STATIC | @aws-sdk/client-s3
+  L14 | PKG | STATIC | node:crypto
+  L15 | PKG | STATIC | node:fs
+  L16 | PKG | STATIC | node:path
+  L17 | PKG | STATIC | node:url
+  L18 | PKG | STATIC | dotenv
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | required | Local | - | 27-31 | 5 | sync | -
+  FUNCTION | fold | Local | - | 93-109 | 17 | sync | -
+  FUNCTION | contentType | Local | - | 118-125 | 8 | sync | -
+  FUNCTION | uploadToS3 | Local | - | 127-150 | 24 | async | -
+  FUNCTION | loadFootballSportId | Local | - | 152-162 | 11 | async | -
+  FUNCTION | loadAll | Local | - | 164-178 | 15 | async | -
+  FUNCTION | buildPlayerIndex | Local | - | 180-194 | 15 | sync | -
+  FUNCTION | buildTeamIndex | Local | - | 196-213 | 18 | sync | -
+  FUNCTION | uniqueMatch | Local | - | 215-230 | 16 | sync | -
+  FUNCTION | listPngs | Local | - | 232-237 | 6 | sync | -
+  FUNCTION | parseJersey | Local | - | 239-258 | 20 | sync | -
+  FUNCTION | playerNameFromFile | Local | - | 260-264 | 5 | sync | -
+  FUNCTION | main | Local | - | 266-446 | 181 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: scripts/upload-pl-cms-assets.mjs (452 LOC)
+  FAT_FUNCTION_CANDIDATE: main (L266-446, 181 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L38 | new Set() | module-top-level | SKIP_TEAMS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (3 hits):
+    L13 | import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+    L89 | const s3 = new S3Client({
+    L139 | new PutObjectCommand({
+  [SUPABASE] (2 hits):
+    L12 | import { createClient } from '@supabase/supabase-js';
+    L86 | const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  [SYNC_IO_OR_CPU_BLOCK] (4 hits):
+    L128 | const buffer = readFileSync(filePath);
+    L233 | if (!existsSync(dir)) return [];
+    L234 | return readdirSync(dir)
+    L356 | if (existsSync(logoPath)) {
+  [PAYLOAD_BRANCH] (3 hits):
+    L159 | const row = (data ?? []).find((r) => fold(r.slug || r.name || '') === 'football');
+    L190 | put(`${p.first_name || ''} ${p.last_name || ''}`, p);
+    L219 | const exact = list.filter((x) => fold(x.full_name || x.name || '') === preferred);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/upload-pl-cms-via-admin.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 508 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=6
+  L8 | PKG | STATIC | @supabase/supabase-js
+  L9 | PKG | STATIC | node:buffer
+  L10 | PKG | STATIC | node:fs
+  L11 | PKG | STATIC | node:path
+  L12 | PKG | STATIC | node:url
+  L13 | PKG | STATIC | dotenv
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | required | Local | - | 24-28 | 5 | sync | -
+  ARROW_FN | sleep | Local | - | 104-104 | 1 | sync | -
+  FUNCTION | fold | Local | - | 106-122 | 17 | sync | -
+  FUNCTION | contentType | Local | - | 124-131 | 8 | sync | -
+  FUNCTION | listImages | Local | - | 133-138 | 6 | sync | -
+  FUNCTION | loadFootballSportId | Local | - | 140-150 | 11 | async | -
+  FUNCTION | loadAll | Local | - | 152-166 | 15 | async | -
+  FUNCTION | buildPlayerIndex | Local | - | 168-181 | 14 | sync | -
+  FUNCTION | buildTeamIndex | Local | - | 183-199 | 17 | sync | -
+  FUNCTION | uniqueMatch | Local | - | 201-212 | 12 | sync | -
+  FUNCTION | apiPatchForm | Local | - | 214-238 | 25 | async | -
+  FUNCTION | patchPlayerPhoto | Local | - | 240-250 | 11 | async | -
+  FUNCTION | patchTeamAssets | Local | - | 252-272 | 21 | async | -
+  FUNCTION | playerNameFromFile | Local | - | 274-278 | 5 | sync | -
+  FUNCTION | parseJersey | Local | - | 280-299 | 20 | sync | -
+  FUNCTION | main | Local | - | 301-502 | 202 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: scripts/upload-pl-cms-via-admin.mjs (508 LOC)
+  FAT_FUNCTION_CANDIDATE: main (L301-502, 202 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L41 | new Set() | module-top-level | SKIP_TEAMS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L104 | const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  [SUPABASE] (2 hits):
+    L8 | import { createClient } from '@supabase/supabase-js';
+    L100 | const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  [SYNC_IO_OR_CPU_BLOCK] (7 hits):
+    L36 | return existsSync(p) ? readFileSync(p, 'utf8').trim() : '';
+    L134 | if (!existsSync(dir)) return [];
+    L135 | return readdirSync(dir)
+    L245 | new File([readFileSync(filePath)], path.basename(filePath), {
+    L258 | new File([readFileSync(logoPath)], path.basename(logoPath), {
+    L266 | new File([readFileSync(jerseyPath)], path.basename(jerseyPath), {
+    L431 | if (!existsSync(logoPath)) continue;
+  [JSON_PARSE_SITES] (1 hits):
+    L224 | body = JSON.parse(text);
+  [PAYLOAD_BRANCH] (4 hits):
+    L147 | const row = (data ?? []).find((r) => fold(r.slug || r.name || '') === 'football');
+    L178 | put(`${p.first_name || ''} ${p.last_name || ''}`, p);
+    L205 | const exact = list.filter((x) => fold(x.full_name || x.name || '') === preferred);
+    L466 | teamIndex.get(parsed.teamPart) || teamIndex.get(fold(parsed.teamPart)) || [];
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/validate-compose.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 112
+IMPORTS: relative=0 | package=4
+  L3 | PKG | STATIC | node:fs
+  L4 | PKG | STATIC | node:child_process
+  L5 | PKG | STATIC | node:path
+  L6 | PKG | STATIC | node:url
+EXPORTS (2): line | kind | name
+  L23 | function | runComposeValidation
+  L66 | function | verifyComposeBaseline
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | resolveEnvFile | Local | - | 12-21 | 10 | sync | -
+  FUNCTION | runComposeValidation | Public | - | 23-64 | 42 | sync | -
+  FUNCTION | verifyComposeBaseline | Public | - | 66-101 | 36 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SYNC_IO_OR_CPU_BLOCK] (4 hits):
+    L20 | return existsSync(envFile) ? realpathSync(envFile) : envFile;
+    L30 | if (!existsSync(envFile)) {
+    L103 | const modulePath = realpathSync(fileURLToPath(import.meta.url));
+    L104 | const invokedPath = process.argv[1] ? realpathSync(resolve(process.argv[1])) : '';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/verify-backend-merge-structure.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 347
+IMPORTS: relative=0 | package=5
+  L3 | PKG | STATIC | node:crypto
+  L4 | PKG | STATIC | node:child_process
+  L5 | PKG | STATIC | node:fs/promises
+  L6 | PKG | STATIC | node:path
+  L7 | PKG | STATIC | node:url
+EXPORTS (5): line | kind | name
+  L9 | const | REQUIRED_CANONICAL_PATHS
+  L53 | const | REQUIRED_OPTIMIZED_PATHS
+  L83 | const | CRITICAL_CANONICAL_BLOBS
+  L226 | function | auditBackendMergeStructure
+  L296 | function | verifyCanonicalIngestionTransfer
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | exists | Local | - | 100-107 | 8 | async | -
+  FUNCTION | gitBlobHash | Local | - | 109-112 | 4 | sync | -
+  FUNCTION | normalizeRelative | Local | - | 114-116 | 3 | sync | -
+  FUNCTION | workerRoot | Local | - | 118-124 | 7 | sync | -
+  FUNCTION | findRunnableWorkers | Local | - | 126-157 | 32 | async | -
+  FUNCTION | composeServices | Local | - | 159-180 | 22 | sync | -
+  FUNCTION | composeWorkerRoot | Local | - | 182-205 | 24 | sync | -
+  FUNCTION | findComposeWorkers | Local | - | 207-224 | 18 | async | -
+  FUNCTION | auditBackendMergeStructure | Public | - | 226-294 | 69 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | verifyCanonicalIngestionTransfer | Public | - | 296-330 | 35 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: auditBackendMergeStructure (L226-294, 69 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (15 hits):
+    L20 | 'arena-edge-functions/supabase/functions/ingest-opta-c5-stats/index.ts',
+    L21 | 'arena-edge-functions/supabase/functions/ingest-opta-c30-stats/index.ts',
+    L22 | 'arena-edge-functions/supabase/functions/ingest-opta-c40-squads/index.ts',
+    L57 | 'infra/nginx/validate-opta-origin.sh',
+    L64 | 'services/ingestion-service/src/data/dao/opta-fixture-entities.ts',
+    L65 | 'services/ingestion-service/src/data/dao/opta-fixture-entities.test.ts',
+    L66 | 'services/ingestion-service/src/services/opta/parsers/c5-parser.ts',
+    L67 | 'services/ingestion-service/src/services/opta/parsers/c30-feed-parser.ts',
+    L68 | 'services/ingestion-service/src/services/opta/parsers/c40-squads-parser.ts',
+    L92 | 'arena-edge-functions/supabase/functions/ingest-opta-c5-stats/index.ts': '5c84f2b6ac802b902c8654d5ba
+    L93 | 'arena-edge-functions/supabase/functions/ingest-opta-c30-stats/index.ts': '1fad731780b1b4ac3186b8054
+    L95 | 'arena-edge-functions/supabase/functions/ingest-opta-c40-squads/index.ts': 'cf30e85e6d2e9dbb94594b8b
+    L120 | const keyword = domain === 'ml' ? /(?:^|[-_])(ml|metric|model)(?:$|[-_])/i : /(ingest|opta|feed)/i;
+    L191 | : /(?:^|\/)(?:ingestion-service|ingestion-worker|opta-worker)(?:\/|:|$)/i;
+    L194 | const keyword = domain === 'ml' ? /(ml|metric|model|xgboost)/i : /(ingest|opta|feed)/i;
+  [PAYLOAD_BRANCH] (5 hits):
+    L70 | 'services/ingestion-service-legacy/src/diagnostic.ts',
+    L71 | 'services/ingestion-service-legacy/src/diagnostic.test.ts',
+    L148 | if (domain === 'ingestion' && relativeFile.startsWith('services/ingestion-service-legacy/')) continu
+    L278 | errors.push(`default compose activates legacy ingestion service: ${legacyService}`);
+    L283 | errors.push('legacy ml-worker directory remains active or ambiguous after consolidation');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/verify-critical-security.mjs | deploy_unit: scripts | unit_type: API_ROUTER | total lines: 171
+IMPORTS: relative=1 | package=4
+  L7 | PKG | STATIC | node:fs
+  L8 | PKG | STATIC | node:child_process
+  L9 | PKG | STATIC | node:path
+  L10 | PKG | STATIC | node:url
+  L11 | REL | STATIC | ./validate-compose.mjs
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | run | Local | - | 16-31 | 16 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (10 hits):
+    L66 | const webhookStart = nginxTemplate.indexOf('location = /opta/webhook {');
+    L67 | const webhookEnd = nginxTemplate.indexOf('\n    location ', webhookStart + 1);
+    L68 | const webhookLocation = nginxTemplate.slice(webhookStart, webhookEnd);
+    L137 | name: 'canonical webhook is exact POST-only and targets the fixed external origin',
+    L139 | webhookStart >= 0 &&
+    L140 | /limit_except POST\s*\{\s*deny all;\s*\}/s.test(webhookLocation) &&
+    L141 | webhookLocation.includes('proxy_pass ${OPTA_INGESTION_BASE_URL}/api/webhook/opta;') &&
+    L142 | webhookLocation.includes('proxy_set_header x-api-key ${INGESTION_INTERNAL_API_KEY};')
+    L145 | name: 'no stale embedded webhook, cron, worker, or weather-provider secrets remain in default Compos
+    L146 | ok: !/(OPTA_WEBHOOK_SECRET|CRON_AUTH_TOKEN|INGESTION_ENABLE_|ACCUWEATHER_API_KEY)/.test(compose)
+  [GATEWAY_PROXY] (4 hits):
+    L132 | compose.includes('${OPTA_INGESTION_BASE_URL:?OPTA_INGESTION_BASE_URL is required}') &&
+    L133 | services.nginx?.environment?.OPTA_INGESTION_BASE_URL &&
+    L134 | services['api-gateway']?.environment?.OPTA_INGESTION_BASE_URL
+    L141 | webhookLocation.includes('proxy_pass ${OPTA_INGESTION_BASE_URL}/api/webhook/opta;') &&
+  [VENDOR_OPTA_SDAPI] (8 hits):
+    L66 | const webhookStart = nginxTemplate.indexOf('location = /opta/webhook {');
+    L91 | name: 'canonical service is imported with canary, mapping, and C5/C30/C40 paths',
+    L95 | 'services/ingestion-service/src/data/dao/opta-fixture-entities.ts',
+    L96 | 'services/ingestion-service/src/services/opta/parsers/c5-parser.ts',
+    L97 | 'services/ingestion-service/src/services/opta/parsers/c30-feed-parser.ts',
+    L98 | 'services/ingestion-service/src/services/opta/parsers/c40-squads-parser.ts',
+    L141 | webhookLocation.includes('proxy_pass ${OPTA_INGESTION_BASE_URL}/api/webhook/opta;') &&
+    L154 | ok: compose.includes('/docker-entrypoint.d/05-validate-opta-origin.sh:ro')
+  [SYNC_IO_OR_CPU_BLOCK] (5 hits):
+    L18 | const result = spawnSync(command, args, {
+    L53 | const compose = readFileSync(join(root, 'docker-compose.yml'), 'utf8');
+    L54 | const nginxTemplate = readFileSync(join(root, 'infra/nginx/nginx.conf.template'), 'utf8');
+    L55 | const composeResult = spawnSync(
+    L99 | ].every((relativePath) => existsSync(join(root, relativePath)))
+  [JSON_PARSE_SITES] (1 hits):
+    L65 | const services = composeResult.status === 0 ? JSON.parse(composeResult.stdout).services : {};
+  [PAYLOAD_BRANCH] (1 hits):
+    L102 | name: 'default Compose keeps canonical ingress external and legacy diagnostics inactive',
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/verify-high-security.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 147
+IMPORTS: relative=0 | package=4
+  L2 | PKG | STATIC | node:fs
+  L3 | PKG | STATIC | node:child_process
+  L4 | PKG | STATIC | node:path
+  L5 | PKG | STATIC | node:url
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | run | Local | - | 10-29 | 20 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SYNC_IO_OR_CPU_BLOCK] (9 hits):
+    L12 | const result = spawnSync(command, args, {
+    L53 | const proxy = readFileSync(join(root, 'services/api-gateway/src/routes/proxy.routes.ts'), 'utf8');
+    L54 | const security = readFileSync(join(root, 'services/api-gateway/src/middleware/security.middleware.ts
+    L55 | const compose = readFileSync(join(root, 'docker-compose.yml'), 'utf8');
+    L57 | const aiApp = readFileSync(join(root, 'services/ai-gen-service/src/app.ts'), 'utf8');
+    L58 | const searchApp = readFileSync(
+    L62 | const scheduleRoutes = readFileSync(
+    L66 | const gatewayCache = readFileSync(
+    L88 | ok: readFileSync(
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  L20 | Identifier: INTERNAL_GATEWAY_TOKEN | Value: [REDACTED_LEN_26]
+
+=== FILE scripts/verify-live-push-security.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 86
+IMPORTS: relative=0 | package=4
+  L2 | PKG | STATIC | node:fs
+  L3 | PKG | STATIC | node:child_process
+  L4 | PKG | STATIC | node:path
+  L5 | PKG | STATIC | node:url
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | run | Local | - | 11-23 | 13 | sync | -
+  ARROW_FN | read | Local | - | 28-28 | 1 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SYNC_IO_OR_CPU_BLOCK] (2 hits):
+    L12 | const result = spawnSync('npm', args, {
+    L28 | const read = (path) => readFileSync(join(root, path), 'utf8');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/verify-low-security.mjs | deploy_unit: scripts | unit_type: API_ROUTER | total lines: 102
+IMPORTS: relative=0 | package=4
+  L6 | PKG | STATIC | node:fs
+  L7 | PKG | STATIC | node:child_process
+  L8 | PKG | STATIC | node:path
+  L9 | PKG | STATIC | node:url
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | run | Local | - | 14-28 | 15 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (2 hits):
+    L72 | const start = sseRoutes.indexOf("router.get('/health'");
+    L73 | const detail = sseRoutes.indexOf("router.get('/health/detail'");
+  [WEBHOOKS] (2 hits):
+    L62 | name: 'L22 baseline probes webhook/cron via INGESTION_URL',
+    L63 | ok: baseline.includes('INGESTION_URL') && baseline.includes('/opta/webhook')
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L63 | ok: baseline.includes('INGESTION_URL') && baseline.includes('/opta/webhook')
+  [SYNC_IO_OR_CPU_BLOCK] (4 hits):
+    L16 | const result = spawnSync(command, args, {
+    L46 | const baseline = readFileSync(join(root, 'load-tests/security-baseline.mjs'), 'utf8');
+    L47 | const sseRoutes = readFileSync(
+    L80 | ok: readFileSync(
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE scripts/verify-medium-security.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 165
+IMPORTS: relative=0 | package=4
+  L6 | PKG | STATIC | node:fs
+  L7 | PKG | STATIC | node:child_process
+  L8 | PKG | STATIC | node:path
+  L9 | PKG | STATIC | node:url
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | run | Local | - | 14-32 | 19 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L77 | name: 'M15 AI OpenAI secrets prod-required',
+  [SYNC_IO_OR_CPU_BLOCK] (13 hits):
+    L16 | const result = spawnSync(command, args, {
+    L54 | const src = readFileSync(
+    L69 | const src = readFileSync(
+    L79 | const src = readFileSync(join(root, 'services/ai-gen-service/src/config/env.config.ts'), 'utf8');
+    L85 | ok: readFileSync(join(root, 'docker-compose.yml'), 'utf8').includes('requirepass')
+    L90 | const df = readFileSync(join(root, 'services/api-gateway/Dockerfile'), 'utf8');
+    L101 | const services = readdirSync(join(root, 'services'), { withFileTypes: true })
+    L108 | const df = readFileSync(dfPath, 'utf8');
+    L119 | ok: readFileSync(join(root, 'services/ml-metrics-worker/Dockerfile'), 'utf8').includes(
+    L125 | ok: !readFileSync(
+    L132 | ok: readFileSync(join(root, 'services/ingestion-service/src/app.ts'), 'utf8').includes(
+    L138 | ok: readFileSync(join(root, 'services/ai-gen-service/src/routes/ai.routes.ts'), 'utf8').includes(
+    L144 | ok: readFileSync(
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  L23 | Identifier: INTERNAL_GATEWAY_TOKEN | Value: [REDACTED_LEN_26]

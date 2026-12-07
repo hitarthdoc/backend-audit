@@ -1,0 +1,64 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/run_live_tests.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/run_live_tests.ts | DORMANT_OR_EXTERNAL_CALLER | 176 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/run_live_tests.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 176
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | node:http
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | runLiveEndpointTestSuite | Local | - | 3-173 | 171 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: runLiveEndpointTestSuite (L3-173, 171 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L126-154 | 29 | sync | http.request(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (5): 16, 29, 38, 39, 114
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L141 | setTimeout(() => {
+  [WEBHOOKS] (1 hits):
+    L88 | console.log('\n▶ 4. TESTING OPTA F24 PUSH WEBHOOK RECEIVER');
+  [SSE_OR_PUSH_OR_CHAT] (2 hits):
+    L125 | { headers: { Accept: 'text/event-stream' } },
+    L127 | if (res.statusCode === 200 && res.headers['content-type']?.includes('text/event-stream')) {
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L19 | const res = await fetch(url);
+  [VENDOR_OPTA_SDAPI] (5 hits):
+    L88 | console.log('\n▶ 4. TESTING OPTA F24 PUSH WEBHOOK RECEIVER');
+    L101 | const pushRes = await fetch(`${baseUrl}/api/v1/internal/football/f24-push`, {
+    L109 | console.log('✅ [PASS] POST /api/v1/internal/football/f24-push (Ingested & Processed)');
+    L112 | console.error('❌ [FAIL] POST /api/v1/internal/football/f24-push', pushJson);
+    L116 | console.error('❌ [ERROR] F24 Push:', err.message);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

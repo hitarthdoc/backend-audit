@@ -1,0 +1,68 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/services/opta/opta-timeline.transformer.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/services/opta/opta-timeline.transformer.ts | DORMANT_OR_EXTERNAL_CALLER | 160 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/services/opta/opta-timeline.transformer.ts:L1 (STATIC) -> ./opta-status-map.js (outside scanned batch)
+    services/ingestion-service/src/services/opta/opta-timeline.transformer.ts:L2 (STATIC) -> ../../models/matchTimeline.js (outside scanned batch)
+    services/ingestion-service/src/services/opta/opta-timeline.transformer.ts:L3 (STATIC) -> ../schedule/schedule-internal.types.js (outside scanned batch)
+    services/ingestion-service/src/services/opta/opta-timeline.transformer.ts:L4 (STATIC) -> ../../utils/overs.js (outside scanned batch)
+    services/ingestion-service/src/services/opta/opta-timeline.transformer.ts:L5 (STATIC) -> ./c14-c50-pairing.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/services/opta/opta-timeline.transformer.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 160
+IMPORTS: relative=5 | package=0
+  L1 | REL | STATIC | ./opta-status-map.js
+  L2 | REL | STATIC | ../../models/matchTimeline.js
+  L3 | REL | STATIC | ../schedule/schedule-internal.types.js
+  L4 | REL | STATIC | ../../utils/overs.js
+  L5 | REL | STATIC | ./c14-c50-pairing.js
+EXPORTS (3): line | kind | name
+  L11 | type | OptaMatchContextCache
+  L40 | type | OptaMatchScoreCache
+  L85 | function | synthesizeOptaTimeline
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaMatchContextCache | Public | - | 11-37 | 27 | - | -
+  INTERFACE | OptaMatchScoreCache | Public | - | 40-55 | 16 | - | -
+  FUNCTION | isBowlDecision | Local | - | 57-61 | 5 | sync | -
+  FUNCTION | inningsDisplayOvers | Local | - | 63-77 | 15 | sync | -
+  FUNCTION | synthesizeOptaTimeline | Public | - | 85-159 | 75 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: synthesizeOptaTimeline (L85-159, 75 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (1): 155
+  NON_NULL_ASSERT (2): 116, 116
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L1 | import { mapOptaStatus, type SportradarLikeStatus } from './opta-status-map.js';
+    L5 | import { c14TotalsToDisplayOvers } from './c14-c50-pairing.js';
+  [PAYLOAD_BRANCH] (1 hits):
+    L71 | const displayBall = innings.displayBallNumber ?? innings.ballNumber ?? 0;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

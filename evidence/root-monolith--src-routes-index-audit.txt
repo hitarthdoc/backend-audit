@@ -1,0 +1,808 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/routes/index.ts, src/config/env.ts, src/config/logger.ts, src/config/mail-from.ts, src/middlewares/auth.middleware.ts, src/middlewares/role.middleware.ts, src/modules/admin/settings/settings.controller.ts, src/modules/admin/settings/settings.service.ts, src/modules/admin/users/users.service.ts, src/modules/admin/users/users.validators.ts, src/modules/admin/vdr/vdr.controller.ts, src/modules/admin/vdr/vdr.service.ts, src/modules/admin/vdr/vdr.validators.ts, src/services/prisma/client.ts, src/services/s3/client.ts, src/services/supabase/client.ts, src/utils/api-error.ts, src/utils/async-handler.ts, src/utils/response.ts
+Code files scanned (excluding tests): 19
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  root-monolith | API_ROUTER | src/modules/admin/settings/settings.controller.ts
+  root-monolith | API_ROUTER | src/modules/admin/vdr/vdr.controller.ts
+  root-monolith | API_ROUTER | src/routes/index.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    src/config/env.ts -> src/config/mail-from.ts (L4, STATIC)
+    src/config/logger.ts -> src/config/env.ts (L4, STATIC)
+    src/middlewares/auth.middleware.ts -> src/config/env.ts (L5, STATIC)
+    src/middlewares/auth.middleware.ts -> src/utils/api-error.ts (L7, STATIC)
+    src/middlewares/role.middleware.ts -> src/utils/api-error.ts (L4, STATIC)
+    src/modules/admin/settings/settings.controller.ts -> src/modules/admin/settings/settings.service.ts (L3, STATIC)
+    src/modules/admin/settings/settings.controller.ts -> src/utils/response.ts (L4, STATIC)
+    src/modules/admin/settings/settings.controller.ts -> src/services/s3/client.ts (L5, STATIC)
+    src/modules/admin/settings/settings.service.ts -> src/services/prisma/client.ts (L1, STATIC)
+    src/modules/admin/users/users.service.ts -> src/config/logger.ts (L3, STATIC)
+    src/modules/admin/users/users.service.ts -> src/services/supabase/client.ts (L4, STATIC)
+    src/modules/admin/users/users.service.ts -> src/utils/api-error.ts (L6, STATIC)
+    src/modules/admin/users/users.service.ts -> src/modules/admin/users/users.validators.ts (L7, STATIC)
+    src/modules/admin/vdr/vdr.controller.ts -> src/modules/admin/vdr/vdr.service.ts (L3, STATIC)
+    src/modules/admin/vdr/vdr.controller.ts -> src/modules/admin/users/users.service.ts (L4, STATIC)
+    src/modules/admin/vdr/vdr.controller.ts -> src/modules/admin/vdr/vdr.validators.ts (L5, STATIC)
+    src/modules/admin/vdr/vdr.controller.ts -> src/utils/response.ts (L6, STATIC)
+    src/modules/admin/vdr/vdr.service.ts -> src/config/logger.ts (L3, STATIC)
+    src/modules/admin/vdr/vdr.service.ts -> src/services/supabase/client.ts (L4, STATIC)
+    src/modules/admin/vdr/vdr.service.ts -> src/services/s3/client.ts (L5, STATIC)
+    src/modules/admin/vdr/vdr.service.ts -> src/utils/api-error.ts (L6, STATIC)
+    src/modules/admin/vdr/vdr.service.ts -> src/modules/admin/vdr/vdr.validators.ts (L7, STATIC)
+    src/routes/index.ts -> src/middlewares/auth.middleware.ts (L5, STATIC)
+    src/routes/index.ts -> src/middlewares/role.middleware.ts (L6, STATIC)
+    src/routes/index.ts -> src/modules/admin/vdr/vdr.controller.ts (L24, STATIC)
+    src/routes/index.ts -> src/modules/admin/settings/settings.controller.ts (L25, STATIC)
+    src/routes/index.ts -> src/utils/async-handler.ts (L27, STATIC)
+    src/services/s3/client.ts -> src/config/env.ts (L5, STATIC)
+    src/services/s3/client.ts -> src/config/logger.ts (L6, STATIC)
+    src/services/s3/client.ts -> src/utils/api-error.ts (L7, STATIC)
+    src/services/supabase/client.ts -> src/config/env.ts (L3, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/routes/index.ts | API_ROUTER | 80 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/middlewares/auth.middleware.ts:L6 (STATIC) -> ../types (outside scanned batch)
+    src/middlewares/role.middleware.ts:L3 (STATIC) -> ../types (outside scanned batch)
+    src/modules/admin/users/users.service.ts:L5 (STATIC) -> ../../../types (outside scanned batch)
+    src/routes/index.ts:L4 (STATIC) -> ../constants/app (outside scanned batch)
+    src/routes/index.ts:L7 (STATIC) -> ../modules/admin/admin.routes (outside scanned batch)
+    src/routes/index.ts:L8 (STATIC) -> ../modules/auth/auth.routes (outside scanned batch)
+    src/routes/index.ts:L9 (STATIC) -> ../modules/follows/follows.routes (outside scanned batch)
+    src/routes/index.ts:L10 (STATIC) -> ../modules/matches/matches.routes (outside scanned batch)
+    src/routes/index.ts:L11 (STATIC) -> ../modules/players/players.routes (outside scanned batch)
+    src/routes/index.ts:L12 (STATIC) -> ../modules/schedule/schedule.routes (outside scanned batch)
+    src/routes/index.ts:L13 (STATIC) -> ../modules/teams/teams.routes (outside scanned batch)
+    src/routes/index.ts:L14 (STATIC) -> ../modules/user/user.routes (outside scanned batch)
+    src/routes/index.ts:L15 (STATIC) -> ../modules/contact/contact.routes (outside scanned batch)
+    src/routes/index.ts:L16 (STATIC) -> ../modules/providers/providers.routes (outside scanned batch)
+    src/routes/index.ts:L17 (STATIC) -> ../modules/sponsors/sponsors.routes (outside scanned batch)
+    src/routes/index.ts:L18 (STATIC) -> ../modules/search/search.routes (outside scanned batch)
+    src/routes/index.ts:L19 (STATIC) -> ../modules/notifications/notifications.routes (outside scanned batch)
+    src/routes/index.ts:L20 (STATIC) -> ../modules/chat/chat.routes (outside scanned batch)
+    src/routes/index.ts:L21 (STATIC) -> ../modules/ai/ai.routes (outside scanned batch)
+    src/routes/index.ts:L22 (STATIC) -> ../modules/football/football.routes (outside scanned batch)
+    src/routes/index.ts:L23 (STATIC) -> ../modules/diagnostics/diagnostics.routes (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/config/env.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 98
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+  L4 | REL | STATIC | ./mail-from
+EXPORTS (2): line | kind | name
+  L96 | const | env
+  L97 | const | corsOrigins
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (1 hits):
+    L34 | OPTA_WEBHOOK_SECRET: z.string().optional(),
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L48 | DATA_PROVIDER: z.enum(['sportradar', 'opta']).default('sportradar'),
+    L59 | OPTA_RAW_ARCHIVE_PREFIX: z.string().default('opta-raw'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/config/logger.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 29
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | pino
+  L2 | PKG | STATIC | pino
+  L4 | REL | STATIC | ./env
+EXPORTS (2): line | kind | name
+  L18 | const | logger
+  L24 | const | morganStream
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/config/mail-from.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 21
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L14 | function | resolveMailFromEmail
+  L18 | function | resolveMailFromName
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | firstDefined | Local | - | 4-12 | 9 | sync | -
+  FUNCTION | resolveMailFromEmail | Public | - | 14-16 | 3 | sync | -
+  FUNCTION | resolveMailFromName | Public | - | 18-20 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/middlewares/auth.middleware.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 93
+IMPORTS: relative=3 | package=3
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | express
+  L3 | PKG | STATIC | jose
+  L5 | REL | STATIC | ../config/env
+  L6 | REL | STATIC | ../types
+  L7 | REL | STATIC | ../utils/api-error
+EXPORTS (1): line | kind | name
+  L46 | const | authMiddleware
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | getRemoteJwks | Local | - | 11-19 | 9 | sync | -
+  ARROW_FN | verifyToken | Local | - | 21-34 | 14 | async | -
+  ARROW_FN | extractAppRole | Local | - | 36-44 | 9 | sync | -
+  ARROW_FN | authMiddleware | Public | - | 46-92 | 47 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L41 | if (raw === 'admin' || raw === 'investor' || raw === 'user') return raw;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/middlewares/role.middleware.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 36
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ../types
+  L4 | REL | STATIC | ../utils/api-error
+EXPORTS (1): line | kind | name
+  L21 | const | requireRole
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | requireRole | Public | - | 21-35 | 15 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/settings/settings.controller.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 34
+IMPORTS: relative=3 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ./settings.service
+  L4 | REL | STATIC | ../../../utils/response
+  L5 | REL | STATIC | ../../../services/s3/client
+EXPORTS (2): line | kind | name
+  L7 | class | AdminSettingsController
+  L33 | const | adminSettingsController
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | AdminSettingsController | Public | - | 7-31 | 25 | - | -
+  METHOD | AdminSettingsController.getSettings | Public | - | 8-12 | 5 | async | -
+  METHOD | AdminSettingsController.updateSetting | Public | - | 14-30 | 17 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/settings/settings.service.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 19
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../../../services/prisma/client
+EXPORTS (2): line | kind | name
+  L3 | class | AdminSettingsService
+  L18 | const | adminSettingsService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | AdminSettingsService | Public | - | 3-16 | 14 | - | -
+  METHOD | AdminSettingsService.getSettings | Public | - | 4-7 | 4 | async | -
+  METHOD | AdminSettingsService.updateSetting | Public | - | 9-15 | 7 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PRISMA] (2 hits):
+    L6 | return await prisma.site_settings.findMany({ where });
+    L10 | return await prisma.site_settings.upsert({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/users/users.service.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 111
+IMPORTS: relative=5 | package=1
+  L1 | PKG | STATIC | zod
+  L3 | REL | STATIC | ../../../config/logger
+  L4 | REL | STATIC | ../../../services/supabase/client
+  L5 | REL | STATIC | ../../../types
+  L6 | REL | STATIC | ../../../utils/api-error
+  L7 | REL | STATIC | ./users.validators
+EXPORTS (2): line | kind | name
+  L11 | class | AdminUsersService
+  L110 | const | adminUsersService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | CreateUserInput | Local | - | 9-9 | 1 | - | -
+  CLASS | AdminUsersService | Public | - | 11-108 | 98 | - | -
+  METHOD | AdminUsersService.listUsers | Public | - | 12-28 | 17 | async | -
+  METHOD | AdminUsersService.getUser | Public | - | 30-47 | 18 | async | -
+  METHOD | AdminUsersService.assignRole | Public | - | 49-69 | 21 | async | -
+  METHOD | AdminUsersService.removeRole | Public | - | 71-73 | 3 | async | -
+  METHOD | AdminUsersService.createUser | Public | - | 75-100 | 26 | async | -
+  METHOD | AdminUsersService.deleteUser | Public | - | 102-107 | 6 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/users/users.validators.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 19
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (3): line | kind | name
+  L3 | const | userIdParamSchema
+  L7 | const | assignRoleSchema
+  L13 | const | createUserSchema
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/vdr/vdr.controller.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 86
+IMPORTS: relative=4 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ./vdr.service
+  L4 | REL | STATIC | ../users/users.service
+  L5 | REL | STATIC | ./vdr.validators
+  L6 | REL | STATIC | ../../../utils/response
+EXPORTS (2): line | kind | name
+  L8 | class | AdminVdrController
+  L85 | const | adminVdrController
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | AdminVdrController | Public | - | 8-83 | 76 | - | -
+  METHOD | AdminVdrController.listDocuments | Public | - | 9-17 | 9 | async | -
+  METHOD | AdminVdrController.getDocument | Public | - | 19-22 | 4 | async | -
+  METHOD | AdminVdrController.createDocument | Public | - | 24-35 | 12 | async | -
+  METHOD | AdminVdrController.updateDocument | Public | - | 37-46 | 10 | async | -
+  METHOD | AdminVdrController.deleteDocument | Public | - | 48-51 | 4 | async | -
+  METHOD | AdminVdrController.getSidebarData | Public | - | 53-70 | 18 | async | -
+  METHOD | AdminVdrController.logActivity | Public | - | 72-76 | 5 | async | -
+  METHOD | AdminVdrController.listInvestors | Public | - | 78-82 | 5 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (4): 11, 12, 56, 57
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (3): 20, 44, 49
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L74 | const result = await adminVdrService.logActivity(documentId, action, userName || req.auth?.email || 
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/vdr/vdr.service.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 298
+IMPORTS: relative=5 | package=1
+  L1 | PKG | STATIC | zod
+  L3 | REL | STATIC | ../../../config/logger
+  L4 | REL | STATIC | ../../../services/supabase/client
+  L5 | REL | STATIC | ../../../services/s3/client
+  L6 | REL | STATIC | ../../../utils/api-error
+  L7 | REL | STATIC | ./vdr.validators
+EXPORTS (2): line | kind | name
+  L19 | class | AdminVdrService
+  L297 | const | adminVdrService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | CreateVdrInput | Local | - | 13-13 | 1 | - | -
+  TYPE | UpdateVdrInput | Local | - | 14-14 | 1 | - | -
+  TYPE | ListVdrInput | Local | - | 15-15 | 1 | - | -
+  CLASS | AdminVdrService | Public | - | 19-295 | 277 | - | -
+  METHOD | AdminVdrService.listDocuments | Public | - | 20-84 | 65 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | AdminVdrService.getDocument | Public | - | 86-97 | 12 | async | -
+  METHOD | AdminVdrService.createDocument | Public | - | 99-134 | 36 | async | -
+  METHOD | AdminVdrService.updateDocument | Public | - | 136-175 | 40 | async | -
+  METHOD | AdminVdrService.deleteDocument | Public | - | 177-185 | 9 | async | -
+  METHOD | AdminVdrService.getSidebarData | Public | - | 187-279 | 93 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | AdminVdrService.logActivity | Public | - | 280-294 | 15 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: AdminVdrService.listDocuments (L20-84, 65 LOC)
+  FAT_FUNCTION_CANDIDATE: AdminVdrService.getSidebarData (L187-279, 93 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L37-72 | 36 | async | (data || []).map(...)
+  L237-259 | 23 | sync | docs.forEach(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (5): 143, 220, 254, 256, 265
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L56 | const res = await fetch(doc.document_url, { method: 'HEAD' });
+  [JSON_PARSE_SITES] (3 hits):
+    L46 | const obj = JSON.parse(doc.description);
+    L209 | allowed_investors = JSON.parse(d.description).allowed_investors || [];
+    L241 | const parsed = JSON.parse(d.description);
+  [PAYLOAD_BRANCH] (1 hits):
+    L251 | else if (category === 'Contracts' || category === 'Legal' || category === 'Compliance' || category =
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/vdr/vdr.validators.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 19
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (3): line | kind | name
+  L3 | const | createVdrDocumentSchema
+  L9 | const | updateVdrDocumentSchema
+  L15 | const | listVdrDocumentsQuerySchema
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/routes/index.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 80
+IMPORTS: relative=23 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | multer
+  L4 | REL | STATIC | ../constants/app
+  L5 | REL | STATIC | ../middlewares/auth.middleware
+  L6 | REL | STATIC | ../middlewares/role.middleware
+  L7 | REL | STATIC | ../modules/admin/admin.routes
+  L8 | REL | STATIC | ../modules/auth/auth.routes
+  L9 | REL | STATIC | ../modules/follows/follows.routes
+  L10 | REL | STATIC | ../modules/matches/matches.routes
+  L11 | REL | STATIC | ../modules/players/players.routes
+  L12 | REL | STATIC | ../modules/schedule/schedule.routes
+  L13 | REL | STATIC | ../modules/teams/teams.routes
+  L14 | REL | STATIC | ../modules/user/user.routes
+  L15 | REL | STATIC | ../modules/contact/contact.routes
+  L16 | REL | STATIC | ../modules/providers/providers.routes
+  L17 | REL | STATIC | ../modules/sponsors/sponsors.routes
+  L18 | REL | STATIC | ../modules/search/search.routes
+  L19 | REL | STATIC | ../modules/notifications/notifications.routes
+  L20 | REL | STATIC | ../modules/chat/chat.routes
+  L21 | REL | STATIC | ../modules/ai/ai.routes
+  L22 | REL | STATIC | ../modules/football/football.routes
+  L23 | REL | STATIC | ../modules/diagnostics/diagnostics.routes
+  L24 | REL | STATIC | ../modules/admin/vdr/vdr.controller
+  L25 | REL | STATIC | ../modules/admin/settings/settings.controller
+  L27 | REL | STATIC | ../utils/async-handler
+EXPORTS (2): line | kind | name
+  L31 | const | healthHandler
+  L79 | const | apiRouter
+EXTRACTED_HTTP_ROUTES (28): line | method | path | callee
+  L35 | GET | /health | router.get
+  L38 | USE | /auth | router.use
+  L39 | USE | /contact | router.use
+  L40 | USE | /diagnostics | router.use
+  L41 | USE | /providers | router.use
+  L42 | USE | /sponsors | router.use
+  L45 | USE | /users | router.use
+  L46 | USE | /follows | router.use
+  L47 | USE | /matches | router.use
+  L48 | USE | /football | router.use
+  L49 | USE | /schedule | router.use
+  L50 | USE | /teams | router.use
+  L51 | USE | /players | router.use
+  L52 | USE | /search | router.use
+  L53 | USE | /notifications | router.use
+  L54 | USE | /chat | router.use
+  L55 | USE | /ai | router.use
+  L58 | GET | / | investorVdrRouter.get
+  L59 | GET | /investors | investorVdrRouter.get
+  L60 | GET | /sidebar | investorVdrRouter.get
+  L61 | POST | /sidebar/log | investorVdrRouter.post
+  L62 | GET | /:id | investorVdrRouter.get
+  L65 | USE | /vdr | router.use
+  L68 | POST | / | adminSettingsRouter.post
+  L71 | USE | / | adminRouter.use
+  L72 | USE | /settings | adminRouter.use
+  L75 | USE | /admin | router.use
+  L77 | GET | /settings | router.get
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | healthHandler | Public | - | 31-33 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (28 hits):
+    L35 | router.get('/health', healthHandler);
+    L38 | router.use('/auth', authRoutes);
+    L39 | router.use('/contact', contactUsRoutes);
+    L40 | router.use('/diagnostics', diagnosticsRoutes);
+    L41 | router.use('/providers', providersRoutes);
+    L42 | router.use('/sponsors', sponsorsRoutes);
+    L45 | router.use('/users', authMiddleware, userRoutes);
+    L46 | router.use('/follows', authMiddleware, followsRoutes);
+    L47 | router.use('/matches', matchesRoutes);
+    L48 | router.use('/football', footballRoutes);
+    L49 | router.use('/schedule', authMiddleware, scheduleRoutes);
+    L50 | router.use('/teams', authMiddleware, teamsRoutes);
+    L51 | router.use('/players', authMiddleware, playersRoutes);
+    L52 | router.use('/search', authMiddleware, searchRoutes);
+    L53 | router.use('/notifications', authMiddleware, notificationsRoutes);
+    ... (+13 more)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/prisma/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 6
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | @prisma/client
+EXPORTS (1): line | kind | name
+  L3 | const | prisma
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PRISMA] (2 hits):
+    L1 | import { PrismaClient } from '@prisma/client';
+    L3 | export const prisma = new PrismaClient({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/s3/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 104
+IMPORTS: relative=3 | package=3
+  L1 | PKG | STATIC | @aws-sdk/client-s3
+  L2 | PKG | STATIC | @aws-sdk/s3-request-presigner
+  L3 | PKG | STATIC | crypto
+  L5 | REL | STATIC | ../../config/env
+  L6 | REL | STATIC | ../../config/logger
+  L7 | REL | STATIC | ../../utils/api-error
+EXPORTS (5): line | kind | name
+  L13 | function | uploadFile
+  L48 | function | uploadBuffer
+  L66 | function | uploadContent
+  L82 | function | generatePresignedUploadUrl
+  L97 | function | deleteFile
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | uploadFile | Public | - | 13-46 | 34 | async | -
+  FUNCTION | uploadBuffer | Public | - | 48-64 | 17 | async | -
+  FUNCTION | uploadContent | Public | - | 66-80 | 15 | async | -
+  FUNCTION | generatePresignedUploadUrl | Public | - | 82-95 | 14 | async | -
+  FUNCTION | deleteFile | Public | - | 97-103 | 7 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (7 hits):
+    L1 | import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+    L9 | const s3 = new S3Client({
+    L22 | new PutObjectCommand({
+    L54 | new PutObjectCommand({
+    L72 | new PutObjectCommand({
+    L87 | const command = new PutObjectCommand({
+    L99 | await s3.send(new DeleteObjectCommand({ Bucket: env.S3_BUCKET, Key: key }));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/supabase/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 18
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | @supabase/supabase-js
+  L3 | REL | STATIC | ../../config/env
+EXPORTS (2): line | kind | name
+  L5 | const | supabaseAnonClient
+  L12 | const | supabaseAdminClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (3 hits):
+    L1 | import { createClient } from '@supabase/supabase-js';
+    L5 | export const supabaseAnonClient = createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY, {
+    L12 | export const supabaseAdminClient = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/api-error.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 33
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | class | ApiError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | ApiError | Public | extends Error | 1-13 | 13 | - | -
+  CONSTRUCTOR | ApiError.constructor | Public | - | 6-12 | 7 | sync | -
+  FUNCTION | statusCodeToErrorCode | Local | - | 15-32 | 18 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/async-handler.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 8
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (1): line | kind | name
+  L3 | const | asyncHandler
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | asyncHandler | Public | - | 3-7 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/response.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 33
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (2): line | kind | name
+  L14 | const | sendSuccess
+  L24 | const | sendError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | SuccessOptions | Local | - | 3-7 | 5 | - | -
+  INTERFACE | ErrorOptions | Local | - | 9-12 | 4 | - | -
+  ARROW_FN | sendSuccess | Public | - | 14-22 | 9 | sync | -
+  ARROW_FN | sendError | Public | - | 24-32 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

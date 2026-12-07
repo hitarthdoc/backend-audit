@@ -1,0 +1,81 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/football-archive-match-events.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/football-archive-match-events.ts | DORMANT_OR_EXTERNAL_CALLER | 131 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/football-archive-match-events.ts:L1 (STATIC) -> ../config/env.config (outside scanned batch)
+    services/football-service/src/services/football-archive-match-events.ts:L2 (STATIC) -> ../integrations/opta-archive-source (outside scanned batch)
+    services/football-service/src/services/football-archive-match-events.ts:L7 (STATIC) -> ./opta-feed-catalog.service (outside scanned batch)
+    services/football-service/src/services/football-archive-match-events.ts:L8 (STATIC) -> ./opta-f9-parser.service (outside scanned batch)
+    services/football-service/src/services/football-archive-match-events.ts:L9 (STATIC) -> ./opta-f24-parser.service (outside scanned batch)
+    services/football-service/src/services/football-archive-match-events.ts:L10 (STATIC) -> ./sdapi-opta-fixture.service (outside scanned batch)
+    services/football-service/src/services/football-archive-match-events.ts:L16 (STATIC) -> ../utils/logger (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/football-archive-match-events.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 131
+IMPORTS: relative=7 | package=0
+  L1 | REL | STATIC | ../config/env.config
+  L2 | REL | STATIC | ../integrations/opta-archive-source
+  L7 | REL | STATIC | ./opta-feed-catalog.service
+  L8 | REL | STATIC | ./opta-f9-parser.service
+  L9 | REL | STATIC | ./opta-f24-parser.service
+  L10 | REL | STATIC | ./sdapi-opta-fixture.service
+  L16 | REL | STATIC | ../utils/logger
+EXPORTS (5): line | kind | name
+  L18 | function | f24XmlToMatchEvents
+  L63 | function | normalizeFixtureTeamName
+  L67 | function | matchEventsFitFixture
+  L79 | function | f9XmlToEventLineups
+  L88 | function | loadArchiveMatchEvents
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | f24XmlToMatchEvents | Public | - | 18-61 | 44 | sync | -
+  FUNCTION | normalizeFixtureTeamName | Public | - | 63-65 | 3 | sync | -
+  FUNCTION | matchEventsFitFixture | Public | - | 67-77 | 11 | sync | -
+  FUNCTION | f9XmlToEventLineups | Public | - | 79-86 | 8 | sync | -
+  FUNCTION | loadArchiveMatchEvents | Public | - | 88-130 | 43 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L39-58 | 20 | sync | parsed.events.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (9 hits):
+    L6 | } from '../integrations/opta-archive-source';
+    L7 | import { detectFeedFromKey } from './opta-feed-catalog.service';
+    L8 | import { optaF9ParserService } from './opta-f9-parser.service';
+    L9 | import { optaF24ParserService } from './opta-f24-parser.service';
+    L15 | } from './sdapi-opta-fixture.service';
+    L20 | key: 'archive-f24.xml',
+    L24 | feed: 'F24',
+    L101 | .filter((object) => detectFeedFromKey(object.key) === 'F24'
+    L126 | 'Unable to load archive F24 football match events',
+  [PAYLOAD_BRANCH] (1 hits):
+    L76 | return replayDatesCompatible(String(match.date ?? match.localDate ?? '').slice(0, 10), String(info.d
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

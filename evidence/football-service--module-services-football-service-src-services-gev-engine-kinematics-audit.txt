@@ -1,0 +1,84 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-engine/kinematics.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-engine/kinematics.ts | DORMANT_OR_EXTERNAL_CALLER | 79 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/gev-engine/kinematics.ts:L6 (STATIC) -> ./vector (outside scanned batch)
+    services/football-service/src/services/gev-engine/kinematics.ts:L7 (STATIC) -> ./parser (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-engine/kinematics.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 79
+IMPORTS: relative=2 | package=0
+  L6 | REL | STATIC | ./vector
+  L7 | REL | STATIC | ./parser
+EXPORTS (26): line | kind | name
+  L10 | const | DT
+  L12 | const | MAX_SPEED
+  L13 | const | DEFAULT_JOG_SPEED
+  L14 | const | DEFAULT_SPRINT_SPEED
+  L15 | const | DEFAULT_MAX_ACCEL
+  L17 | const | SEPARATION_RADIUS
+  L18 | const | SEPARATION_WEIGHT
+  L20 | const | TURN_SPEED
+  L22 | const | FACE_MOTION_SPEED
+  L24 | const | FACE_BALL_SPEED
+  L26 | const | RECOVER_SECS
+  L28 | const | BRAKE_RADIUS
+  L31 | const | PRIMARY_BUFFER_SECS
+  L33 | const | PRE_POSITION_SECS
+  L34 | const | DOER_READY_TOL
+  L35 | const | DOER_READY_TOL_RECEIVER
+  L36 | const | BALL_READY_TOL
+  L38 | const | SLIP_MAX_SECS
+  L39 | const | RECEIVER_BUFFER_SECS
+  L40 | const | RECEIVER_ORIGIN_TOL
+  L41 | const | DEFAULT_LOOKAHEAD_SECS
+  L44 | function | brakingSpeed
+  L50 | function | travelTime
+  L58 | function | arrivalTime
+  L66 | function | actionDuration
+  L75 | function | maxLeadSecs
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | brakingSpeed | Public | - | 44-47 | 4 | sync | -
+  FUNCTION | travelTime | Public | - | 50-55 | 6 | sync | -
+  FUNCTION | arrivalTime | Public | - | 58-63 | 6 | sync | -
+  FUNCTION | actionDuration | Public | - | 66-72 | 7 | sync | -
+  FUNCTION | maxLeadSecs | Public | - | 75-78 | 4 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (3 hits):
+    L45 | if (dist <= 0 || maxSpeed <= 0 || maxAccel <= 0) return 0;
+    L51 | if (dist <= 0 || maxSpeed <= 0 || maxAccel <= 0) return 0;
+    L59 | if (dist <= 0 || maxSpeed <= 0 || maxAccel <= 0) return 0;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

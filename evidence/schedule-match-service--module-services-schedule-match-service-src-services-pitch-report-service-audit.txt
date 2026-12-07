@@ -1,0 +1,70 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/services/pitch-report.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/services/pitch-report.service.ts | DORMANT_OR_EXTERNAL_CALLER | 98 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/services/pitch-report.service.ts:L2 (STATIC) -> ../config/redis.config (outside scanned batch)
+    services/schedule-match-service/src/services/pitch-report.service.ts:L3 (STATIC) -> ../config/env.config (outside scanned batch)
+    services/schedule-match-service/src/services/pitch-report.service.ts:L4 (STATIC) -> ../utils/logger (outside scanned batch)
+    services/schedule-match-service/src/services/pitch-report.service.ts:L5 (STATIC) -> ../cache/match-feature.keys (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/services/pitch-report.service.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 98
+IMPORTS: relative=4 | package=1
+  L1 | PKG | STATIC | @supabase/supabase-js
+  L2 | REL | STATIC | ../config/redis.config
+  L3 | REL | STATIC | ../config/env.config
+  L4 | REL | STATIC | ../utils/logger
+  L5 | REL | STATIC | ../cache/match-feature.keys
+EXPORTS (2): line | kind | name
+  L14 | class | PitchReportService
+  L97 | const | pitchReportService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | PitchReportService | Public | - | 14-95 | 82 | - | -
+  CONSTRUCTOR | PitchReportService.constructor | Public | - | 17-21 | 5 | sync | -
+  METHOD | PitchReportService.getPitchReport | Public | - | 23-56 | 34 | async | -
+  METHOD | PitchReportService.setPitchReport | Public | - | 58-80 | 23 | async | -
+  METHOD | PitchReportService.#cachePitchReport | Private | - | 82-94 | 13 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L1 | import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+    L18 | this.#supabase = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+  [REDIS_OR_QUEUE] (3 hits):
+    L2 | import { redisClient } from '../config/redis.config';
+    L28 | const raw = await redisClient.get(key);
+    L85 | await redisClient.set(
+  [JSON_PARSE_SITES] (1 hits):
+    L30 | const parsed = JSON.parse(raw) as string;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

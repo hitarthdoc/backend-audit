@@ -1,0 +1,67 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/services/opta/live-match-poller.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/ingestion-service | CRON_WORKER | services/ingestion-service/src/services/opta/live-match-poller.service.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/services/opta/live-match-poller.service.ts | CRON_WORKER | 87 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/services/opta/live-match-poller.service.ts:L1 (STATIC) -> ../../config/logger.js (outside scanned batch)
+    services/ingestion-service/src/services/opta/live-match-poller.service.ts:L2 (STATIC) -> ../cache/redis.client.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/services/opta/live-match-poller.service.ts | deploy_unit: services/ingestion-service | unit_type: CRON_WORKER | total lines: 87
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../../config/logger.js
+  L2 | REL | STATIC | ../cache/redis.client.js
+EXPORTS (2): line | kind | name
+  L4 | class | LiveMatchPollerService
+  L86 | const | liveMatchPollerService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | LiveMatchPollerService | Public | - | 4-84 | 81 | - | -
+  METHOD | LiveMatchPollerService.start | Public | - | 8-11 | 4 | async | -
+  METHOD | LiveMatchPollerService.tick | Private | - | 13-23 | 11 | async | -
+  METHOD | LiveMatchPollerService.stop | Public | - | 25-31 | 7 | sync | -
+  METHOD | LiveMatchPollerService.pollLiveMatches | Public | - | 33-83 | 51 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 50
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L20 | this.handle = setTimeout(() => {
+  [VENDOR_OPTA_SDAPI] (3 hits):
+    L68 | const lastPushKey = `opta:last_push:${matchId}`;
+    L75 | logger.debug({ matchId }, 'Skipping SDAPI poll, recent push feed received');
+    L80 | logger.info({ matchId }, 'SDAPI live poll skipped for GEV — use Opta C50/C14 push');
+  [JSON_PARSE_SITES] (1 hits):
+    L44 | const schedule = JSON.parse(scheduleRaw);
+  [PAYLOAD_BRANCH] (2 hits):
+    L51 | const status = (m.sport_event_status?.status || m.status || '').toLowerCase();
+    L53 | return status === 'live' || status === 'in_progress' ||
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

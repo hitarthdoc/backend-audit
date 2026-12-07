@@ -1,0 +1,79 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/utils/trending-rank.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/utils/trending-rank.ts | DORMANT_OR_EXTERNAL_CALLER | 196 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/utils/trending-rank.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 196
+IMPORTS: relative=0 | package=0
+EXPORTS (14): line | kind | name
+  L6 | type | TrendingPlayerCard
+  L16 | type | TrendingTeamCard
+  L25 | type | ScoredPlayer
+  L35 | type | ScoredTeam
+  L42 | function | scoreLiveMatchBoost
+  L46 | function | scoreUpcomingMatchBoost
+  L51 | function | scorePerformancePlayer
+  L72 | function | scoreDramaBoost
+  L96 | function | scoreTeamFromFixture
+  L114 | function | mergeScoredPlayers
+  L131 | function | mergeScoredTeams
+  L148 | function | toTrendingPlayers
+  L162 | function | toTrendingTeams
+  L180 | function | fillWithFallback
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | TrendingPlayerCard | Public | - | 6-14 | 9 | - | -
+  TYPE | TrendingTeamCard | Public | - | 16-23 | 8 | - | -
+  TYPE | ScoredPlayer | Public | - | 25-33 | 9 | - | -
+  TYPE | ScoredTeam | Public | - | 35-40 | 6 | - | -
+  FUNCTION | scoreLiveMatchBoost | Public | - | 42-44 | 3 | sync | -
+  FUNCTION | scoreUpcomingMatchBoost | Public | - | 46-48 | 3 | sync | -
+  FUNCTION | scorePerformancePlayer | Public | - | 51-69 | 19 | sync | -
+  FUNCTION | scoreDramaBoost | Public | - | 72-94 | 23 | sync | -
+  FUNCTION | scoreTeamFromFixture | Public | - | 96-106 | 11 | sync | -
+  FUNCTION | dedupeKey | Local | - | 108-112 | 5 | sync | -
+  FUNCTION | mergeScoredPlayers | Public | - | 114-129 | 16 | sync | -
+  FUNCTION | mergeScoredTeams | Public | - | 131-146 | 16 | sync | -
+  FUNCTION | toTrendingPlayers | Public | - | 148-160 | 13 | sync | -
+  FUNCTION | toTrendingTeams | Public | - | 162-177 | 16 | sync | -
+  FUNCTION | fillWithFallback | Public | - | 180-195 | 16 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (3 hits):
+    L155 | teamCode: (p.teamCode || p.team || '—').slice(0, 12).toUpperCase(),
+    L182 | fallback: T[],
+    L187 | for (const item of fallback) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

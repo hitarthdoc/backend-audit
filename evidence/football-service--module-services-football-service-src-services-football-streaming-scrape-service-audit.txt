@@ -1,0 +1,95 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/football-streaming-scrape.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/football-streaming-scrape.service.ts | DORMANT_OR_EXTERNAL_CALLER | 442 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/football-streaming-scrape.service.ts:L2 (STATIC) -> ../utils/logger (outside scanned batch)
+    services/football-service/src/services/football-streaming-scrape.service.ts:L3 (STATIC) -> ./match-calendar.service (outside scanned batch)
+    services/football-service/src/services/football-streaming-scrape.service.ts:L279 (DYNAMIC) -> ../config/redis.config.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/football-streaming-scrape.service.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 442 | FAT_FILE_CANDIDATE
+IMPORTS: relative=3 | package=1
+  L1 | PKG | STATIC | @arena/s3-client
+  L2 | REL | STATIC | ../utils/logger
+  L3 | REL | STATIC | ./match-calendar.service
+  L279 | REL | DYNAMIC | ../config/redis.config.js
+EXPORTS (7): line | kind | name
+  L6 | type | FootballStreamingChannel
+  L11 | type | FootballStreamingReader
+  L15 | const | noopFootballStreaming
+  L174 | function | parseHowToWatchIndex
+  L190 | function | parseHowToWatchArticle
+  L286 | function | createFootballStreamingReader
+  L441 | const | footballStreamingService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | FootballStreamingChannel | Public | - | 6-9 | 4 | - | -
+  TYPE | FootballStreamingReader | Public | - | 11-13 | 3 | - | -
+  TYPE | HowToWatchArticle | Local | - | 32-36 | 5 | - | -
+  TYPE | StreamingCache | Local | - | 38-41 | 4 | - | -
+  TYPE | FetchHtml | Local | - | 43-43 | 1 | - | -
+  FUNCTION | foldTeam | Local | - | 126-133 | 8 | sync | -
+  FUNCTION | teamKeys | Local | - | 135-146 | 12 | sync | -
+  FUNCTION | teamsOverlap | Local | - | 148-152 | 5 | sync | -
+  FUNCTION | clubPathForTeam | Local | - | 154-160 | 7 | sync | -
+  FUNCTION | articleFromPath | Local | - | 162-171 | 10 | sync | -
+  FUNCTION | parseHowToWatchIndex | Public | - | 174-187 | 14 | sync | -
+  FUNCTION | parseHowToWatchArticle | Public | - | 190-223 | 34 | sync | -
+  FUNCTION | findArticleForMatch | Local | - | 225-240 | 16 | sync | -
+  FUNCTION | mergeArticles | Local | - | 242-253 | 12 | sync | -
+  FUNCTION | defaultFetchHtml | Local | - | 255-275 | 21 | async | -
+  FUNCTION | defaultCache | Local | - | 277-284 | 8 | async | -
+  FUNCTION | createFootballStreamingReader | Public | - | 286-439 | 154 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/football-streaming-scrape.service.ts (442 LOC)
+  FAT_FUNCTION_CANDIDATE: createFootballStreamingReader (L286-439, 154 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L258 | const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  [S3_STORAGE] (3 hits):
+    L1 | import { s3OnlySource } from '@arena/s3-client';
+    L256 | if (s3OnlySource()) return '';
+    L397 | if (s3OnlySource()) return;
+  [REDIS_OR_QUEUE] (1 hits):
+    L280 | return mod.redisClient;
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L260 | const res = await fetch(url, {
+  [JSON_PARSE_SITES] (2 hits):
+    L336 | const parsed = JSON.parse(cached) as HowToWatchArticle[];
+    L383 | const parsed = JSON.parse(cached) as FootballStreamingChannel[];
+  [PAYLOAD_BRANCH] (1 hits):
+    L140 | if (aliases.some((alias) => folded === alias || folded.includes(alias) || alias.includes(folded))) {
+  [DORMANT_OR_MODE_GATED] (2 hits):
+    L256 | if (s3OnlySource()) return '';
+    L397 | if (s3OnlySource()) return;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

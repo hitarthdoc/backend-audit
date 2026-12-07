@@ -1,0 +1,331 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/modules/notifications/notifications.routes.ts, src/middlewares/validation.middleware.ts, src/modules/notifications/notifications.controller.ts, src/modules/notifications/notifications.service.ts, src/modules/notifications/notifications.validators.ts, src/services/supabase/client.ts, src/utils/api-error.ts, src/utils/async-handler.ts, src/utils/response.ts
+Code files scanned (excluding tests): 9
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  root-monolith | API_ROUTER | src/modules/notifications/notifications.controller.ts
+  root-monolith | API_ROUTER | src/modules/notifications/notifications.routes.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    src/modules/notifications/notifications.controller.ts -> src/utils/response.ts (L3, STATIC)
+    src/modules/notifications/notifications.controller.ts -> src/modules/notifications/notifications.service.ts (L4, STATIC)
+    src/modules/notifications/notifications.controller.ts -> src/modules/notifications/notifications.validators.ts (L5, STATIC)
+    src/modules/notifications/notifications.routes.ts -> src/middlewares/validation.middleware.ts (L3, STATIC)
+    src/modules/notifications/notifications.routes.ts -> src/utils/async-handler.ts (L4, STATIC)
+    src/modules/notifications/notifications.routes.ts -> src/modules/notifications/notifications.controller.ts (L5, STATIC)
+    src/modules/notifications/notifications.routes.ts -> src/modules/notifications/notifications.validators.ts (L6, STATIC)
+    src/modules/notifications/notifications.service.ts -> src/services/supabase/client.ts (L1, STATIC)
+    src/modules/notifications/notifications.service.ts -> src/utils/api-error.ts (L2, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/modules/notifications/notifications.routes.ts | API_ROUTER | 41 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/services/supabase/client.ts:L3 (STATIC) -> ../../config/env (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/middlewares/validation.middleware.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 10
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L4 | const | validate
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | validate | Public | - | 4-9 | 6 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/notifications/notifications.controller.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 57
+IMPORTS: relative=3 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ../../utils/response
+  L4 | REL | STATIC | ./notifications.service
+  L5 | REL | STATIC | ./notifications.validators
+EXPORTS (2): line | kind | name
+  L7 | class | NotificationsController
+  L56 | const | notificationsController
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | NotificationsController | Public | - | 7-54 | 48 | - | -
+  METHOD | NotificationsController.registerDeviceToken | Public | - | 8-19 | 12 | async | -
+  METHOD | NotificationsController.removeDeviceToken | Public | - | 21-28 | 8 | async | -
+  METHOD | NotificationsController.subscribeToMatch | Public | - | 30-40 | 11 | async | -
+  METHOD | NotificationsController.unsubscribeFromMatch | Public | - | 42-47 | 6 | async | -
+  METHOD | NotificationsController.listMatchSubscriptions | Public | - | 49-53 | 5 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (5): 9, 22, 31, 43, 50
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/notifications/notifications.routes.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 41
+IMPORTS: relative=4 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ../../middlewares/validation.middleware
+  L4 | REL | STATIC | ../../utils/async-handler
+  L5 | REL | STATIC | ./notifications.controller
+  L6 | REL | STATIC | ./notifications.validators
+EXPORTS (1): line | kind | name
+  L40 | const | notificationsRoutes
+EXTRACTED_HTTP_ROUTES (5): line | method | path | callee
+  L14 | POST | /device-token | router.post
+  L20 | DELETE | /device-token | router.delete
+  L26 | GET | /matches | router.get
+  L28 | POST | /matches/:matchId/subscribe | router.post
+  L34 | DELETE | /matches/:matchId/subscribe | router.delete
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (5 hits):
+    L14 | router.post(
+    L20 | router.delete(
+    L26 | router.get('/matches', asyncHandler(notificationsController.listMatchSubscriptions));
+    L28 | router.post(
+    L34 | router.delete(
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/notifications/notifications.service.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 66
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../../services/supabase/client
+  L2 | REL | STATIC | ../../utils/api-error
+EXPORTS (2): line | kind | name
+  L6 | class | NotificationsService
+  L65 | const | notificationsService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | NotificationsService | Public | - | 6-63 | 58 | - | -
+  METHOD | NotificationsService.registerDeviceToken | Public | - | 7-21 | 15 | async | -
+  METHOD | NotificationsService.removeDeviceToken | Public | - | 23-31 | 9 | async | -
+  METHOD | NotificationsService.subscribeToMatch | Public | - | 33-43 | 11 | async | -
+  METHOD | NotificationsService.unsubscribeFromMatch | Public | - | 45-52 | 8 | async | -
+  METHOD | NotificationsService.listMatchSubscriptions | Public | - | 54-62 | 9 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/notifications/notifications.validators.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 20
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (4): line | kind | name
+  L3 | const | registerDeviceTokenSchema
+  L9 | const | removeDeviceTokenSchema
+  L13 | const | matchIdParamSchema
+  L17 | const | subscribeMatchSchema
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/supabase/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 18
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | @supabase/supabase-js
+  L3 | REL | STATIC | ../../config/env
+EXPORTS (2): line | kind | name
+  L5 | const | supabaseAnonClient
+  L12 | const | supabaseAdminClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (3 hits):
+    L1 | import { createClient } from '@supabase/supabase-js';
+    L5 | export const supabaseAnonClient = createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY, {
+    L12 | export const supabaseAdminClient = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/api-error.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 33
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | class | ApiError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | ApiError | Public | extends Error | 1-13 | 13 | - | -
+  CONSTRUCTOR | ApiError.constructor | Public | - | 6-12 | 7 | sync | -
+  FUNCTION | statusCodeToErrorCode | Local | - | 15-32 | 18 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/async-handler.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 8
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (1): line | kind | name
+  L3 | const | asyncHandler
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | asyncHandler | Public | - | 3-7 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/response.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 33
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (2): line | kind | name
+  L14 | const | sendSuccess
+  L24 | const | sendError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | SuccessOptions | Local | - | 3-7 | 5 | - | -
+  INTERFACE | ErrorOptions | Local | - | 9-12 | 4 | - | -
+  ARROW_FN | sendSuccess | Public | - | 14-22 | 9 | sync | -
+  ARROW_FN | sendError | Public | - | 24-32 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

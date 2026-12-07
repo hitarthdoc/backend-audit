@@ -1,0 +1,68 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-reference/replay-engine.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-reference/replay-engine.ts | DORMANT_OR_EXTERNAL_CALLER | 150 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/gev-reference/replay-engine.ts:L4 (STATIC) -> ../../dtos/opta-archive.dto (outside scanned batch)
+    services/football-service/src/services/gev-reference/replay-engine.ts:L5 (STATIC) -> ../gev-engine/loader (outside scanned batch)
+    services/football-service/src/services/gev-reference/replay-engine.ts:L6 (STATIC) -> ../gev-engine/replay-tracks (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-reference/replay-engine.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 150
+IMPORTS: relative=3 | package=3
+  L1 | PKG | STATIC | node:fs
+  L2 | PKG | STATIC | node:path
+  L3 | PKG | STATIC | node:child_process
+  L4 | REL | STATIC | ../../dtos/opta-archive.dto
+  L5 | REL | STATIC | ../gev-engine/loader
+  L6 | REL | STATIC | ../gev-engine/replay-tracks
+EXPORTS (2): line | kind | name
+  L13 | function | referenceF24Xml
+  L82 | function | simulateReferenceReplayTracks
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | xml | Local | - | 7-11 | 5 | sync | -
+  FUNCTION | referenceF24Xml | Public | - | 13-79 | 67 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | simulateReferenceReplayTracks | Public | - | 82-149 | 68 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: referenceF24Xml (L13-79, 67 LOC)
+  FAT_FUNCTION_CANDIDATE: simulateReferenceReplayTracks (L82-149, 68 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L36-75 | 40 | sync | rows .map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 10, 109
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L111 | const timer = setTimeout(() => {
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L4 | import type { OptaCanonicalEvent } from '../../dtos/opta-archive.dto';
+  [JSON_PARSE_SITES] (1 hits):
+    L134 | const result = JSON.parse(Buffer.concat(output).toString());
+  [PAYLOAD_BRANCH] (1 hits):
+    L135 | if (!result.tracks?.__ball__?.length || !result.owners || !Array.isArray(result.score))
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

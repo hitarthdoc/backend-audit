@@ -1,0 +1,88 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/verify-backend-merge-structure.mjs
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/verify-backend-merge-structure.mjs | DORMANT_OR_EXTERNAL_CALLER | 347 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/verify-backend-merge-structure.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 347
+IMPORTS: relative=0 | package=5
+  L3 | PKG | STATIC | node:crypto
+  L4 | PKG | STATIC | node:child_process
+  L5 | PKG | STATIC | node:fs/promises
+  L6 | PKG | STATIC | node:path
+  L7 | PKG | STATIC | node:url
+EXPORTS (5): line | kind | name
+  L9 | const | REQUIRED_CANONICAL_PATHS
+  L53 | const | REQUIRED_OPTIMIZED_PATHS
+  L83 | const | CRITICAL_CANONICAL_BLOBS
+  L226 | function | auditBackendMergeStructure
+  L296 | function | verifyCanonicalIngestionTransfer
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | exists | Local | - | 100-107 | 8 | async | -
+  FUNCTION | gitBlobHash | Local | - | 109-112 | 4 | sync | -
+  FUNCTION | normalizeRelative | Local | - | 114-116 | 3 | sync | -
+  FUNCTION | workerRoot | Local | - | 118-124 | 7 | sync | -
+  FUNCTION | findRunnableWorkers | Local | - | 126-157 | 32 | async | -
+  FUNCTION | composeServices | Local | - | 159-180 | 22 | sync | -
+  FUNCTION | composeWorkerRoot | Local | - | 182-205 | 24 | sync | -
+  FUNCTION | findComposeWorkers | Local | - | 207-224 | 18 | async | -
+  FUNCTION | auditBackendMergeStructure | Public | - | 226-294 | 69 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | verifyCanonicalIngestionTransfer | Public | - | 296-330 | 35 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: auditBackendMergeStructure (L226-294, 69 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (15 hits):
+    L20 | 'arena-edge-functions/supabase/functions/ingest-opta-c5-stats/index.ts',
+    L21 | 'arena-edge-functions/supabase/functions/ingest-opta-c30-stats/index.ts',
+    L22 | 'arena-edge-functions/supabase/functions/ingest-opta-c40-squads/index.ts',
+    L57 | 'infra/nginx/validate-opta-origin.sh',
+    L64 | 'services/ingestion-service/src/data/dao/opta-fixture-entities.ts',
+    L65 | 'services/ingestion-service/src/data/dao/opta-fixture-entities.test.ts',
+    L66 | 'services/ingestion-service/src/services/opta/parsers/c5-parser.ts',
+    L67 | 'services/ingestion-service/src/services/opta/parsers/c30-feed-parser.ts',
+    L68 | 'services/ingestion-service/src/services/opta/parsers/c40-squads-parser.ts',
+    L92 | 'arena-edge-functions/supabase/functions/ingest-opta-c5-stats/index.ts': '5c84f2b6ac802b902c8654d5ba
+    L93 | 'arena-edge-functions/supabase/functions/ingest-opta-c30-stats/index.ts': '1fad731780b1b4ac3186b8054
+    L95 | 'arena-edge-functions/supabase/functions/ingest-opta-c40-squads/index.ts': 'cf30e85e6d2e9dbb94594b8b
+    L120 | const keyword = domain === 'ml' ? /(?:^|[-_])(ml|metric|model)(?:$|[-_])/i : /(ingest|opta|feed)/i;
+    L191 | : /(?:^|\/)(?:ingestion-service|ingestion-worker|opta-worker)(?:\/|:|$)/i;
+    L194 | const keyword = domain === 'ml' ? /(ml|metric|model|xgboost)/i : /(ingest|opta|feed)/i;
+  [PAYLOAD_BRANCH] (5 hits):
+    L70 | 'services/ingestion-service-legacy/src/diagnostic.ts',
+    L71 | 'services/ingestion-service-legacy/src/diagnostic.test.ts',
+    L148 | if (domain === 'ingestion' && relativeFile.startsWith('services/ingestion-service-legacy/')) continu
+    L278 | errors.push(`default compose activates legacy ingestion service: ${legacyService}`);
+    L283 | errors.push('legacy ml-worker directory remains active or ambiguous after consolidation');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

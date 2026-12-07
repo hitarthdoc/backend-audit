@@ -1,0 +1,77 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-reference/dribbles.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-reference/dribbles.ts | DORMANT_OR_EXTERNAL_CALLER | 591 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-reference/dribbles.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 591 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=0
+EXPORTS (13): line | kind | name
+  L21 | const | ZONE_COLS
+  L22 | const | ZONE_ROWS
+  L25 | const | EV
+  L30 | const | TAKE_ON
+  L31 | const | CARRY
+  L35 | const | POST_SHOT_WINDOW
+  L41 | const | EFFECTIVENESS
+  L51 | function | effectivenessLabel
+  L57 | function | formatClock
+  L69 | function | zoneOf
+  L77 | function | zoneWorldRect
+  L93 | function | zoneLabel
+  L125 | function | createDribbleIndex
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | effectivenessLabel | Public | - | 51-54 | 4 | sync | -
+  FUNCTION | formatClock | Public | - | 57-60 | 4 | sync | -
+  FUNCTION | attackFrame | Local | - | 63-66 | 4 | sync | -
+  FUNCTION | zoneOf | Public | - | 69-74 | 6 | sync | -
+  FUNCTION | zoneWorldRect | Public | - | 77-90 | 14 | sync | -
+  FUNCTION | zoneLabel | Public | - | 93-96 | 4 | sync | -
+  FUNCTION | emptyZone | Local | - | 98-100 | 3 | sync | -
+  FUNCTION | emptyThird | Local | - | 102-104 | 3 | sync | -
+  FUNCTION | rate | Local | - | 107-112 | 6 | sync | -
+  FUNCTION | sum | Local | - | 114-118 | 5 | sync | -
+  FUNCTION | createDribbleIndex | Public | - | 125-590 | 466 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/gev-reference/dribbles.ts (591 LOC)
+  FAT_FUNCTION_CANDIDATE: createDribbleIndex (L125-590, 466 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L204-234 | 31 | sync | events.forEach(...)
+  L342-367 | 26 | sync | list.forEach(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L32 | new Set() | module-top-level | SHOT_TYPES
+  L33 | new Set() | module-top-level | PASS_TYPES
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (1): 1
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (16): L51:effectivenessLabel(successPct), L57:formatClock(secs), L63:attackFrame(x), L63:attackFrame(y), L63:attackFrame(team), L69:zoneOf(x), L69:zoneOf(y), L69:zoneOf(team), L77:zoneWorldRect(zoneId), L77:zoneWorldRect(team), L93:zoneLabel(zoneId), L107:rate(list), L107:rate(predicate), L114:sum(list), L114:sum(get)
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (3 hits):
+    L126 | if (!raw || raw.v !== 1 || !Array.isArray(raw.events)) {
+    L216 | name: e.name || rosterByPid.get(e.pid)?.label || 'Unnamed player',
+    L405 | return `${scope}:${filters.period ?? 'all'}:${filters.state ?? 'all'}:${until ?? 'all'}`;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

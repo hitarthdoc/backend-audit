@@ -1,0 +1,59 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/modules/schedule/match-status-text/opta.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/modules/schedule/match-status-text/opta.ts | DORMANT_OR_EXTERNAL_CALLER | 110 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/modules/schedule/match-status-text/opta.ts:L1 (STATIC) -> ../../matches/sportradarMatchTimeline (outside scanned batch)
+    src/modules/schedule/match-status-text/opta.ts:L2 (STATIC) -> ../schedule.types (outside scanned batch)
+    src/modules/schedule/match-status-text/opta.ts:L3 (STATIC) -> ./shared (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/modules/schedule/match-status-text/opta.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 110
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../../matches/sportradarMatchTimeline
+  L2 | REL | STATIC | ../schedule.types
+  L3 | REL | STATIC | ./shared
+EXPORTS (1): line | kind | name
+  L57 | const | computeMatchStatusText
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | formatMidMatchBreakPrefix | Local | - | 31-51 | 21 | sync | -
+  ARROW_FN | computeMatchStatusText | Public | - | 57-109 | 53 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (4): line | kind | scope | owner
+  L8 | new Set() | module-top-level | PRE_MATCH_STATUSES
+  L10 | new Set() | module-top-level | FINAL_STATUSES
+  L17 | new Set() | module-top-level | LIVE_STATUSES
+  L19 | new Set() | module-top-level | MID_MATCH_BREAK_STATUSES
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L74 | ((isLive || (isMidMatchBreak && !isInningsBreak)) && currentInning >= 2) ||
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

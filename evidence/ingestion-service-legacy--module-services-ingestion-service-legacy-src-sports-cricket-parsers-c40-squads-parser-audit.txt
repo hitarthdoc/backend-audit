@@ -1,0 +1,61 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service-legacy/src/sports/cricket/parsers/c40-squads.parser.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c40-squads.parser.ts | DORMANT_OR_EXTERNAL_CALLER | 45 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c40-squads.parser.ts:L1 (STATIC) -> ../opta-xml.parser (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c40-squads.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 45
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+EXPORTS (2): line | kind | name
+  L3 | type | OptaSquadPlayer
+  L12 | function | parseC40Squads
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaSquadPlayer | Public | - | 3-10 | 8 | - | -
+  FUNCTION | parseC40Squads | Public | - | 12-44 | 33 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 13
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (7 hits):
+    L14 | const root = raw.PlayerSquads || raw.TeamSquads || raw.Squads || {};
+    L20 | const teamsRaw = grouping?.Team ?? root.Team ?? [];
+    L31 | playerId: String(player.player_id || player.id || ''),
+    L32 | playerName: String(player.player_name || player.name || 'Player'),
+    L33 | teamId: String(player.team_id || team.id || team.team_id || ''),
+    L34 | teamName: String(team.team_name || team.name || player.team_name || ''),
+    L35 | role: String(player.specialist || player.position || player.role || 'Player'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

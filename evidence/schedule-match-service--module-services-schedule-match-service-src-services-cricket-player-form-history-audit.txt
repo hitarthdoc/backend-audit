@@ -1,0 +1,79 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/services/cricket-player-form-history.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/services/cricket-player-form-history.ts | DORMANT_OR_EXTERNAL_CALLER | 71 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/services/cricket-player-form-history.ts:L1 (STATIC) -> ../utils/cricket-player-recent-form (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/services/cricket-player-form-history.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 71
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../utils/cricket-player-recent-form
+EXPORTS (7): line | kind | name
+  L2 | type | FormHistoryContext
+  L3 | type | FormHistoryState
+  L4 | type | FormHistorySource
+  L6 | function | historyRows
+  L10 | function | mergePlayerFormHistory
+  L15 | function | newFormHistoryState
+  L20 | function | advanceFormHistory
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | FormHistoryContext | Public | - | 2-2 | 1 | - | -
+  TYPE | FormHistoryState | Public | - | 3-3 | 1 | - | -
+  TYPE | FormHistorySource | Public | - | 4-4 | 1 | - | -
+  ARROW_FN | bare | Local | - | 5-5 | 1 | sync | -
+  FUNCTION | historyRows | Public | - | 6-9 | 4 | sync | -
+  FUNCTION | mergePlayerFormHistory | Public | - | 10-14 | 5 | sync | -
+  FUNCTION | newFormHistoryState | Public | - | 15-17 | 3 | sync | -
+  FUNCTION | advanceFormHistory | Public | - | 20-70 | 51 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (13): 4, 4, 5, 6, 7, 8, 10, 15, 30, 33, 33, 43, 50
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L5 | const bare=(v:any)=>String(v||'').replace(/^urn:perform:opta:(?:person|player|contestant):/i,'');
+  [PAYLOAD_BRANCH] (14 hits):
+    L7 | return [...(form?.rows||[]),...Object.entries(form?.byFormat||{}).flatMap(([format,f]:any)=>
+    L8 | (f?.rows||[]).map((row:any)=>({...row,format:row.format||format})))];
+    L24 | const limit=options.cards??30,maxPages=options.pages??4,deadline=Date.now()+(options.timeMs??25000);
+    L33 | .sort((a:any,b:any)=>String((b.matchInfo||b).date).localeCompare(String((a.matchInfo||a).date)));
+    L34 | const signature=JSON.stringify([list.length,(list[0]?.matchInfo||list[0])?.id,(list.at(-1)?.matchInf
+    L38 | const format=cricketFormatForGameType(Number(info.gameTypeId??info.competition?.gameTypeId??fixture.
+    L39 | const status=String(fixture.liveData?.matchDetails?.statusId??fixture.status??'').toLowerCase();
+    L40 | const day=String(fixture.startTimeUtc||info.date||'').slice(0,10);
+    L42 | const side=info.contestants?.contestant??info.contestant??[];
+    L44 | const id=String(info.id||fixture.matchId||fixture.id||'');
+    L46 | const olderThanRetained=retained.length>=(context.targets[format]||10) && String(info.date||'')<reta
+    L47 | if(!context.targets[format] || olderThanRetained ||
+    L49 | !fixtureTeams.some(t=>teams.has(bare(t))) || !id || rows.has(id)) {state.offset++;continue;}
+    L54 | row.format=format;row.gameTypeId ||= Number(info.gameTypeId??info.competition?.gameTypeId);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,185 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/modules/chat/chat.routes.ts, src/config/env.ts, src/config/mail-from.ts, src/modules/chat/chat.controller.ts, src/services/prisma/client.ts
+Code files scanned (excluding tests): 5
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  root-monolith | API_ROUTER | src/modules/chat/chat.controller.ts
+  root-monolith | API_ROUTER | src/modules/chat/chat.routes.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    src/config/env.ts -> src/config/mail-from.ts (L4, STATIC)
+    src/modules/chat/chat.controller.ts -> src/config/env.ts (L5, STATIC)
+    src/modules/chat/chat.controller.ts -> src/services/prisma/client.ts (L6, STATIC)
+    src/modules/chat/chat.routes.ts -> src/modules/chat/chat.controller.ts (L3, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/modules/chat/chat.routes.ts | API_ROUTER | 9 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/config/env.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 98
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+  L4 | REL | STATIC | ./mail-from
+EXPORTS (2): line | kind | name
+  L96 | const | env
+  L97 | const | corsOrigins
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (1 hits):
+    L34 | OPTA_WEBHOOK_SECRET: z.string().optional(),
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L48 | DATA_PROVIDER: z.enum(['sportradar', 'opta']).default('sportradar'),
+    L59 | OPTA_RAW_ARCHIVE_PREFIX: z.string().default('opta-raw'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/config/mail-from.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 21
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L14 | function | resolveMailFromEmail
+  L18 | function | resolveMailFromName
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | firstDefined | Local | - | 4-12 | 9 | sync | -
+  FUNCTION | resolveMailFromEmail | Public | - | 14-16 | 3 | sync | -
+  FUNCTION | resolveMailFromName | Public | - | 18-20 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/chat/chat.controller.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 46
+IMPORTS: relative=2 | package=2
+  L2 | PKG | STATIC | express
+  L3 | PKG | STATIC | stream-chat
+  L5 | REL | STATIC | ../../config/env
+  L6 | REL | STATIC | ../../services/prisma/client
+EXPORTS (1): line | kind | name
+  L8 | const | getChatToken
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | getChatToken | Public | - | 8-45 | 38 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SSE_OR_PUSH_OR_CHAT] (2 hits):
+    L3 | import { StreamChat } from 'stream-chat';
+    L24 | const serverClient = StreamChat.getInstance(env.STREAM_API_KEY, env.STREAM_API_SECRET);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/chat/chat.routes.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 9
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ./chat.controller
+EXPORTS (1): line | kind | name
+  L5 | const | chatRouter
+EXTRACTED_HTTP_ROUTES (1): line | method | path | callee
+  L8 | GET | /token | chatRouter.get
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (1 hits):
+    L8 | chatRouter.get('/token', getChatToken);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/prisma/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 6
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | @prisma/client
+EXPORTS (1): line | kind | name
+  L3 | const | prisma
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PRISMA] (2 hits):
+    L1 | import { PrismaClient } from '@prisma/client';
+    L3 | export const prisma = new PrismaClient({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

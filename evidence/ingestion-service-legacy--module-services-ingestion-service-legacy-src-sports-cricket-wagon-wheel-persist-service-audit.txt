@@ -1,0 +1,81 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts | DORMANT_OR_EXTERNAL_CALLER | 232 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts:L1 (STATIC) -> ../../cache/match-feature.cache (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts:L2 (STATIC) -> ../../cache/match-feature.keys (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts:L3 (STATIC) -> ../../config/redis.config (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts:L4 (STATIC) -> ../../utils/logger (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts:L5 (STATIC) -> ./opta-xml.parser (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 232
+IMPORTS: relative=5 | package=0
+  L1 | REL | STATIC | ../../cache/match-feature.cache
+  L2 | REL | STATIC | ../../cache/match-feature.keys
+  L3 | REL | STATIC | ../../config/redis.config
+  L4 | REL | STATIC | ../../utils/logger
+  L5 | REL | STATIC | ./opta-xml.parser
+EXPORTS (5): line | kind | name
+  L7 | type | WagonWheelShot
+  L19 | type | WagonWheelBatter
+  L29 | type | WagonWheelInnings
+  L37 | function | parseC7WagonWheelGrouped
+  L202 | function | persistC7WagonWheel
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | WagonWheelShot | Public | - | 7-17 | 11 | - | -
+  INTERFACE | WagonWheelBatter | Public | - | 19-27 | 9 | - | -
+  INTERFACE | WagonWheelInnings | Public | - | 29-32 | 4 | - | -
+  FUNCTION | parseC7WagonWheelGrouped | Public | - | 37-129 | 93 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | mergeWagonWheel | Local | - | 131-184 | 54 | sync | -
+  FUNCTION | decodeExisting | Local | - | 186-193 | 8 | sync | -
+  FUNCTION | persistC7WagonWheel | Public | - | 202-231 | 30 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseC7WagonWheelGrouped (L37-129, 93 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 38
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (2 hits):
+    L3 | import { redisClient } from '../../config/redis.config';
+    L205 | const transactionClient = redisClient.duplicate({ lazyConnect: true });
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L5 | import { parseOptaXml } from './opta-xml.parser';
+  [JSON_PARSE_SITES] (1 hits):
+    L189 | return JSON.parse(raw) as WagonWheelInnings[];
+  [PAYLOAD_BRANCH] (6 hits):
+    L58 | const inningId = Number(innings.id || innings.innings_id || 1);
+    L66 | const shotsRaw = batter.shot ?? batter.Shot ?? [];
+    L78 | magnitude: Number(s.mag || s.magnitude || 0),
+    L97 | const ballsRaw = root.Ball || root.Balls?.Ball || [];
+    L107 | angle: Number(b.field_direction || b.direction || b.angle || 0),
+    L108 | magnitude: Number(b.field_magnitude || b.magnitude || 0),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

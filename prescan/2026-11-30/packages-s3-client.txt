@@ -1,0 +1,1039 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: packages/s3-client
+Code files scanned (excluding tests): 17
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/cache-retention.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/catalog-overlay-runtime.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/client.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/config.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/hydration-worker.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/index.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/json-object-store.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/metrics-chart-readiness.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/metrics-refresh-policy.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/read-priority.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/scrape-catalog.generated.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/scrape-source.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/sdapi-archive.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/shared-metrics-snapshot.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/snapshot-schema.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/tiered-cache.ts
+  packages/s3-client | SHARED_PACKAGE | packages/s3-client/src/types.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    packages/s3-client/src/cache-retention.ts -> packages/s3-client/src/metrics-refresh-policy.ts (L2, STATIC)
+    packages/s3-client/src/cache-retention.ts -> packages/s3-client/src/snapshot-schema.ts (L4, STATIC)
+    packages/s3-client/src/cache-retention.ts -> packages/s3-client/src/scrape-source.ts (L5, STATIC)
+    packages/s3-client/src/cache-retention.ts -> packages/s3-client/src/tiered-cache.ts (L6, STATIC)
+    packages/s3-client/src/catalog-overlay-runtime.ts -> packages/s3-client/src/client.ts (L4, STATIC)
+    packages/s3-client/src/catalog-overlay-runtime.ts -> packages/s3-client/src/scrape-source.ts (L5, STATIC)
+    packages/s3-client/src/client.ts -> packages/s3-client/src/types.ts (L8, STATIC)
+    packages/s3-client/src/config.ts -> packages/s3-client/src/types.ts (L1, STATIC)
+    packages/s3-client/src/config.ts -> packages/s3-client/src/client.ts (L2, STATIC)
+    packages/s3-client/src/hydration-worker.ts -> packages/s3-client/src/scrape-source.ts (L2, STATIC)
+    packages/s3-client/src/hydration-worker.ts -> packages/s3-client/src/tiered-cache.ts (L3, STATIC)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/client.ts (L1, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/config.ts (L2, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/types.ts (L3, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/sdapi-archive.ts (L9, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/sdapi-archive.ts (L10, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/scrape-source.ts (L12, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/scrape-source.ts (L13, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/catalog-overlay-runtime.ts (L14, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/cache-retention.ts (L15, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/cache-retention.ts (L16, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/cache-retention.ts (L17, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/hydration-worker.ts (L18, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/read-priority.ts (L20, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/tiered-cache.ts (L22, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/snapshot-schema.ts (L24, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/json-object-store.ts (L25, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/shared-metrics-snapshot.ts (L26, RE_EXPORT)
+    packages/s3-client/src/index.ts -> packages/s3-client/src/shared-metrics-snapshot.ts (L27, RE_EXPORT)
+    packages/s3-client/src/json-object-store.ts -> packages/s3-client/src/read-priority.ts (L1, STATIC)
+    packages/s3-client/src/scrape-source.ts -> packages/s3-client/src/tiered-cache.ts (L5, STATIC)
+    packages/s3-client/src/scrape-source.ts -> packages/s3-client/src/client.ts (L6, STATIC)
+    packages/s3-client/src/scrape-source.ts -> packages/s3-client/src/read-priority.ts (L7, STATIC)
+    packages/s3-client/src/scrape-source.ts -> packages/s3-client/src/scrape-catalog.generated.ts (L8, STATIC)
+    packages/s3-client/src/sdapi-archive.ts -> packages/s3-client/src/scrape-source.ts (L1, STATIC)
+    packages/s3-client/src/sdapi-archive.ts -> packages/s3-client/src/client.ts (L5, STATIC)
+    packages/s3-client/src/shared-metrics-snapshot.ts -> packages/s3-client/src/read-priority.ts (L1, STATIC)
+    packages/s3-client/src/shared-metrics-snapshot.ts -> packages/s3-client/src/metrics-chart-readiness.ts (L2, STATIC)
+    packages/s3-client/src/shared-metrics-snapshot.ts -> packages/s3-client/src/metrics-chart-readiness.ts (L3, RE_EXPORT)
+    packages/s3-client/src/shared-metrics-snapshot.ts -> packages/s3-client/src/json-object-store.ts (L5, STATIC)
+    packages/s3-client/src/shared-metrics-snapshot.ts -> packages/s3-client/src/scrape-source.ts (L6, STATIC)
+    packages/s3-client/src/shared-metrics-snapshot.ts -> packages/s3-client/src/metrics-refresh-policy.ts (L7, STATIC)
+    packages/s3-client/src/tiered-cache.ts -> packages/s3-client/src/metrics-chart-readiness.ts (L1, STATIC)
+    packages/s3-client/src/tiered-cache.ts -> packages/s3-client/src/read-priority.ts (L2, STATIC)
+    packages/s3-client/src/tiered-cache.ts -> packages/s3-client/src/snapshot-schema.ts (L8, STATIC)
+    packages/s3-client/src/tiered-cache.ts -> packages/s3-client/src/snapshot-schema.ts (L9, RE_EXPORT)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    packages/s3-client/src/index.ts | SHARED_PACKAGE | 28 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE packages/s3-client/src/cache-retention.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 235
+IMPORTS: relative=4 | package=2
+  L1 | PKG | STATIC | node:zlib
+  L2 | REL | STATIC | ./metrics-refresh-policy
+  L3 | PKG | STATIC | node:fs
+  L4 | REL | STATIC | ./snapshot-schema
+  L5 | REL | STATIC | ./scrape-source
+  L6 | REL | STATIC | ./tiered-cache
+EXPORTS (6): line | kind | name
+  L9 | function | retainS3CacheValue
+  L36 | function | retainedS3CommandArgs
+  L48 | function | installS3CacheRetention
+  L193 | function | retainLoadedS3Caches
+  L210 | class | HydrationCapacityError
+  L219 | function | assertS3HydrationCapacity
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | retainS3CacheValue | Public | - | 9-33 | 25 | sync | -
+  FUNCTION | retainedS3CommandArgs | Public | - | 36-45 | 10 | sync | -
+  FUNCTION | installS3CacheRetention | Public | - | 48-190 | 143 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | retainLoadedS3Caches | Public | - | 193-206 | 14 | async | -
+  CLASS | HydrationCapacityError | Public | extends Error | 210-210 | 1 | - | -
+  FUNCTION | hostAvailableMemory | Local | - | 212-217 | 6 | sync | -
+  FUNCTION | assertS3HydrationCapacity | Public | - | 219-234 | 16 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: installS3CacheRetention (L48-190, 143 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (17): 21, 36, 36, 48, 75, 79, 79, 87, 96, 96, 106, 108, 145, 185, 186, 193, 219
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 66
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (3 hits):
+    L5 | import { s3OnlySource } from './scrape-source';
+    L80 | if (s3OnlySource() && !handled.has(command)) {
+    L186 | if (Array.isArray(args[0]) && s3OnlySource() && !cache) args[0]=args[0].map((row:any[])=>[row[0],...
+  [SYNC_IO_OR_CPU_BLOCK] (3 hits):
+    L15 | ? gunzipSync(Buffer.from(raw.slice(4), 'base64')).toString()
+    L16 | : raw.startsWith('H4sI') ? gunzipSync(Buffer.from(raw,'base64')).toString() : raw;
+    L214 | const match = /^MemAvailable:\s+(\d+) kB/m.exec(readFileSync('/proc/meminfo', 'utf8'));
+  [JSON_PARSE_SITES] (2 hits):
+    L17 | const value = JSON.parse(text);
+    L85 | if (name === 'set') { try { const parsed = JSON.parse(value); scalarLookup = parsed != null && typeo
+  [PAYLOAD_BRANCH] (3 hits):
+    L26 | if (!Object.keys(v).length || v.success === false || v.enrichmentPending === true || v.pending === t
+    L37 | if (name.toLowerCase() !== 'set' || args.length < 2 || !retainS3CacheValue(String(args[0]), String(a
+    L227 | if (!Number.isFinite(max) || max<=0 || !Number.isFinite(used) || used<0) throw new HydrationCapacity
+  [DORMANT_OR_MODE_GATED] (2 hits):
+    L80 | if (s3OnlySource() && !handled.has(command)) {
+    L186 | if (Array.isArray(args[0]) && s3OnlySource() && !cache) args[0]=args[0].map((row:any[])=>[row[0],...
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/catalog-overlay-runtime.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 84
+IMPORTS: relative=2 | package=3
+  L1 | PKG | STATIC | node:fs/promises
+  L2 | PKG | STATIC | node:os
+  L3 | PKG | STATIC | node:path
+  L4 | REL | STATIC | ./client
+  L5 | REL | STATIC | ./scrape-source
+EXPORTS (5): line | kind | name
+  L12 | type | OverlaySource
+  L17 | function | publishedOverlayEnabled
+  L21 | function | publishedOverlayKeys
+  L33 | function | syncPublishedCatalogOverlay
+  L61 | function | watchPublishedCatalogOverlay
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OverlaySource | Public | - | 12-15 | 4 | - | -
+  FUNCTION | publishedOverlayEnabled | Public | - | 17-19 | 3 | sync | -
+  FUNCTION | publishedOverlayKeys | Public | - | 21-27 | 7 | sync | -
+  FUNCTION | syncPublishedCatalogOverlay | Public | - | 33-58 | 26 | async | -
+  FUNCTION | watchPublishedCatalogOverlay | Public | - | 61-83 | 23 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L29 | new Map() | module-top-level | applied
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 36
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L80 | const timer = setInterval(() => void tick(), intervalMs);
+  [S3_STORAGE] (5 hits):
+    L4 | import { ArenaS3Client } from './client';
+    L14 | getObject(key: string): Promise<Buffer>;
+    L35 | const s3 = source ?? (defaultSource ??= new ArenaS3Client({
+    L43 | const summary = JSON.parse((await s3.getObject(keys.summary)).toString()) as { baseRevision?: string
+    L48 | const body = await s3.getObject(keys.catalog);
+  [JSON_PARSE_SITES] (1 hits):
+    L43 | const summary = JSON.parse((await s3.getObject(keys.summary)).toString()) as { baseRevision?: string
+  [PAYLOAD_BRANCH] (1 hits):
+    L35 | const s3 = source ?? (defaultSource ??= new ArenaS3Client({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/client.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 168
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | @aws-sdk/client-s3
+  L8 | REL | STATIC | ./types
+EXPORTS (1): line | kind | name
+  L23 | class | ArenaS3Client
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | normalizePrefix | Local | - | 15-17 | 3 | sync | -
+  FUNCTION | stripLeadingSlash | Local | - | 19-21 | 3 | sync | -
+  CLASS | ArenaS3Client | Public | - | 23-167 | 145 | - | -
+  CONSTRUCTOR | ArenaS3Client.constructor | Public | - | 27-37 | 11 | sync | -
+  METHOD | ArenaS3Client.listPrefix | Public | - | 43-76 | 34 | async | -
+  METHOD | ArenaS3Client.listCommonPrefixes | Public | - | 78-97 | 20 | async | -
+  METHOD | ArenaS3Client.getObject | Public | - | 99-110 | 12 | async | -
+  METHOD | ArenaS3Client.getObjectAsString | Public | - | 112-117 | 6 | async | -
+  METHOD | ArenaS3Client.headObject | Public | - | 119-141 | 23 | async | -
+  METHOD | ArenaS3Client.filterBySuffix | Public | - | 143-145 | 3 | sync | -
+  METHOD | ArenaS3Client.selectLatest | Public | - | 147-161 | 15 | sync | -
+  METHOD | ArenaS3Client.scopedPrefix | Public | - | 164-166 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (13 hits):
+    L2 | GetObjectCommand,
+    L3 | HeadObjectCommand,
+    L4 | ListObjectsV2Command,
+    L5 | S3Client,
+    L23 | export class ArenaS3Client {
+    L25 | private readonly client: S3Client;
+    L32 | this.client = config.client ?? new S3Client({
+    L52 | const page = await this.client.send(new ListObjectsV2Command({
+    L84 | const page = await this.client.send(new ListObjectsV2Command({
+    L99 | public async getObject(key: string): Promise<Buffer> {
+    L101 | const response = await this.client.send(new GetObjectCommand({
+    L116 | return (await this.getObject(key)).toString(encoding);
+    L122 | const response = await this.client.send(new HeadObjectCommand({
+  [PAYLOAD_BRANCH] (1 hits):
+    L136 | if (status === 404 || name === 'NotFound' || name === 'NoSuchKey') {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/config.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 25
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ./types
+  L2 | REL | STATIC | ./client
+EXPORTS (2): line | kind | name
+  L4 | function | resolveS3ConfigFromEnv
+  L20 | function | createS3ClientFromEnv
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | resolveS3ConfigFromEnv | Public | - | 4-18 | 15 | sync | -
+  FUNCTION | createS3ClientFromEnv | Public | - | 20-24 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (3 hits):
+    L2 | import { ArenaS3Client } from './client';
+    L22 | ): ArenaS3Client {
+    L23 | return new ArenaS3Client(resolveS3ConfigFromEnv(overrides));
+  [PAYLOAD_BRANCH] (1 hits):
+    L11 | const region = overrides.region ?? process.env.AWS_REGION ?? 'ap-south-1';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/hydration-worker.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 121
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | node:child_process
+  L2 | REL | STATIC | ./scrape-source
+  L3 | REL | STATIC | ./tiered-cache
+EXPORTS (4): line | kind | name
+  L11 | class | HydrationBatchComplete
+  L14 | class | HydrationBatch
+  L66 | function | runHydrationWorker
+  L101 | function | startHydrationWorkerLoop
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Store | Local | - | 5-9 | 5 | - | -
+  CLASS | HydrationBatchComplete | Public | extends Error | 11-11 | 1 | - | -
+  CLASS | HydrationBatch | Public | - | 14-57 | 44 | - | -
+  CONSTRUCTOR | HydrationBatch.constructor | Public | - | 19-22 | 4 | sync | -
+  METHOD | HydrationBatch.completePass | Public | - | 24-24 | 1 | async | -
+  METHOD | HydrationBatch.run | Public | - | 26-56 | 31 | async | -
+  TYPE | WorkerOptions | Local | - | 59-63 | 5 | - | -
+  FUNCTION | runHydrationWorker | Public | - | 66-98 | 33 | sync | -
+  FUNCTION | startHydrationWorkerLoop | Public | - | 101-120 | 20 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 8, 81
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (4 hits):
+    L75 | taskTimer = setTimeout(kill, options.taskTimeoutMs ?? 120_000);
+    L77 | const batchTimer = setTimeout(kill, options.batchTimeoutMs ?? 600_000);
+    L117 | finally { setTimeout(() => void tick(), delay).unref(); }
+    L119 | setTimeout(() => void tick(), 60_000).unref();
+  [S3_STORAGE] (4 hits):
+    L2 | import { sourceCacheKey } from './scrape-source';
+    L20 | this.cursorKey = sourceCacheKey(`hydration:cursor:v1:${sport}`);
+    L33 | const key = sourceCacheKey(`hydration:attempt:v1:${this.sport}:${kind}:${id}`);
+    L38 | const progress = (state: string) => this.redis.set(sourceCacheKey(`hydration:progress:v1:${this.spor
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/index.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 28
+IMPORTS: relative=18 | package=0
+  L1 | REL | RE_EXPORT | ./client
+  L2 | REL | RE_EXPORT | ./config
+  L3 | REL | RE_EXPORT | ./types
+  L9 | REL | RE_EXPORT | ./sdapi-archive
+  L10 | REL | RE_EXPORT | ./sdapi-archive
+  L12 | REL | RE_EXPORT | ./scrape-source
+  L13 | REL | RE_EXPORT | ./scrape-source
+  L14 | REL | RE_EXPORT | ./catalog-overlay-runtime
+  L15 | REL | RE_EXPORT | ./cache-retention
+  L16 | REL | RE_EXPORT | ./cache-retention
+  L17 | REL | RE_EXPORT | ./cache-retention
+  L18 | REL | RE_EXPORT | ./hydration-worker
+  L20 | REL | RE_EXPORT | ./read-priority
+  L22 | REL | RE_EXPORT | ./tiered-cache
+  L24 | REL | RE_EXPORT | ./snapshot-schema
+  L25 | REL | RE_EXPORT | ./json-object-store
+  L26 | REL | RE_EXPORT | ./shared-metrics-snapshot
+  L27 | REL | RE_EXPORT | ./shared-metrics-snapshot
+EXPORTS (18): line | kind | name
+  L1 | re-export | ./client
+  L2 | re-export | ./config
+  L3 | re-export | ./types
+  L9 | re-export | ./sdapi-archive
+  L10 | re-export | ./sdapi-archive
+  L12 | re-export | ./scrape-source
+  L13 | re-export | ./scrape-source
+  L14 | re-export | ./catalog-overlay-runtime
+  L15 | re-export | ./cache-retention
+  L16 | re-export | ./cache-retention
+  L17 | re-export | ./cache-retention
+  L18 | re-export | ./hydration-worker
+  L20 | re-export | ./read-priority
+  L22 | re-export | ./tiered-cache
+  L24 | re-export | ./snapshot-schema
+  L25 | re-export | ./json-object-store
+  L26 | re-export | ./shared-metrics-snapshot
+  L27 | re-export | ./shared-metrics-snapshot
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (4 hits):
+    L1 | export { ArenaS3Client } from './client';
+    L12 | export { CRICKET_SCRAPE_CALENDAR_ALIASES, ScrapeSdapiSource, getScrapeSdapiSource, scrapeCatalog, s3
+    L22 | export { TieredCache, S3SnapshotArchive, tieredCacheEnabled, configuredTieredCache } from './tiered-
+    L25 | export { S3JsonObjectStore } from './json-object-store';
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L9 | export { SdapiArchiveReader, selectArchivedSdapiPayload, metricsArchiveEnabled } from './sdapi-archi
+    L10 | export type { SdapiArchiveEntry, SdapiArchiveIndex } from './sdapi-archive';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/json-object-store.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 55
+IMPORTS: relative=1 | package=3
+  L1 | REL | STATIC | ./read-priority
+  L2 | PKG | STATIC | @aws-sdk/client-s3
+  L3 | PKG | STATIC | node:zlib
+  L4 | PKG | STATIC | node:util
+EXPORTS (1): line | kind | name
+  L8 | class | S3JsonObjectStore
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | S3JsonObjectStore | Public | - | 8-54 | 47 | - | -
+  CONSTRUCTOR | S3JsonObjectStore.constructor | Public | - | 9-13 | 5 | sync | -
+  METHOD | S3JsonObjectStore.read | Public | - | 14-14 | 1 | async | -
+  METHOD | S3JsonObjectStore.readVersioned | Public | - | 15-39 | 25 | async | -
+  METHOD | S3JsonObjectStore.write | Public | - | 40-42 | 3 | async | -
+  METHOD | S3JsonObjectStore.writeConditional | Public | - | 43-46 | 4 | async | -
+  METHOD | S3JsonObjectStore.put | Private | - | 47-53 | 7 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (3): 28, 35, 45
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 18
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (5 hits):
+    L2 | import { S3Client, GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
+    L8 | export class S3JsonObjectStore {
+    L10 | private readonly client = new S3Client({
+    L17 | const result = await this.client.send(new GetObjectCommand({Bucket: this.bucket, Key: this.prefix + 
+    L51 | await this.client.send(new PutObjectCommand({Bucket: this.bucket, Key: this.prefix + key,
+  [SYNC_IO_OR_CPU_BLOCK] (2 hits):
+    L27 | try { raw = gunzipSync(bytes, {maxOutputLength: 32 * 1024 * 1024}); }
+    L50 | ? gzipSync(json,{level:1}) : await compress(json,{level:1});
+  [JSON_PARSE_SITES] (1 hits):
+    L34 | return {value:JSON.parse(raw.toString('utf8')),etag:result.ETag||null};
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/metrics-chart-readiness.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 23
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | function | metricsChartPending
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | metricsChartPending | Public | - | 1-22 | 22 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 1
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (2 hits):
+    L2 | if (!value || typeof value !== 'object' || depth > 7) return false;
+    L19 | (v == null || (Array.isArray(v) && v.length === 0))) ||
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/metrics-refresh-policy.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 30
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | node:crypto
+EXPORTS (3): line | kind | name
+  L3 | type | MetricsRefreshPolicy
+  L11 | function | installMetricsRefreshCoordination
+  L15 | function | configuredMetricsRefreshPolicy
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | MetricsRefreshPolicy | Public | - | 3-7 | 5 | - | -
+  FUNCTION | installMetricsRefreshCoordination | Public | - | 11-13 | 3 | sync | -
+  FUNCTION | configuredMetricsRefreshPolicy | Public | - | 15-29 | 15 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 9, 11
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/read-priority.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 84
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | node:async_hooks
+EXPORTS (5): line | kind | name
+  L13 | function | withInteractiveRead
+  L18 | function | withBackgroundRead
+  L22 | function | isInteractiveRead
+  L26 | class | PriorityLimiter
+  L80 | const | s3ReadLimiter
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | withInteractiveRead | Public | - | 13-15 | 3 | sync | -
+  FUNCTION | withBackgroundRead | Public | - | 18-20 | 3 | sync | -
+  FUNCTION | isInteractiveRead | Public | - | 22-24 | 3 | sync | -
+  CLASS | PriorityLimiter | Public | - | 26-72 | 47 | - | -
+  CONSTRUCTOR | PriorityLimiter.constructor | Public | - | 31-33 | 3 | sync | -
+  METHOD | PriorityLimiter.canStart | Private | - | 40-43 | 4 | sync | -
+  METHOD | PriorityLimiter.acquire | Private | - | 45-56 | 12 | sync | -
+  METHOD | PriorityLimiter.release | Private | - | 58-62 | 5 | sync | -
+  METHOD | PriorityLimiter.run | Public | - | 64-71 | 8 | async | -
+  ARROW_FN | number | Local | - | 74-77 | 4 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 60, 61
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (2 hits):
+    L74 | const number = (value: string | undefined, fallback: number) => {
+    L76 | return Number.isFinite(parsed) && parsed >= 1 ? Math.floor(parsed) : fallback;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/scrape-catalog.generated.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 10
+IMPORTS: relative=0 | package=0
+EXPORTS (3): line | kind | name
+  L4 | const | scrapeCatalogRevision
+  L5 | const | scrapeSportRevisions
+  L6 | const | scrapeCatalogGzipBySport
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (2 hits):
+    L7 | "football": 'H4sIAAAAAAACCuy925LmqJLv+S513bkX50O+xszVjG0bQ4AQEjqAQKe2/e5jUd2rqtp6hb7IqIyKL6q5y4vM1P+
+    L8 | "cricket": 'H4sIAAAAAAACCuy9yZLtOJYk+C++Tq/ETCB+o3vVLS0lmDiCBIiRREn9e8uLlpxa0jLvjTCaWYTHxhfPzUwVwFHF
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L8 | "cricket": 'H4sIAAAAAAACCuy9yZLtOJYk+C++Tq/ETCB+o3vVLS0lmDiCBIiRREn9e8uLlpxa0jLvjTCaWYTHxhfPzUwVwFHF
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/scrape-source.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 410 | FAT_FILE_CANDIDATE
+IMPORTS: relative=4 | package=5
+  L1 | PKG | STATIC | node:zlib
+  L2 | PKG | STATIC | node:crypto
+  L3 | PKG | STATIC | node:fs
+  L4 | PKG | STATIC | node:path
+  L5 | REL | STATIC | ./tiered-cache
+  L6 | REL | STATIC | ./client
+  L7 | REL | STATIC | ./read-priority
+  L8 | REL | STATIC | ./scrape-catalog.generated
+  L210 | PKG | DYNAMIC | node:zlib
+EXPORTS (10): line | kind | name
+  L15 | const | CRICKET_SCRAPE_CALENDAR_ALIASES
+  L49 | function | s3OnlySource
+  L59 | function | sourceCacheKey
+  L61 | const | CONTINUOUS_SCRAPE_PREFIX
+  L77 | function | scrapeCatalog
+  L94 | function | reloadScrapeCatalog
+  L99 | function | scrapeCatalogBaseRevision
+  L107 | function | scrapeCatalogStamp
+  L131 | class | ScrapeSdapiSource
+  L398 | function | getScrapeSdapiSource
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Json | Local | - | 10-10 | 1 | - | -
+  TYPE | Catalog | Local | - | 11-11 | 1 | - | -
+  TYPE | Cache | Local | - | 12-12 | 1 | - | -
+  ARROW_FN | list | Local | - | 13-13 | 1 | sync | -
+  ARROW_FN | bare | Local | - | 19-19 | 1 | sync | -
+  TYPE | GeneratedCatalog | Local | - | 24-29 | 6 | - | -
+  FUNCTION | catalogRevision | Local | - | 34-37 | 4 | sync | -
+  FUNCTION | sportRevision | Local | - | 39-47 | 9 | sync | -
+  FUNCTION | s3OnlySource | Public | - | 49-58 | 10 | sync | -
+  FUNCTION | sourceCacheKey | Public | - | 59-59 | 1 | sync | -
+  ARROW_FN | logicalKey | Local | - | 62-62 | 1 | sync | -
+  FUNCTION | overlayCatalog | Local | - | 67-76 | 10 | sync | -
+  FUNCTION | scrapeCatalog | Public | - | 77-91 | 15 | sync | -
+  FUNCTION | reloadScrapeCatalog | Public | - | 94-97 | 4 | sync | -
+  FUNCTION | scrapeCatalogBaseRevision | Public | - | 99-101 | 3 | sync | -
+  FUNCTION | scrapeCatalogStamp | Public | - | 107-110 | 4 | sync | -
+  FUNCTION | supplementRecorded | Local | - | 113-128 | 16 | sync | -
+  CLASS | ScrapeSdapiSource | Public | - | 131-394 | 264 | - | -
+  CONSTRUCTOR | ScrapeSdapiSource.constructor | Public | - | 142-182 | 41 | sync | -
+  METHOD | ScrapeSdapiSource.diagnostics | Public | - | 185-185 | 1 | sync | -
+  METHOD | ScrapeSdapiSource.read | Private | - | 186-225 | 40 | sync | -
+  METHOD | ScrapeSdapiSource.calendarId | Private | - | 226-230 | 5 | sync | -
+  METHOD | ScrapeSdapiSource.fixtures | Public | - | 231-243 | 13 | sync | -
+  METHOD | ScrapeSdapiSource.lookupUrl | Public | - | 244-357 | 114 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | ScrapeSdapiSource.teamIdentityCandidates | Public | - | 361-391 | 31 | async | -
+  METHOD | ScrapeSdapiSource.readFeed | Private | - | 393-393 | 1 | sync | -
+  FUNCTION | getScrapeSdapiSource | Public | - | 398-409 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: packages/s3-client/src/scrape-source.ts (410 LOC)
+  FAT_FUNCTION_CANDIDATE: ScrapeSdapiSource.lookupUrl (L244-357, 114 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (10): line | kind | scope | owner
+  L31 | new Map() | module-top-level | catalogs
+  L38 | new Map() | module-top-level | sportRevisions
+  L92 | new Map() | module-top-level | catalogGenerations
+  L133 | new Map() | class-field | ScrapeSdapiSource.feeds
+  L134 | new Map() | class-field | ScrapeSdapiSource.seasons
+  L136 | new Map() | class-field | ScrapeSdapiSource.fixturesByCalendar
+  L137 | new Map() | class-field | ScrapeSdapiSource.fixturesByTeam
+  L138 | new Map() | class-field | ScrapeSdapiSource.pending
+  L139 | new Map() | class-field | ScrapeSdapiSource.memo
+  L140 | new Map() | class-field | ScrapeSdapiSource.standingsMemoUntil
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (7): 10, 12, 13, 19, 113, 113, 113
+  TS_IGNORE (0): -
+  DOUBLE_CAST (1): 30
+  NON_NULL_ASSERT (4): 86, 170, 215, 279
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (5 hits):
+    L6 | import { ArenaS3Client } from './client';
+    L49 | export function s3OnlySource(): boolean {
+    L59 | export function sourceCacheKey(key: string): string { if (key.startsWith('s3:')) return key; return 
+    L141 | private readonly storage: ArenaS3Client;
+    L146 | this.storage = new ArenaS3Client({ bucket: process.env.S3_SCRAPE_BUCKET || this.catalog.bucket, regi
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L19 | const bare = (v: any): string => String(v || '').replace(/^urn:perform:opta:[^:]+:/i, '');
+  [SYNC_IO_OR_CPU_BLOCK] (6 hits):
+    L71 | if (!existsSync(file)) return undefined;
+    L72 | const overlay = JSON.parse(gunzipSync(readFileSync(file)).toString()) as Catalog & { baseRevision?: 
+    L83 | else if (gzip) catalog = JSON.parse(gunzipSync(Buffer.from(gzip, 'base64')).toString());
+    L85 | legacyCatalogs ??= JSON.parse(gunzipSync(Buffer.from(generatedCatalog.scrapeCatalogGzip, 'base64')).
+    L199 | const parsed = JSON.parse(gunzipSync(Buffer.from(saved, 'base64')).toString());
+    L210 | try { const { gzipSync } = await import('node:zlib'); await this.cache.set(cacheKey, gzipSync(JSON.s
+  [JSON_PARSE_SITES] (5 hits):
+    L72 | const overlay = JSON.parse(gunzipSync(readFileSync(file)).toString()) as Catalog & { baseRevision?: 
+    L83 | else if (gzip) catalog = JSON.parse(gunzipSync(Buffer.from(gzip, 'base64')).toString());
+    L85 | legacyCatalogs ??= JSON.parse(gunzipSync(Buffer.from(generatedCatalog.scrapeCatalogGzip, 'base64')).
+    L199 | const parsed = JSON.parse(gunzipSync(Buffer.from(saved, 'base64')).toString());
+    L205 | const value = this.options.read ? await this.options.read(key) : JSON.parse(await s3ReadLimiter.run(
+  [PAYLOAD_BRANCH] (11 hits):
+    L146 | this.storage = new ArenaS3Client({ bucket: process.env.S3_SCRAPE_BUCKET || this.catalog.bucket, regi
+    L234 | const candidates = calendarRows && teamRows ? (calendarRows.length < teamRows.length ? calendarRows 
+    L238 | return (!options.calendar || this.calendarId(info.tournamentCalendar?.id || info.competition?.tourna
+    L239 | && (!options.team || list(info.contestant || info.contestants?.contestant).some(c => bare(c.id) === 
+    L240 | && (!options.from || day >= options.from.slice(0,10)) && (!options.to || day <= options.to.slice(0,1
+    L241 | && (!options.gameType || String(info.competition?.gameTypeId || info.gameTypeId) === options.gameTyp
+    L275 | : entries.find(e => !calendar || !e.calendar || e.calendar === calendar);
+    L351 | const data = await this.readFeed(`${feed}:${calendar || team || id}`);
+    L371 | people.set(`${bare(person.id)}:${person.matchName || ''}:${person.firstName || ''}:${person.lastName
+    L377 | const fixtures=(this.fixturesByTeam.get(id)||[]).filter(f=>String(f.matchInfo?.date||'').slice(0,10)
+    L385 | people.set(`${bare(person.id)}:${person.matchName||person.name||''}:${person.firstName||''}:${person
+  [DORMANT_OR_MODE_GATED] (4 hits):
+    L49 | export function s3OnlySource(): boolean {
+    L50 | const mode = process.env.SDAPI_SOURCE_MODE;
+    L56 | if (mode && !['s3', 'hybrid', 'live'].includes(mode)) throw new Error('Invalid SDAPI_SOURCE_MODE');
+    L59 | export function sourceCacheKey(key: string): string { if (key.startsWith('s3:')) return key; return 
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/sdapi-archive.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 160
+IMPORTS: relative=2 | package=2
+  L1 | REL | STATIC | ./scrape-source
+  L2 | PKG | STATIC | node:zlib
+  L3 | PKG | STATIC | node:util
+  L5 | REL | STATIC | ./client
+EXPORTS (5): line | kind | name
+  L8 | type | SdapiArchiveEntry
+  L9 | type | SdapiArchiveIndex
+  L11 | function | metricsArchiveEnabled
+  L16 | function | selectArchivedSdapiPayload
+  L43 | class | SdapiArchiveReader
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Json | Local | - | 7-7 | 1 | - | -
+  TYPE | SdapiArchiveEntry | Public | - | 8-8 | 1 | - | -
+  TYPE | SdapiArchiveIndex | Public | - | 9-9 | 1 | - | -
+  TYPE | Cache | Local | - | 10-10 | 1 | - | -
+  FUNCTION | metricsArchiveEnabled | Public | - | 11-13 | 3 | sync | -
+  ARROW_FN | bare | Local | - | 14-14 | 1 | sync | -
+  ARROW_FN | list | Local | - | 15-15 | 1 | sync | -
+  FUNCTION | selectArchivedSdapiPayload | Public | - | 16-40 | 25 | sync | -
+  CLASS | SdapiArchiveReader | Public | - | 43-159 | 117 | - | -
+  CONSTRUCTOR | SdapiArchiveReader.constructor | Public | - | 50-53 | 4 | sync | -
+  METHOD | SdapiArchiveReader.diagnostics | Public | - | 54-54 | 1 | sync | -
+  METHOD | SdapiArchiveReader.has | Public | - | 55-57 | 3 | sync | -
+  METHOD | SdapiArchiveReader.readObject | Private | - | 58-70 | 13 | async | -
+  METHOD | SdapiArchiveReader.lookup | Public | - | 71-84 | 14 | sync | -
+  METHOD | SdapiArchiveReader.load | Private | - | 85-117 | 33 | async | -
+  METHOD | SdapiArchiveReader.withLive | Public | - | 119-158 | 40 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (3): line | kind | scope | owner
+  L44 | new Map() | class-field | SdapiArchiveReader.pending
+  L45 | new Map() | class-field | SdapiArchiveReader.recent
+  L46 | new Map() | class-field | SdapiArchiveReader.objectPending
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 7
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 78
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (3 hits):
+    L127 | const first = await Promise.race([fresh, new Promise<null>(resolve => { timer = setTimeout(() => res
+    L130 | const stored = await Promise.race([archive, new Promise<null>(resolve => { const timeout = setTimeou
+    L148 | new Promise<null>(resolve => { fallbackTimer = setTimeout(() => resolve(null), 5000); }),
+  [S3_STORAGE] (5 hits):
+    L1 | import { sourceCacheKey } from './scrape-source';
+    L5 | import { ArenaS3Client } from './client';
+    L47 | private storage?: ArenaS3Client;
+    L64 | const s3 = this.storage ??= new ArenaS3Client({ bucket: process.env.S3_RAW_FEED_BUCKET || process.en
+    L86 | const cacheKey = sourceCacheKey(`${this.options.sport}:archive:s3:v2:${key}`);
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L14 | const bare = (value: unknown) => String(value || '').replace(/^urn:perform:opta:[^:]+:/i, '');
+  [SYNC_IO_OR_CPU_BLOCK] (1 hits):
+    L89 | if (saved) { this.hits++; return JSON.parse(gunzipSync(Buffer.from(saved, 'base64')).toString()); }
+  [JSON_PARSE_SITES] (2 hits):
+    L65 | return JSON.parse(await s3.getObjectAsString(key));
+    L89 | if (saved) { this.hits++; return JSON.parse(gunzipSync(Buffer.from(saved, 'base64')).toString()); }
+  [PAYLOAD_BRANCH] (2 hits):
+    L26 | const calendar = competition.tournamentCalendar || root.tournamentCalendar || {};
+    L64 | const s3 = this.storage ??= new ArenaS3Client({ bucket: process.env.S3_RAW_FEED_BUCKET || process.en
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/shared-metrics-snapshot.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 416 | FAT_FILE_CANDIDATE
+IMPORTS: relative=6 | package=1
+  L1 | REL | STATIC | ./read-priority
+  L2 | REL | STATIC | ./metrics-chart-readiness
+  L3 | REL | RE_EXPORT | ./metrics-chart-readiness
+  L4 | PKG | STATIC | node:crypto
+  L5 | REL | STATIC | ./json-object-store
+  L6 | REL | STATIC | ./scrape-source
+  L7 | REL | STATIC | ./metrics-refresh-policy
+EXPORTS (8): line | kind | name
+  L3 | re-export | ./metrics-chart-readiness
+  L9 | type | MetricsChartScope
+  L21 | function | footballTeamChartScope
+  L27 | type | MetricsChartStore
+  L107 | class | SharedMetricsSnapshots
+  L399 | function | readSharedMetricsCharts
+  L402 | function | sharedMetricsCharts
+  L411 | function | prepareSharedMetricsCharts
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | MetricsChartScope | Public | - | 9-19 | 11 | - | -
+  FUNCTION | footballTeamChartScope | Public | - | 21-26 | 6 | sync | -
+  INTERFACE | MetricsChartStore | Public | - | 27-32 | 6 | - | -
+  INTERFACE | Entry | Local | - | 33-44 | 12 | - | -
+  ARROW_FN | digest | Local | - | 45-45 | 1 | sync | -
+  ARROW_FN | scopeText | Local | - | 46-53 | 8 | sync | -
+  FUNCTION | useful | Local | - | 69-77 | 9 | sync | -
+  FUNCTION | retainSections | Local | - | 79-105 | 27 | sync | -
+  CLASS | SharedMetricsSnapshots | Public | - | 107-384 | 278 | - | -
+  CONSTRUCTOR | SharedMetricsSnapshots.constructor | Public | - | 115-121 | 7 | sync | -
+  METHOD | SharedMetricsSnapshots.key | Private | - | 122-124 | 3 | sync | -
+  METHOD | SharedMetricsSnapshots.remember | Private | - | 125-139 | 15 | sync | -
+  METHOD | SharedMetricsSnapshots.valid | Private | - | 140-158 | 19 | sync | -
+  METHOD | SharedMetricsSnapshots.read | Private | - | 159-172 | 14 | async | -
+  METHOD | SharedMetricsSnapshots.publish | Private | - | 173-284 | 112 | sync | FAT_FUNCTION_CANDIDATE
+  METHOD | SharedMetricsSnapshots.refresh | Private | - | 285-315 | 31 | sync | -
+  METHOD | SharedMetricsSnapshots.readSaved | Public | - | 317-320 | 4 | async | -
+  METHOD | SharedMetricsSnapshots.get | Public | - | 321-354 | 34 | async | -
+  METHOD | SharedMetricsSnapshots.prepare | Public | - | 356-378 | 23 | async | -
+  METHOD | SharedMetricsSnapshots.flush | Public | - | 380-383 | 4 | async | -
+  FUNCTION | configuredSnapshots | Local | - | 386-398 | 13 | sync | -
+  FUNCTION | readSharedMetricsCharts | Public | - | 399-401 | 3 | sync | -
+  FUNCTION | sharedMetricsCharts | Public | - | 402-408 | 7 | sync | -
+  FUNCTION | prepareSharedMetricsCharts | Public | - | 411-415 | 5 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: packages/s3-client/src/shared-metrics-snapshot.ts (416 LOC)
+  FAT_FUNCTION_CANDIDATE: SharedMetricsSnapshots.publish (L173-284, 112 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (7): line | kind | scope | owner
+  L54 | new Set() | module-top-level | identityKeys
+  L108 | new Map() | class-field | SharedMetricsSnapshots.memory
+  L110 | new Map() | class-field | SharedMetricsSnapshots.loads
+  L111 | new Map() | class-field | SharedMetricsSnapshots.availabilityChecks
+  L112 | new Map() | class-field | SharedMetricsSnapshots.refreshes
+  L113 | new Map() | class-field | SharedMetricsSnapshots.writes
+  L114 | new Map() | class-field | SharedMetricsSnapshots.retryAfter
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (11): 43, 69, 79, 79, 79, 110, 112, 140, 176, 217, 255
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (3): 135, 136, 301
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (4 hits):
+    L5 | import { S3JsonObjectStore } from './json-object-store';
+    L6 | import { sourceCacheKey } from './scrape-source';
+    L390 | new S3JsonObjectStore(
+    L394 | (sport) => sourceCacheKey(`${sport}:metrics-charts:v1`),
+  [JSON_PARSE_SITES] (1 hits):
+    L188 | const candidate = JSON.parse(JSON.stringify(payload));
+  [PAYLOAD_BRANCH] (1 hits):
+    L22 | if (scope.sport !== 'football' || scope.kind !== 'team' || !scope.seasonId
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/snapshot-schema.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 83
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | node:zlib
+EXPORTS (6): line | kind | name
+  L3 | type | Sport
+  L4 | type | Snapshot
+  L22 | function | decodeSnapshotValue
+  L28 | function | buildSnapshot
+  L52 | function | validSnapshot
+  L69 | function | selectiveRedisTtl
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Sport | Public | - | 3-3 | 1 | - | -
+  INTERFACE | Snapshot | Public | - | 4-21 | 18 | - | -
+  FUNCTION | decodeSnapshotValue | Public | - | 22-26 | 5 | sync | -
+  FUNCTION | nullable | Local | - | 27-27 | 1 | sync | -
+  FUNCTION | buildSnapshot | Public | - | 28-51 | 24 | sync | -
+  FUNCTION | validSnapshot | Public | - | 52-66 | 15 | sync | -
+  FUNCTION | selectiveRedisTtl | Public | - | 69-82 | 14 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 31
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SYNC_IO_OR_CPU_BLOCK] (2 hits):
+    L23 | const text = raw.startsWith('gz1:') ? gunzipSync(Buffer.from(raw.slice(4), 'base64')).toString()
+    L24 | : raw.startsWith('H4sI') ? gunzipSync(Buffer.from(raw, 'base64')).toString() : raw;
+  [JSON_PARSE_SITES] (1 hits):
+    L25 | return JSON.parse(text);
+  [PAYLOAD_BRANCH] (10 hits):
+    L30 | if (!match || !Number.isFinite(lifetimeSeconds) || lifetimeSeconds <= 0) throw new Error('Invalid sn
+    L32 | if (!payload || typeof payload !== 'object' || payload.success === false) throw new Error('Invalid s
+    L33 | const p = payload.data ?? payload.payload ?? payload;
+    L36 | const entityId = nullable(p.player?.playerId ?? p.player?.id ?? p.team?.teamId ?? p.team?.id ?? metr
+    L38 | const sourceTime = p.sourceUpdatedAt ?? p.updatedAt ?? p.dataQuality?.sourceUpdatedAt;
+    L43 | competitionId: nullable(p.selectedSeason?.competitionId ?? p.competitionId ?? (match[2] === 'footbal
+    L44 | seasonId: nullable(p.selectedSeason?.seasonId ?? p.tournamentCalendarId ?? p.calendarId ?? (metric?.
+    L47 | completeness: p.enrichmentPending || p.dataQuality?.enrichmentPending || p.dataQuality?.detailedMetr
+    L55 | if (!v || v.schemaVersion !== 2 || typeof v.value !== 'string' || !Number.isFinite(v.writtenAt)
+    L56 | || !Number.isFinite(v.validUntil) || v.validUntil <= v.writtenAt || !Array.isArray(v.availableSectio
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/tiered-cache.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 146
+IMPORTS: relative=4 | package=4
+  L1 | REL | STATIC | ./metrics-chart-readiness
+  L2 | REL | STATIC | ./read-priority
+  L3 | PKG | STATIC | node:crypto
+  L4 | PKG | STATIC | node:fs
+  L5 | PKG | STATIC | node:path
+  L6 | PKG | STATIC | @aws-sdk/client-s3
+  L8 | REL | STATIC | ./snapshot-schema
+  L9 | REL | RE_EXPORT | ./snapshot-schema
+EXPORTS (7): line | kind | name
+  L9 | re-export | ./snapshot-schema
+  L10 | type | SnapshotArchive
+  L15 | class | S3SnapshotArchive
+  L40 | class | TieredCache
+  L129 | function | tieredCacheEnabled
+  L131 | function | configuredTieredCache
+  L143 | function | snapshotKey
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | SnapshotArchive | Public | - | 10-14 | 5 | - | -
+  CLASS | S3SnapshotArchive | Public | implements SnapshotArchive | 15-37 | 23 | - | -
+  CONSTRUCTOR | S3SnapshotArchive.constructor | Public | - | 18-18 | 1 | sync | -
+  METHOD | S3SnapshotArchive.read | Public | - | 19-28 | 10 | async | -
+  METHOD | S3SnapshotArchive.write | Public | - | 29-33 | 5 | async | -
+  METHOD | S3SnapshotArchive.remove | Public | - | 34-36 | 3 | async | -
+  CLASS | TieredCache | Public | - | 40-127 | 88 | - | -
+  METHOD | TieredCache.copyToDisk | Private | - | 44-50 | 7 | sync | -
+  METHOD | TieredCache.flushDisk | Public | - | 51-51 | 1 | async | -
+  CONSTRUCTOR | TieredCache.constructor | Public | - | 52-53 | 2 | sync | -
+  METHOD | TieredCache.id | Private | - | 54-54 | 1 | sync | -
+  METHOD | TieredCache.serial | Private | - | 56-62 | 7 | async | -
+  METHOD | TieredCache.valid | Private | - | 63-68 | 6 | sync | -
+  METHOD | TieredCache.disk | Private | - | 69-85 | 17 | async | -
+  METHOD | TieredCache.put | Public | - | 86-95 | 10 | async | -
+  METHOD | TieredCache.getSnapshot | Public | - | 96-121 | 26 | async | -
+  METHOD | TieredCache.get | Public | - | 122-122 | 1 | async | -
+  METHOD | TieredCache.remove | Public | - | 123-126 | 4 | async | -
+  FUNCTION | tieredCacheEnabled | Public | - | 129-129 | 1 | sync | -
+  FUNCTION | configuredTieredCache | Public | - | 131-141 | 11 | sync | -
+  FUNCTION | snapshotKey | Public | - | 143-145 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L137 | new TieredCache() | function-local | <module>
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 24
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 22
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L110 | try{return await Promise.race([disk,new Promise<null>(resolve=>{timer=setTimeout(()=>resolve(null),5
+  [S3_STORAGE] (7 hits):
+    L6 | import { S3Client, GetObjectCommand, PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s
+    L15 | export class S3SnapshotArchive implements SnapshotArchive {
+    L16 | private client = new S3Client({ region: process.env.AWS_REGION || 'ap-south-1', maxAttempts: 2,
+    L21 | const r = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: this.prefix + id +
+    L31 | await this.client.send(new PutObjectCommand({ Bucket: this.bucket, Key: this.prefix + id + '.json',
+    L35 | await this.client.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: this.prefix + id + '.json
+    L138 | new S3SnapshotArchive(bucket, process.env.S3_PROCESSED_CACHE_PREFIX || 'processed-cache/v2/'), limit
+  [JSON_PARSE_SITES] (3 hits):
+    L22 | const parsed = JSON.parse(await r.Body!.transformToString());
+    L107 | const value=JSON.parse(raw);return this.valid(value,key)?value:null;
+    L114 | const s = JSON.parse(await fs.readFile(join(this.dir, id + '.json'), 'utf8'));
+  [PAYLOAD_BRANCH] (3 hits):
+    L67 | || ((s.validUntil == null || s.validUntil > Date.now()) && Date.now()-s.writtenAt<this.maxAgeMs));
+    L80 | for (const f of files.sort((a, b) => (a.st?.mtimeMs || 0) - (b.st?.mtimeMs || 0))) {
+    L91 | if (!validSnapshot(stored) || stored.key !== key || stored.value !== value || stored.writtenAt !== s
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE packages/s3-client/src/types.ts | deploy_unit: packages/s3-client | unit_type: SHARED_PACKAGE | total lines: 27
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | @aws-sdk/client-s3
+EXPORTS (4): line | kind | name
+  L3 | type | S3ObjectMeta
+  L10 | type | ArenaS3ClientConfig
+  L17 | type | ListPrefixOptions
+  L24 | type | HeadObjectResult
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | S3ObjectMeta | Public | - | 3-8 | 6 | - | -
+  INTERFACE | ArenaS3ClientConfig | Public | - | 10-15 | 6 | - | -
+  INTERFACE | ListPrefixOptions | Public | - | 17-22 | 6 | - | -
+  INTERFACE | HeadObjectResult | Public | - | 24-26 | 3 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (2 hits):
+    L1 | import type { S3Client } from '@aws-sdk/client-s3';
+    L14 | client?: S3Client;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

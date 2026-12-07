@@ -1,0 +1,71 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/modules/matches/opta-archive/scorecard.types.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/modules/matches/opta-archive/scorecard.types.ts | DORMANT_OR_EXTERNAL_CALLER | 121 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/modules/matches/opta-archive/scorecard.types.ts:L5 (STATIC) -> ./opta-status-map (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/modules/matches/opta-archive/scorecard.types.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 121
+IMPORTS: relative=1 | package=0
+  L5 | REL | STATIC | ./opta-status-map
+EXPORTS (11): line | kind | name
+  L7 | type | DismissalKind
+  L27 | type | InningsNumber
+  L29 | type | BattingRow
+  L44 | type | BowlingRow
+  L61 | type | WicketFall
+  L70 | type | DidNotBatPlayer
+  L76 | type | Extras
+  L85 | type | InningsTotal
+  L93 | type | ScorecardInnings
+  L108 | type | MatchResult
+  L116 | type | LiveScorecard
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | DismissalKind | Public | - | 7-25 | 19 | - | -
+  TYPE | InningsNumber | Public | - | 27-27 | 1 | - | -
+  INTERFACE | BattingRow | Public | - | 29-42 | 14 | - | -
+  INTERFACE | BowlingRow | Public | - | 44-59 | 16 | - | -
+  INTERFACE | WicketFall | Public | - | 61-68 | 8 | - | -
+  INTERFACE | DidNotBatPlayer | Public | - | 70-74 | 5 | - | -
+  INTERFACE | Extras | Public | - | 76-83 | 8 | - | -
+  INTERFACE | InningsTotal | Public | - | 85-91 | 7 | - | -
+  INTERFACE | ScorecardInnings | Public | - | 93-106 | 14 | - | -
+  INTERFACE | MatchResult | Public | - | 108-114 | 7 | - | -
+  INTERFACE | LiveScorecard | Public | - | 116-120 | 5 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L5 | import { SportradarLikeStatus } from './opta-status-map';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,3216 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service-legacy
+Code files scanned (excluding tests): 66
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/ingestion-service-legacy | API_ROUTER | services/ingestion-service-legacy/src/app.ts
+  services/ingestion-service-legacy | CRON_WORKER | services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts
+  services/ingestion-service-legacy | CRON_WORKER | services/ingestion-service-legacy/src/crons/home-data.cron.ts
+  services/ingestion-service-legacy | CRON_WORKER | services/ingestion-service-legacy/src/crons/leagues-selector.cron.ts
+  services/ingestion-service-legacy | CRON_WORKER | services/ingestion-service-legacy/src/crons/pitch-reports.cron.ts
+  services/ingestion-service-legacy | CRON_WORKER | services/ingestion-service-legacy/src/crons/schedule-merge.ts
+  services/ingestion-service-legacy | API_ROUTER | services/ingestion-service-legacy/src/diagnostic-app.ts
+  services/ingestion-service-legacy | INGESTION_WEBHOOK | services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts
+  services/ingestion-service-legacy | API_ROUTER | services/ingestion-service-legacy/src/routes/ingestion.routes.ts
+  services/ingestion-service-legacy | INGESTION_WEBHOOK | services/ingestion-service-legacy/src/validation/opta-webhook.schema.ts
+  services/ingestion-service-legacy | INGESTION_WEBHOOK | services/ingestion-service-legacy/src/workers/webhook-queue.worker.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/ingestion-service-legacy/scripts/smoke-ml-impact.ts -> services/ingestion-service-legacy/src/sports/cricket/impact-metrics.service.ts (L14, DYNAMIC)
+    services/ingestion-service-legacy/scripts/smoke-ml-impact.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L15, DYNAMIC)
+    services/ingestion-service-legacy/src/app.ts -> services/ingestion-service-legacy/src/routes/ingestion.routes.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/archive/s3-archiver.service.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/archive/s3-archiver.service.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/cache/match-feature.cache.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/cache/match-feature.cache.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/cache/match-feature.cache.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/cache/match-feature.keys.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/cache/schedule-denormalize.service.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/cache/schedule-denormalize.service.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/config/redis.config.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/config/redis.config.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/config/supabase.config.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/cache/schedule-denormalize.service.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/integrations/chat-sync.client.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/integrations/sdapi.client.ts (L8, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/ma1-fixtures.parser.ts (L9, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/ma2-scorecard.parser.ts (L10, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/pe6-performers.parser.ts (L11, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/tm2-standings.parser.ts (L12, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L13, STATIC)
+    services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts -> services/ingestion-service-legacy/src/crons/schedule-merge.ts (L14, STATIC)
+    services/ingestion-service-legacy/src/crons/home-data.cron.ts -> services/ingestion-service-legacy/src/cache/match-feature.cache.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/crons/home-data.cron.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/crons/home-data.cron.ts -> services/ingestion-service-legacy/src/cache/schedule-denormalize.service.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/crons/home-data.cron.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/crons/home-data.cron.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/crons/home-data.cron.ts -> services/ingestion-service-legacy/src/integrations/sdapi.client.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/crons/home-data.cron.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/ma2-scorecard.parser.ts (L8, STATIC)
+    services/ingestion-service-legacy/src/crons/home-data.cron.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L9, STATIC)
+    services/ingestion-service-legacy/src/crons/leagues-selector.cron.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/crons/pitch-reports.cron.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/crons/pitch-reports.cron.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/crons/pitch-reports.cron.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/crons/pitch-reports.cron.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/delivery/delivery-store.service.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/delivery/delivery-store.service.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/delivery/delivery-store.service.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/diagnostic.ts -> services/ingestion-service-legacy/src/diagnostic-app.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/index.ts -> services/ingestion-service-legacy/src/app.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/index.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/index.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/index.ts -> services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/index.ts -> services/ingestion-service-legacy/src/crons/home-data.cron.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/index.ts -> services/ingestion-service-legacy/src/crons/pitch-reports.cron.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/index.ts -> services/ingestion-service-legacy/src/sports/cricket/impact-metrics.service.ts (L8, STATIC)
+    services/ingestion-service-legacy/src/index.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L9, STATIC)
+    services/ingestion-service-legacy/src/index.ts -> services/ingestion-service-legacy/src/workers/webhook-queue.worker.ts (L10, STATIC)
+    services/ingestion-service-legacy/src/integrations/accuweather.client.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/integrations/accuweather.client.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/integrations/chat-sync.client.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/integrations/chat-sync.client.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/integrations/chat-sync.client.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/ma1-fixtures.parser.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/integrations/sdapi.client.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/integrations/sdapi.client.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/integrations/sdapi.client.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/middleware/opta-security.middleware.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/middleware/opta-security.middleware.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/middleware/opta-security.middleware.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/middleware/opta-security.middleware.ts -> services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts (L11, RE_EXPORT)
+    services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/routes/ingestion.routes.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/routes/ingestion.routes.ts -> services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/routes/ingestion.routes.ts -> services/ingestion-service-legacy/src/crons/home-data.cron.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/routes/ingestion.routes.ts -> services/ingestion-service-legacy/src/crons/pitch-reports.cron.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/routes/ingestion.routes.ts -> services/ingestion-service-legacy/src/integrations/accuweather.client.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/routes/ingestion.routes.ts -> services/ingestion-service-legacy/src/middleware/opta-security.middleware.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/routes/ingestion.routes.ts -> services/ingestion-service-legacy/src/sports/cricket/cricket.adapter.ts (L15, STATIC)
+    services/ingestion-service-legacy/src/routes/ingestion.routes.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L16, STATIC)
+    services/ingestion-service-legacy/src/routes/ingestion.routes.ts -> services/ingestion-service-legacy/src/validation/opta-webhook.schema.ts (L17, STATIC)
+    services/ingestion-service-legacy/src/routes/ingestion.routes.ts -> services/ingestion-service-legacy/src/workers/webhook-queue.worker.ts (L25, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts -> services/ingestion-service-legacy/src/cache/match-feature.cache.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L8, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts -> services/ingestion-service-legacy/src/sports/cricket/charts/compute-charts-from-balls.ts (L9, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts -> services/ingestion-service-legacy/src/sports/cricket/charts/match-charts.types.ts (L14, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c50-ball.parser.ts (L20, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c6-manhattan.parser.ts (L21, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/charts/compute-charts-from-balls.ts -> services/ingestion-service-legacy/src/sports/cricket/charts/match-charts.types.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/commentary-persist.service.ts -> services/ingestion-service-legacy/src/cache/match-feature.cache.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/commentary-persist.service.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/commentary-persist.service.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/commentary-persist.service.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L8, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/commentary-persist.service.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c3-c4-commentary.parser.ts (L9, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/commentary-persist.service.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c3-c4-commentary.parser.ts (L10, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/cricket.adapter.ts -> services/ingestion-service-legacy/src/adapters/base.adapter.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/cricket.adapter.ts -> services/ingestion-service-legacy/src/archive/s3-archiver.service.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/cricket.adapter.ts -> services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/cricket.adapter.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/cricket.adapter.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/cricket-feed.router.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/cricket.adapter.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/feed.types.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/cricket-feed.router.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/feature.handlers.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/cricket-feed.router.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/feed.types.ts (L8, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/cricket-feed.router.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/feed.types.ts (L9, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/cricket-feed.router.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts (L10, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/cricket-feed.router.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts (L11, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/feature.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/feature.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/commentary-persist.service.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/feature.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/lineup-cache.service.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/feature.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/feature.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/feed.types.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/feed.types.ts -> services/ingestion-service-legacy/src/adapters/base.adapter.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/adapters/base.adapter.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/cache/schedule-denormalize.service.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L8, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/delivery/delivery-store.service.ts (L9, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L10, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts (L11, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/lineup-cache.service.ts (L12, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c14-scorecard.parser.ts (L13, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c50-ball.parser.ts (L14, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/ma1-fixtures.parser.ts (L15, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/ma2-scorecard.parser.ts (L16, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/ml-timeline.publish.ts (L17, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/win-probability.service.ts (L18, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/feed.types.ts (L19, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/feed.types.ts (L20, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c1-fixtures.parser.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c2-innings.parser.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c5-stats.parser.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c9-results.parser.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c11-standings.parser.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c30-timeline.parser.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/feed.types.ts (L8, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts -> services/ingestion-service-legacy/src/sports/cricket/feeds/feed.types.ts (L9, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/impact-metrics.service.ts -> services/ingestion-service-legacy/src/adapters/base.adapter.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/impact-metrics.service.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/impact-metrics.service.ts -> services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/impact-metrics.service.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/impact-metrics.service.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/lineup-cache.service.ts -> services/ingestion-service-legacy/src/cache/match-feature.cache.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/lineup-cache.service.ts -> services/ingestion-service-legacy/src/types/match-lineup.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/lineup-cache.service.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/lineup-cache.service.ts -> services/ingestion-service-legacy/src/sports/cricket/lineup.transformer.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/lineup-cache.service.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c40-squads.parser.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/lineup-cache.service.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c14-lineups.parser.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/lineup-cache.service.ts -> services/ingestion-service-legacy/src/sports/cricket/player-baselines.service.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/lineup.transformer.ts -> services/ingestion-service-legacy/src/types/match-lineup.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/ml-timeline.publish.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/ml-timeline.publish.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/ml-timeline.publish.ts -> services/ingestion-service-legacy/src/sports/cricket/bowling-ml-maps.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/ml-timeline.publish.ts -> services/ingestion-service-legacy/src/sports/cricket/parsers/c50-ball.parser.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c1-fixtures.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c11-standings.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c14-lineups.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c14-lineups.parser.ts -> services/ingestion-service-legacy/src/types/match-lineup.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c14-scorecard.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c14-scorecard.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-code-maps.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c2-innings.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c3-c4-commentary.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c30-timeline.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c40-squads.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c5-stats.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c50-ball.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c6-manhattan.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c6-manhattan.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/charts/match-charts.types.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c9-results.parser.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/player-baselines.service.ts -> services/ingestion-service-legacy/src/config/supabase.config.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/player-baselines.service.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/player-baselines.service.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts -> services/ingestion-service-legacy/src/cache/match-feature.cache.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts -> services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/win-probability.service.ts -> services/ingestion-service-legacy/src/adapters/base.adapter.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/win-probability.service.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/win-probability.service.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/win-probability.service.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/win-probability.service.ts -> services/ingestion-service-legacy/src/integrations/sdapi.client.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/win-probability.service.ts -> services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/sports/cricket/win-probability.service.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L8, STATIC)
+    services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts -> services/ingestion-service-legacy/src/adapters/base.adapter.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts -> services/ingestion-service-legacy/src/cache/match-feature.cache.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts -> services/ingestion-service-legacy/src/cache/match-feature.keys.ts (L3, STATIC)
+    services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts -> services/ingestion-service-legacy/src/cache/schedule-denormalize.service.ts (L4, STATIC)
+    services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/utils/logger.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L2, STATIC)
+    services/ingestion-service-legacy/src/workers/webhook-queue.worker.ts -> services/ingestion-service-legacy/src/middleware/opta-security.middleware.ts (L1, STATIC)
+    services/ingestion-service-legacy/src/workers/webhook-queue.worker.ts -> services/ingestion-service-legacy/src/config/env.config.ts (L5, STATIC)
+    services/ingestion-service-legacy/src/workers/webhook-queue.worker.ts -> services/ingestion-service-legacy/src/config/redis.config.ts (L6, STATIC)
+    services/ingestion-service-legacy/src/workers/webhook-queue.worker.ts -> services/ingestion-service-legacy/src/sports/cricket/cricket.adapter.ts (L7, STATIC)
+    services/ingestion-service-legacy/src/workers/webhook-queue.worker.ts -> services/ingestion-service-legacy/src/utils/logger.ts (L8, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service-legacy/scripts/smoke-ml-impact.ts | DORMANT_OR_EXTERNAL_CALLER | 63 LOC
+    services/ingestion-service-legacy/src/crons/leagues-selector.cron.ts | CRON_WORKER | 27 LOC
+    services/ingestion-service-legacy/src/diagnostic.ts | DORMANT_OR_EXTERNAL_CALLER | 17 LOC
+    services/ingestion-service-legacy/src/index.ts | DORMANT_OR_EXTERNAL_CALLER | 78 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service-legacy/scripts/smoke-ml-impact.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 63
+IMPORTS: relative=2 | package=1
+  L5 | PKG | STATIC | redis-memory-server
+  L14 | REL | DYNAMIC | ../src/sports/cricket/impact-metrics.service
+  L15 | REL | DYNAMIC | ../src/config/redis.config
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | main | Local | - | 7-57 | 51 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (4 hits):
+    L15 | const { redisClient, awaitRedisReady } = await import('../src/config/redis.config');
+    L47 | const keys = await redisClient.keys(`arena:match_impact:${MATCH_ID}:*`);
+    L49 | const streamLen = await redisClient.xlen('arena:live:events');
+    L54 | await redisClient.quit();
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/adapters/base.adapter.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 52
+IMPORTS: relative=0 | package=0
+EXPORTS (4): line | kind | name
+  L1 | type | LivePlayerScoreUpdate
+  L15 | type | LiveTeamScoreUpdate
+  L25 | type | LiveMatchEventPayload
+  L48 | type | BaseSportAdapter
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | LivePlayerScoreUpdate | Public | - | 1-13 | 13 | - | -
+  INTERFACE | LiveTeamScoreUpdate | Public | - | 15-23 | 9 | - | -
+  INTERFACE | LiveMatchEventPayload | Public | - | 25-46 | 22 | - | -
+  INTERFACE | BaseSportAdapter | Public | - | 48-51 | 4 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/app.ts | deploy_unit: services/ingestion-service-legacy | unit_type: API_ROUTER | total lines: 23
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ./routes/ingestion.routes
+EXPORTS (1): line | kind | name
+  L22 | named-export | app
+EXTRACTED_HTTP_ROUTES (2): line | method | path | callee
+  L12 | GET | /health | app.get
+  L20 | USE | / | app.use
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (4 hits):
+    L9 | app.use(express.json({ limit: '1mb' }));
+    L10 | app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+    L12 | app.get('/health', (_req, res) => {
+    L20 | app.use('/', ingestionRoutes);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/archive/s3-archiver.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 74
+IMPORTS: relative=2 | package=3
+  L1 | PKG | STATIC | node:fs/promises
+  L2 | PKG | STATIC | node:path
+  L3 | PKG | STATIC | @aws-sdk/client-s3
+  L4 | REL | STATIC | ../config/env.config
+  L5 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L7 | class | S3ArchiverService
+  L73 | const | s3Archiver
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | S3ArchiverService | Public | - | 7-71 | 65 | - | -
+  CONSTRUCTOR | S3ArchiverService.constructor | Public | - | 10-14 | 5 | sync | -
+  METHOD | S3ArchiverService.generateArchivedFileName | Public | - | 21-30 | 10 | sync | -
+  METHOD | S3ArchiverService.archiveRawFeed | Public | - | 35-70 | 36 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (4 hits):
+    L3 | import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+    L8 | private s3Client: S3Client | null = null;
+    L12 | this.s3Client = new S3Client({ region: env.AWS_REGION });
+    L48 | new PutObjectCommand({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/cache/match-feature.cache.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 92
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../config/redis.config
+  L2 | REL | STATIC | ../utils/logger
+  L3 | REL | STATIC | ./match-feature.keys
+EXPORTS (7): line | kind | name
+  L9 | class | FeatureCacheCorruptError
+  L16 | function | setMatchFeatureJson
+  L24 | function | getMatchFeatureJson
+  L34 | function | cacheLineups
+  L54 | function | cacheLineupsIfNotPlayingXi
+  L68 | function | cacheRoundupLatest
+  L81 | function | invalidateMatchReadCaches
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | FeatureCacheCorruptError | Public | extends Error | 9-14 | 6 | - | -
+  CONSTRUCTOR | FeatureCacheCorruptError.constructor | Public | - | 10-13 | 4 | sync | -
+  FUNCTION | setMatchFeatureJson | Public | - | 16-22 | 7 | async | -
+  FUNCTION | getMatchFeatureJson | Public | - | 24-32 | 9 | async | -
+  FUNCTION | cacheLineups | Public | - | 34-36 | 3 | async | -
+  FUNCTION | cacheLineupsIfNotPlayingXi | Public | - | 54-66 | 13 | async | -
+  FUNCTION | cacheRoundupLatest | Public | - | 68-74 | 7 | async | -
+  FUNCTION | invalidateMatchReadCaches | Public | - | 81-91 | 11 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (6 hits):
+    L1 | import { redisClient } from '../config/redis.config';
+    L21 | await redisClient.set(key, JSON.stringify(value), 'EX', ttlSec);
+    L25 | const raw = await redisClient.get(key);
+    L58 | const written = await redisClient.eval(
+    L83 | const keys = await redisClient.smembers(registryKey);
+    L85 | await redisClient.del(...toDelete);
+  [JSON_PARSE_SITES] (1 hits):
+    L28 | return JSON.parse(raw) as T;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/cache/match-feature.keys.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 45
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../config/env.config
+EXPORTS (5): line | kind | name
+  L7 | const | matchFeatureKeys
+  L31 | const | MATCH_FEATURE_TTL
+  L42 | const | COMMENTARY_CAP
+  L43 | const | DELIVERIES_CAP
+  L44 | const | CHART_BALL_CAP
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/cache/schedule-denormalize.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 303
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../config/redis.config
+  L2 | REL | STATIC | ../utils/logger
+EXPORTS (3): line | kind | name
+  L4 | type | ScheduleCardPatch
+  L171 | function | denormalizeScorecardIntoSchedule
+  L242 | function | denormalizeLiveScoresIntoSchedule
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | ScheduleCardPatch | Public | - | 4-22 | 19 | - | -
+  FUNCTION | patchScheduleArrayKey | Local | - | 30-137 | 108 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | mapScorecardStatus | Local | - | 139-148 | 10 | sync | -
+  FUNCTION | scoreFromInnings | Local | - | 150-165 | 16 | sync | -
+  FUNCTION | denormalizeScorecardIntoSchedule | Public | - | 171-237 | 67 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | denormalizeLiveScoresIntoSchedule | Public | - | 242-302 | 61 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: patchScheduleArrayKey (L30-137, 108 LOC)
+  FAT_FUNCTION_CANDIDATE: denormalizeScorecardIntoSchedule (L171-237, 67 LOC)
+  FAT_FUNCTION_CANDIDATE: denormalizeLiveScoresIntoSchedule (L242-302, 61 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (4): 44, 45, 196, 261
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 269
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (12 hits):
+    L1 | import { redisClient } from '../config/redis.config';
+    L37 | await redisClient.watch(key);
+    L38 | const raw = await redisClient.get(key);
+    L40 | await redisClient.unwatch();
+    L50 | await redisClient.unwatch();
+    L58 | await redisClient.unwatch();
+    L62 | await redisClient.unwatch();
+    L68 | await redisClient.unwatch();
+    L122 | const ttl = await redisClient.ttl(key);
+    L123 | const multi = redisClient.multi();
+    L188 | const globalRaw = await redisClient.get(GLOBAL_SCHEDULE_KEY);
+    L258 | const globalRaw = await redisClient.get(GLOBAL_SCHEDULE_KEY);
+  [JSON_PARSE_SITES] (3 hits):
+    L47 | const parsed = JSON.parse(raw);
+    L196 | const matches = JSON.parse(globalRaw) as any[];
+    L261 | const matches = JSON.parse(globalRaw) as any[];
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/config/env.config.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 178
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L177 | const | env
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | httpsUrl | Local | - | 11-17 | 7 | sync | -
+  ARROW_FN | positiveInt | Local | - | 24-25 | 2 | sync | -
+  ARROW_FN | booleanFlag | Local | - | 27-31 | 5 | sync | -
+  ARROW_FN | realSecret | Local | - | 34-40 | 7 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (12 hits):
+    L53 | INGESTION_ENABLE_WEBHOOK_WORKER: booleanFlag(true),
+    L54 | INGESTION_WEBHOOK_ASYNC: booleanFlag(true),
+    L55 | INGESTION_WEBHOOK_MAX_ATTEMPTS: positiveInt(5),
+    L56 | INGESTION_WEBHOOK_RETRY_BASE_MS: positiveInt(500),
+    L57 | INGESTION_WEBHOOK_QUEUE_MAX: positiveInt(50000),
+    L59 | INGESTION_WEBHOOK_WORKER_CONCURRENCY: positiveInt(2),
+    L71 | OPTA_WEBHOOK_SECRET: isProdLike
+    L72 | ? realSecret('OPTA_WEBHOOK_SECRET', 16)
+    L73 | : z.string().min(1).default('dev-opta-webhook-secret'),
+    L75 | OPTA_WEBHOOK_REQUIRE_API_KEY: booleanFlag(isProdLike),
+    L76 | OPTA_WEBHOOK_IDEMPOTENCY_TTL_SEC: positiveInt(86400),
+    L77 | OPTA_WEBHOOK_SOURCE_ALLOWLIST: z.string().default(
+  [VENDOR_OPTA_SDAPI] (4 hits):
+    L69 | : z.string().default('mock-opta-key'),
+    L70 | OPTA_BASE_URL: httpsUrl('OPTA_BASE_URL').default('https://api.opta.com/v1'),
+    L73 | : z.string().min(1).default('dev-opta-webhook-secret'),
+    L87 | SDAPI_BASE_URL: httpsUrl('SDAPI_BASE_URL').default('https://api.statsperform.com/sdapi/v1'),
+  [PAYLOAD_BRANCH] (1 hits):
+    L7 | const appEnv = process.env.APP_ENV || process.env.NODE_ENV || 'development';
+  [DORMANT_OR_MODE_GATED] (3 hits):
+    L91 | SDAPI_API_KEY: isProdLike && ['live', 'hybrid'].includes(process.env.SDAPI_SOURCE_MODE || '') ? real
+    L92 | SDAPI_CLIENT_ID: isProdLike && ['live', 'hybrid'].includes(process.env.SDAPI_SOURCE_MODE || '') ? re
+    L93 | SDAPI_CLIENT_SECRET: isProdLike && ['live', 'hybrid'].includes(process.env.SDAPI_SOURCE_MODE || '') 
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  L162 | Hardcoded URL Credentials (redis://***:***@...)
+
+=== FILE services/ingestion-service-legacy/src/config/redis.config.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 46
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | ioredis
+  L2 | REL | STATIC | ../utils/logger
+  L3 | REL | STATIC | ./env.config
+EXPORTS (2): line | kind | name
+  L5 | const | redisClient
+  L26 | function | awaitRedisReady
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | awaitRedisReady | Public | - | 26-45 | 20 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L38 | const timer = setTimeout(() => {
+  [REDIS_OR_QUEUE] (8 hits):
+    L1 | import Redis from 'ioredis';
+    L5 | export const redisClient = new Redis(env.REDIS_URL, {
+    L13 | redisClient.on('ready', () => {
+    L17 | redisClient.on('error', (err) => {
+    L27 | if (redisClient.status === 'ready') return Promise.resolve();
+    L32 | redisClient.off('ready', onReady);
+    L40 | reject(new Error(`Redis not ready within ${timeoutMs}ms (status: ${redisClient.status})`));
+    L43 | redisClient.once('ready', onReady);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/config/supabase.config.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 7
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | @supabase/supabase-js
+  L2 | REL | STATIC | ./env.config
+EXPORTS (1): line | kind | name
+  L4 | const | supabaseAdmin
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L1 | import { createClient } from '@supabase/supabase-js';
+    L4 | export const supabaseAdmin = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/crons/daily-schedule.cron.ts | deploy_unit: services/ingestion-service-legacy | unit_type: CRON_WORKER | total lines: 322
+IMPORTS: relative=12 | package=2
+  L1 | PKG | STATIC | node-cron
+  L2 | PKG | STATIC | node:os
+  L3 | REL | STATIC | ../cache/match-feature.keys
+  L4 | REL | STATIC | ../cache/schedule-denormalize.service
+  L5 | REL | STATIC | ../config/env.config
+  L6 | REL | STATIC | ../config/redis.config
+  L7 | REL | STATIC | ../integrations/chat-sync.client
+  L8 | REL | STATIC | ../integrations/sdapi.client
+  L9 | REL | STATIC | ../sports/cricket/parsers/ma1-fixtures.parser
+  L10 | REL | STATIC | ../sports/cricket/parsers/ma2-scorecard.parser
+  L11 | REL | STATIC | ../sports/cricket/parsers/pe6-performers.parser
+  L12 | REL | STATIC | ../sports/cricket/parsers/tm2-standings.parser
+  L13 | REL | STATIC | ../utils/logger
+  L14 | REL | STATIC | ./schedule-merge
+EXPORTS (2): line | kind | name
+  L19 | class | DailyScheduleCron
+  L321 | const | dailyScheduleCron
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | DailyScheduleCron | Public | - | 19-319 | 301 | - | -
+  METHOD | DailyScheduleCron.start | Public | - | 27-39 | 13 | sync | -
+  METHOD | DailyScheduleCron.runSync | Public | - | 42-44 | 3 | async | -
+  METHOD | DailyScheduleCron.runFullSync | Public | - | 46-60 | 15 | async | -
+  METHOD | DailyScheduleCron.runScheduleSync | Public | - | 63-75 | 13 | async | -
+  METHOD | DailyScheduleCron.#acquireLock | Private | - | 77-86 | 10 | async | -
+  METHOD | DailyScheduleCron.#syncScheduleSource | Private | - | 88-137 | 50 | async | -
+  METHOD | DailyScheduleCron.#writeScheduleSourceAtomically | Private | - | 139-191 | 53 | async | -
+  METHOD | DailyScheduleCron.#scheduleById | Private | - | 193-206 | 14 | sync | -
+  METHOD | DailyScheduleCron.#syncStandingsAndPerformers | Private | - | 208-284 | 77 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | DailyScheduleCron.#syncScorecards | Private | - | 286-313 | 28 | async | -
+  METHOD | DailyScheduleCron.stop | Public | - | 315-318 | 4 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: DailyScheduleCron.#syncStandingsAndPerformers (L208-284, 77 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (6): 139, 139, 158, 193, 194, 290
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (2 hits):
+    L28 | this.fullTask = cron.schedule(this.fullSyncExpression, async () => {
+    L31 | this.scheduleTask = cron.schedule(this.scheduleSyncExpression, async () => {
+  [REDIS_OR_QUEUE] (13 hits):
+    L6 | import { redisClient } from '../config/redis.config';
+    L79 | const result = await redisClient.set(key, hostname(), 'EX', ttlSeconds, 'NX');
+    L143 | const transactionClient = redisClient.duplicate({ lazyConnect: true });
+    L218 | const globalSchedule = await redisClient.get('opta_schedule:all');
+    L239 | await redisClient.set('opta_standings:all', JSON.stringify(standings), 'EX', sourceTtl);
+    L247 | await redisClient.set('opta_performers:all', JSON.stringify(performers), 'EX', sourceTtl);
+    L260 | await redisClient.set(`opta_standings:${tournId}`, JSON.stringify(tStandings), 'EX', sourceTtl);
+    L262 | await redisClient.set(`opta_standings:${numericId}`, JSON.stringify(tStandings), 'EX', sourceTtl);
+    L274 | await redisClient.set(`opta_performers:${tournId}`, JSON.stringify(tPerformers), 'EX', sourceTtl);
+    L276 | await redisClient.set(`opta_performers:${numericId}`, JSON.stringify(tPerformers), 'EX', sourceTtl);
+    L287 | const globalSchedule = await redisClient.get('opta_schedule:all');
+    L297 | const cached = await redisClient.get(scorecardKey);
+    L310 | await redisClient.set(scorecardKey, JSON.stringify(detailed), 'EX', ttl);
+  [VENDOR_OPTA_SDAPI] (16 hits):
+    L8 | import { sdapiClient } from '../integrations/sdapi.client';
+    L9 | import { parseMA1ToScheduleMatches } from '../sports/cricket/parsers/ma1-fixtures.parser';
+    L10 | import { parseMA2ToDetailedScorecard } from '../sports/cricket/parsers/ma2-scorecard.parser';
+    L11 | import { parsePE6ToPerformers } from '../sports/cricket/parsers/pe6-performers.parser';
+    L12 | import { parseTM2ToStandings } from '../sports/cricket/parsers/tm2-standings.parser';
+    L17 | const SCHEDULE_SYNC_LOCK_KEY = 'cron:lock:daily-schedule:ma1';
+    L69 | logger.info('Running Cron Job: Opta schedule (MA1) refresh...');
+    L91 | logger.warn('MA1 schedule sync skipped — no payload from SDAPI');
+    L97 | logger.warn('MA1 schedule sync skipped — parser produced 0 matches');
+    L127 | logger.info({ matchCount: matches.length }, 'MA1 schedule parsed — writing Redis source keys');
+    L134 | 'Successfully cached Opta schedule source in Redis'
+    L240 | logger.info({ totalStandings: standings.length }, 'Successfully cached Global Opta TM2 Standings in 
+    L248 | logger.info({ categories: Object.keys(performers) }, 'Successfully cached Global Opta PE6 Leaderboar
+    L254 | const numericId = tournId.replace('urn:perform:opta:tournamentcalendar:', '').split(':').pop() || to
+    L266 | 'Successfully cached Tournament Opta TM2 Standings in Redis'
+    ... (+1 more)
+  [JSON_PARSE_SITES] (3 hits):
+    L197 | const parsed = JSON.parse(raw);
+    L221 | const matches: Array<{ tournament?: { id?: string }; tournamentId?: string; startTimeUtc?: string }>
+    L290 | const matches: any[] = JSON.parse(globalSchedule);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/crons/home-data.cron.ts | deploy_unit: services/ingestion-service-legacy | unit_type: CRON_WORKER | total lines: 201
+IMPORTS: relative=8 | package=1
+  L1 | PKG | STATIC | node-cron
+  L2 | REL | STATIC | ../cache/match-feature.cache
+  L3 | REL | STATIC | ../cache/match-feature.keys
+  L4 | REL | STATIC | ../cache/schedule-denormalize.service
+  L5 | REL | STATIC | ../config/env.config
+  L6 | REL | STATIC | ../config/redis.config
+  L7 | REL | STATIC | ../integrations/sdapi.client
+  L8 | REL | STATIC | ../sports/cricket/parsers/ma2-scorecard.parser
+  L9 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L46 | class | HomeDataCron
+  L200 | const | homeDataCron
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | ScheduleMatch | Local | - | 11-20 | 10 | - | -
+  FUNCTION | utcToday | Local | - | 22-24 | 3 | sync | -
+  FUNCTION | asArray | Local | - | 26-28 | 3 | sync | -
+  FUNCTION | mapLineupPlayers | Local | - | 30-39 | 10 | sync | -
+  CLASS | HomeDataCron | Public | - | 46-198 | 153 | - | -
+  METHOD | HomeDataCron.start | Public | - | 50-55 | 6 | sync | -
+  METHOD | HomeDataCron.runSync | Public | - | 57-86 | 30 | async | -
+  METHOD | HomeDataCron.#loadTodayMatches | Private | - | 88-109 | 22 | async | -
+  METHOD | HomeDataCron.#warmLineups | Private | - | 111-177 | 67 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | HomeDataCron.#warmScorecard | Private | - | 179-193 | 15 | async | -
+  METHOD | HomeDataCron.stop | Public | - | 195-197 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: HomeDataCron.#warmLineups (L111-177, 67 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (9): 26, 30, 31, 119, 120, 124, 125, 137, 139
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L51 | this.task = cron.schedule(this.cronExpression, async () => {
+  [REDIS_OR_QUEUE] (6 hits):
+    L6 | import { redisClient } from '../config/redis.config';
+    L90 | const dailyRaw = await redisClient.get(`opta_daily_schedule:${date}`);
+    L101 | const globalRaw = await redisClient.get('opta_schedule:all');
+    L113 | const existing = await redisClient.get(matchFeatureKeys.lineups(matchId));
+    L181 | const cached = await redisClient.get(scorecardKey);
+    L190 | await redisClient.set(scorecardKey, JSON.stringify(detailed), 'EX', ttl);
+  [VENDOR_OPTA_SDAPI] (6 hits):
+    L7 | import { sdapiClient } from '../integrations/sdapi.client';
+    L8 | import { parseMA2ToDetailedScorecard } from '../sports/cricket/parsers/ma2-scorecard.parser';
+    L116 | const ma2 = await sdapiClient.fetchScorecard(sdapiId);
+    L117 | if (!ma2) return false;
+    L119 | const matchInfo = (ma2.matchInfo || {}) as any;
+    L120 | const liveData = (ma2.liveData || {}) as any;
+  [JSON_PARSE_SITES] (2 hits):
+    L93 | const parsed = JSON.parse(dailyRaw);
+    L104 | const matches = JSON.parse(globalRaw) as ScheduleMatch[];
+  [PAYLOAD_BRANCH] (18 hits):
+    L32 | id: String(p.id || p.playerId || ''),
+    L33 | name: p.matchName || p.knownName || p.name || `${p.firstName || ''} ${p.lastName || ''}`.trim(),
+    L35 | type: p.type || p.positionName || p.role || 'batsman',
+    L68 | const sdapiId = String(match.opId || match.matchId || '');
+    L70 | if (status === 'upcoming' || status === 'scheduled' || status === 'not_started') {
+    L122 | matchInfo.contestants?.contestant || matchInfo.teams || matchInfo.competitors || [];
+    L124 | const home = teams.find((t: any) => t.position === 'home' || t.qualifier === 'home') || teams[0] || 
+    L125 | const away = teams.find((t: any) => t.position === 'away' || t.qualifier === 'away') || teams[1] || 
+    L126 | const homeId = String(home.team?.id || home.id || match.teams?.home?.id || '');
+    L127 | const awayId = String(away.team?.id || away.id || match.teams?.away?.id || '');
+    L129 | let homePlayers = asArray(home.players?.player || home.player || home.players || home.squad);
+    L130 | let awayPlayers = asArray(away.players?.player || away.player || away.players || away.squad);
+    L137 | liveLineups.find((l: any) => String(l.contestantId || l.teamId) === homeId) || liveLineups[0];
+    L139 | liveLineups.find((l: any) => String(l.contestantId || l.teamId) === awayId) || liveLineups[1];
+    L158 | name: String(home.team?.name || home.name || match.teams?.home?.name || ''),
+    ... (+3 more)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/crons/leagues-selector.cron.ts | deploy_unit: services/ingestion-service-legacy | unit_type: CRON_WORKER | total lines: 27
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | node-cron
+  L2 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L4 | class | LeaguesSelectorCron
+  L26 | const | leaguesSelectorCron
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | LeaguesSelectorCron | Public | - | 4-24 | 21 | - | -
+  METHOD | LeaguesSelectorCron.start | Public | - | 9-14 | 6 | sync | -
+  METHOD | LeaguesSelectorCron.runSync | Public | - | 16-19 | 4 | async | -
+  METHOD | LeaguesSelectorCron.stop | Public | - | 21-23 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L10 | this.task = cron.schedule(this.cronExpression, async () => {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/crons/pitch-reports.cron.ts | deploy_unit: services/ingestion-service-legacy | unit_type: CRON_WORKER | total lines: 116
+IMPORTS: relative=4 | package=1
+  L1 | PKG | STATIC | node-cron
+  L2 | REL | STATIC | ../cache/match-feature.keys
+  L3 | REL | STATIC | ../config/env.config
+  L4 | REL | STATIC | ../config/redis.config
+  L5 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L13 | class | PitchReportsCron
+  L115 | const | pitchReportsCron
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | ScheduleMatch | Local | - | 7-7 | 1 | - | -
+  CLASS | PitchReportsCron | Public | - | 13-113 | 101 | - | -
+  METHOD | PitchReportsCron.start | Public | - | 17-22 | 6 | sync | -
+  METHOD | PitchReportsCron.runSync | Public | - | 24-75 | 52 | async | -
+  METHOD | PitchReportsCron.#fetchPitchReports | Private | - | 77-108 | 32 | async | -
+  METHOD | PitchReportsCron.stop | Public | - | 110-112 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L18 | this.task = cron.schedule(this.cronExpression, async () => {
+  [REDIS_OR_QUEUE] (3 hits):
+    L4 | import { redisClient } from '../config/redis.config';
+    L27 | const schedule = await redisClient.get('opta_schedule:all');
+    L62 | await redisClient.set(
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L90 | const response = await fetch(url.toString(), {
+  [JSON_PARSE_SITES] (1 hits):
+    L33 | const matches = JSON.parse(schedule) as ScheduleMatch[];
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/crons/schedule-merge.ts | deploy_unit: services/ingestion-service-legacy | unit_type: CRON_WORKER | total lines: 33
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | function | mergeScheduleMatchPreservingCardFields
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | mergeScheduleMatchPreservingCardFields | Public | - | 1-32 | 32 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (3): 2, 3, 4
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/delivery/delivery-store.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 87
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../cache/match-feature.keys
+  L2 | REL | STATIC | ../config/redis.config
+  L3 | REL | STATIC | ../utils/logger
+EXPORTS (3): line | kind | name
+  L39 | type | StoredPitchBall
+  L57 | class | DeliveryStoreService
+  L86 | const | deliveryStore
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | StoredPitchBall | Public | - | 39-55 | 17 | - | -
+  CLASS | DeliveryStoreService | Public | - | 57-84 | 28 | - | -
+  METHOD | DeliveryStoreService.append | Public | - | 61-79 | 19 | async | -
+  METHOD | DeliveryStoreService.#buildBallId | Private | - | 81-83 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (2 hits):
+    L2 | import { redisClient } from '../config/redis.config';
+    L63 | const appended = await redisClient.eval(
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L75 | logger.debug({ matchId, ballId }, 'Appended C50 pitch-map delivery');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/diagnostic-app.ts | deploy_unit: services/ingestion-service-legacy | unit_type: API_ROUTER | total lines: 12
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (1): line | kind | name
+  L4 | function | createDiagnosticApp
+EXTRACTED_HTTP_ROUTES (1): line | method | path | callee
+  L7 | GET | /health | app.get
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | createDiagnosticApp | Public | - | 4-11 | 8 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (1 hits):
+    L7 | app.get('/health', (_req, res) => {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/diagnostic.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 17
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./diagnostic-app
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L9 | if (!Number.isInteger(port) || port < 0 || port > 65535) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/index.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 78
+IMPORTS: relative=9 | package=1
+  L1 | PKG | STATIC | node:http
+  L2 | REL | STATIC | ./app
+  L3 | REL | STATIC | ./config/env.config
+  L4 | REL | STATIC | ./config/redis.config
+  L5 | REL | STATIC | ./crons/daily-schedule.cron
+  L6 | REL | STATIC | ./crons/home-data.cron
+  L7 | REL | STATIC | ./crons/pitch-reports.cron
+  L8 | REL | STATIC | ./sports/cricket/impact-metrics.service
+  L9 | REL | STATIC | ./utils/logger
+  L10 | REL | STATIC | ./workers/webhook-queue.worker
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | registerShutdownHandlers | Local | - | 14-33 | 20 | sync | -
+  FUNCTION | bootstrap | Local | - | 35-75 | 41 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (6 hits):
+    L10 | import { webhookQueueWorker } from './workers/webhook-queue.worker';
+    L17 | webhookQueueWorker.stop();
+    L43 | 'Starting Ingestion Service before Redis is ready; webhooks will fail until it connects'
+    L63 | if (env.INGESTION_ENABLE_WEBHOOK_WORKER) {
+    L64 | webhookQueueWorker.start();
+    L66 | logger.info('Webhook queue worker disabled (INGESTION_ENABLE_WEBHOOK_WORKER=false)');
+  [REDIS_OR_QUEUE] (2 hits):
+    L4 | import { awaitRedisReady, redisClient } from './config/redis.config';
+    L23 | await redisClient.quit();
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/integrations/accuweather.client.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 65
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | axios
+  L2 | REL | STATIC | ../config/env.config
+  L3 | REL | STATIC | ../utils/logger
+EXPORTS (3): line | kind | name
+  L5 | type | VenueWeatherReport
+  L15 | class | AccuWeatherClient
+  L64 | const | accuWeatherClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | VenueWeatherReport | Public | - | 5-13 | 9 | - | -
+  CLASS | AccuWeatherClient | Public | - | 15-62 | 48 | - | -
+  METHOD | AccuWeatherClient.getVenueWeather | Public | - | 16-61 | 46 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [EXTERNAL_HTTP_OR_SDK] (2 hits):
+    L1 | import axios from 'axios';
+    L20 | const response = await axios.get(
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/integrations/chat-sync.client.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 76
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../config/env.config
+  L2 | REL | STATIC | ../utils/logger
+  L3 | REL | STATIC | ../sports/cricket/parsers/ma1-fixtures.parser
+EXPORTS (3): line | kind | name
+  L5 | type | ChatSyncMatch
+  L16 | function | mapScheduleMatchesForChat
+  L33 | function | notifyChatChannelSync
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | ChatSyncMatch | Public | - | 5-14 | 10 | - | -
+  FUNCTION | mapScheduleMatchesForChat | Public | - | 16-27 | 12 | sync | -
+  FUNCTION | notifyChatChannelSync | Public | - | 33-75 | 43 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L46 | const timer = setTimeout(() => controller.abort(), timeoutMs);
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L48 | const res = await fetch(url, {
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L3 | import type { OptaScheduleMatchItem } from '../sports/cricket/parsers/ma1-fixtures.parser';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/integrations/sdapi.client.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 482 | FAT_FILE_CANDIDATE
+IMPORTS: relative=3 | package=1
+  L1 | PKG | STATIC | node:crypto
+  L2 | REL | STATIC | ../config/env.config
+  L3 | REL | STATIC | ../config/redis.config
+  L4 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L6 | class | SdapiClient
+  L481 | const | sdapiClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | SdapiClient | Public | - | 6-479 | 474 | - | -
+  METHOD | SdapiClient.#isCircuitOpen | Private | - | 18-20 | 3 | sync | -
+  METHOD | SdapiClient.#markRequestFailure | Private | - | 22-31 | 10 | sync | -
+  METHOD | SdapiClient.#markRequestSuccess | Private | - | 33-35 | 3 | sync | -
+  METHOD | SdapiClient.#isRetryableStatus | Private | - | 37-39 | 3 | sync | -
+  METHOD | SdapiClient.#sleep | Private | - | 41-43 | 3 | async | -
+  METHOD | SdapiClient.#executeWithRetry | Private | - | 45-72 | 28 | async | -
+  METHOD | SdapiClient.getAccessToken | Public | - | 77-146 | 70 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | SdapiClient.fetchFixturesAndResults | Public | - | 156-325 | 170 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | SdapiClient.fetchScorecard | Public | - | 330-337 | 8 | async | -
+  METHOD | SdapiClient.fetchLiveBallByBall | Public | - | 342-349 | 8 | async | -
+  METHOD | SdapiClient.fetchStandings | Public | - | 354-363 | 10 | async | -
+  METHOD | SdapiClient.fetchTopPerformers | Public | - | 368-377 | 10 | async | -
+  METHOD | SdapiClient.fetchLiveWinProbability | Public | - | 383-391 | 9 | async | -
+  METHOD | SdapiClient.#resolveFixtureUuid | Private | - | 396-424 | 29 | async | -
+  METHOD | SdapiClient.#executeGetRequest | Private | - | 429-478 | 50 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/ingestion-service-legacy/src/integrations/sdapi.client.ts (482 LOC)
+  FAT_FUNCTION_CANDIDATE: SdapiClient.getAccessToken (L77-146, 70 LOC)
+  FAT_FUNCTION_CANDIDATE: SdapiClient.fetchFixturesAndResults (L156-325, 170 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (3 hits):
+    L42 | await new Promise((resolve) => setTimeout(resolve, ms));
+    L113 | const timeoutId = setTimeout(() => controller.abort(), this.requestTimeoutMs);
+    L443 | const timeoutId = setTimeout(() => controller.abort(), this.requestTimeoutMs);
+  [REDIS_OR_QUEUE] (6 hits):
+    L3 | import { redisClient } from '../config/redis.config';
+    L81 | await redisClient.set(this.tokenCacheKey, env.SDAPI_ACCESS_TOKEN, 'EX', 1800);
+    L96 | cachedToken = await redisClient.get(this.tokenCacheKey);
+    L139 | await redisClient.set(this.tokenCacheKey, accessToken, 'EX', Math.max(expiresIn - 60, 60));
+    L401 | const cached = await redisClient.get(cacheKey);
+    L417 | await redisClient.set(cacheKey, uuid, 'EX', 7 * 24 * 3600);
+  [EXTERNAL_HTTP_OR_SDK] (2 hits):
+    L115 | return await fetch(url, {
+    L445 | return await fetch(url, {
+  [VENDOR_OPTA_SDAPI] (32 hits):
+    L9 | private readonly tokenCacheKey = 'sdapi:access_token';
+    L28 | 'SDAPI circuit breaker opened after consecutive failures'
+    L68 | logger.warn({ attempt, backoffMs, description }, 'Retrying SDAPI request after recoverable failure')
+    L89 | logger.warn('SDAPI credentials are not configured in environment variables');
+    L102 | logger.info('Fetching new SDAPI access token');
+    L126 | 'SDAPI access token fetch'
+    L131 | logger.error({ status: response.status, errorText }, 'Failed to fetch SDAPI access token');
+    L140 | logger.info({ expiresIn }, 'Successfully cached new SDAPI access token');
+    L143 | logger.error({ message: (error as Error).message, stack: (error as Error).stack }, 'Error fetching S
+    L172 | ? `&tmcl=urn:perform:opta:tournamentcalendar:${compId}`
+    L186 | `MA1 Fixtures & Results [page ${page}]`
+    L293 | logger.warn('MA1 fixtures pagination returned no matches');
+    L322 | 'MA1 fixtures pages merged (near-today first)'
+    L333 | ? `${this.baseUrl}/cricketdata/matchstats?fx=urn:perform:opta:fixture:${matchId}&_fmt=json`
+    L336 | return this.#executeGetRequest(url, `MA2 Scorecard [${matchId}]`);
+    ... (+17 more)
+  [PAYLOAD_BRANCH] (1 hits):
+    L88 | if (!env.SDAPI_API_KEY || !env.SDAPI_CLIENT_ID || !env.SDAPI_CLIENT_SECRET) {
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L78 | if (process.env.SDAPI_SOURCE_MODE === 's3' || (process.env.NODE_ENV !== 'test' && process.env.APP_EN
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/middleware/opta-security.middleware.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 145
+IMPORTS: relative=4 | package=2
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | express
+  L3 | REL | STATIC | ../config/env.config
+  L4 | REL | STATIC | ../config/redis.config
+  L5 | REL | STATIC | ../utils/logger
+  L11 | REL | RE_EXPORT | ./opta-webhook-auth
+EXPORTS (7): line | kind | name
+  L7 | type | OptaWebhookRequest
+  L11 | re-export | ./opta-webhook-auth
+  L56 | function | markOptaWebhookProcessedByKey
+  L65 | function | releaseOptaWebhookReservationByKey
+  L72 | function | markOptaWebhookProcessed
+  L79 | function | releaseOptaWebhookReservation
+  L89 | function | optaWebhookIdempotencyMiddleware
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | OptaWebhookRequest | Public | - | 7-9 | 3 | - | -
+  FUNCTION | readBodyAsString | Local | - | 21-32 | 12 | sync | -
+  FUNCTION | buildIdempotencyKey | Local | - | 34-46 | 13 | sync | -
+  FUNCTION | redisGet | Local | - | 48-50 | 3 | async | -
+  FUNCTION | redisSetNx | Local | - | 52-54 | 3 | async | -
+  FUNCTION | markOptaWebhookProcessedByKey | Public | - | 56-63 | 8 | async | -
+  FUNCTION | releaseOptaWebhookReservationByKey | Public | - | 65-70 | 6 | async | -
+  FUNCTION | markOptaWebhookProcessed | Public | - | 72-77 | 6 | async | -
+  FUNCTION | releaseOptaWebhookReservation | Public | - | 79-84 | 6 | async | -
+  FUNCTION | optaWebhookIdempotencyMiddleware | Public | - | 89-144 | 56 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (19 hits):
+    L7 | export type OptaWebhookRequest = Request & {
+    L13 | optaWebhookAuthMiddleware,
+    L15 | } from './opta-webhook-auth';
+    L45 | return `ingestion:opta:webhook:idempotency:${material}`;
+    L56 | export async function markOptaWebhookProcessedByKey(idempotencyKey: string): Promise<void> {
+    L61 | env.OPTA_WEBHOOK_IDEMPOTENCY_TTL_SEC
+    L65 | export async function releaseOptaWebhookReservationByKey(idempotencyKey: string): Promise<void> {
+    L72 | export async function markOptaWebhookProcessed(req: OptaWebhookRequest): Promise<void> {
+    L76 | await markOptaWebhookProcessedByKey(req.optaIdempotencyKey);
+    L79 | export async function releaseOptaWebhookReservation(req: OptaWebhookRequest): Promise<void> {
+    L83 | await releaseOptaWebhookReservationByKey(req.optaIdempotencyKey);
+    L89 | export async function optaWebhookIdempotencyMiddleware(
+    L90 | req: OptaWebhookRequest,
+    L101 | logger.info({ idempotencyCacheKey }, 'Duplicate OPTA webhook skipped by idempotency guard');
+    L112 | error: 'Webhook event is already being processed'
+    ... (+4 more)
+  [REDIS_OR_QUEUE] (5 hits):
+    L4 | import { redisClient } from '../config/redis.config';
+    L49 | return redisClient.get(key);
+    L53 | return redisClient.set(key, value, 'EX', ttlSec, 'NX');
+    L57 | await redisClient.set(
+    L68 | await redisClient.del(idempotencyKey);
+  [VENDOR_OPTA_SDAPI] (5 hits):
+    L15 | } from './opta-webhook-auth';
+    L45 | return `ingestion:opta:webhook:idempotency:${material}`;
+    L101 | logger.info({ idempotencyCacheKey }, 'Duplicate OPTA webhook skipped by idempotency guard');
+    L105 | message: 'Duplicate OPTA event ignored'
+    L127 | message: 'Duplicate OPTA event ignored'
+  [PAYLOAD_BRANCH] (2 hits):
+    L37 | req.header('x-meta-feed-type')?.trim() || req.header('x-meta-feedtype')?.trim() || 'unknown';
+    L39 | req.header('x-meta-game-id')?.trim() || req.header('x-meta-gameid')?.trim() || '';
+  [DORMANT_OR_MODE_GATED] (3 hits):
+    L110 | return res.status(409).json({
+    L130 | return res.status(409).json({
+    L137 | return res.status(503).json({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/middleware/opta-webhook-auth.ts | deploy_unit: services/ingestion-service-legacy | unit_type: INGESTION_WEBHOOK | total lines: 170
+IMPORTS: relative=2 | package=2
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | express
+  L3 | REL | STATIC | ../config/env.config
+  L4 | REL | STATIC | ../utils/logger
+EXPORTS (3): line | kind | name
+  L23 | function | resolveTrustedClientIp
+  L90 | function | optaWebhookAuthMiddleware
+  L149 | function | internalRouteAuthMiddleware
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | timingSafeStringEqual | Local | - | 10-17 | 8 | sync | -
+  FUNCTION | resolveTrustedClientIp | Public | - | 23-30 | 8 | sync | -
+  FUNCTION | ipv4ToInt | Local | - | 32-46 | 15 | sync | -
+  FUNCTION | isIpv4InCidr | Local | - | 48-61 | 14 | sync | -
+  FUNCTION | isSourceIpAllowed | Local | - | 63-71 | 9 | sync | -
+  FUNCTION | getWebhookApiKey | Local | - | 73-85 | 13 | sync | -
+  FUNCTION | optaWebhookAuthMiddleware | Public | - | 90-128 | 39 | sync | -
+  FUNCTION | getProvidedInternalToken | Local | - | 132-144 | 13 | sync | -
+  FUNCTION | internalRouteAuthMiddleware | Public | - | 149-169 | 21 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (20 hits):
+    L73 | function getWebhookApiKey(req: Request): string | undefined {
+    L77 | (req.headers['x-webhook-secret'] as string | undefined) ||
+    L78 | (req.headers['x-opta-webhook-secret'] as string | undefined);
+    L90 | export function optaWebhookAuthMiddleware(req: Request, res: Response, next: NextFunction) {
+    L91 | const sourceAllowlist = env.OPTA_WEBHOOK_SOURCE_ALLOWLIST
+    L92 | ? env.OPTA_WEBHOOK_SOURCE_ALLOWLIST.split(',').map((entry) => entry.trim()).filter(Boolean)
+    L94 | const apiKeyConfigured = Boolean(env.OPTA_WEBHOOK_SECRET);
+    L96 | isProdLike || env.OPTA_WEBHOOK_REQUIRE_API_KEY || sourceAllowlist.length === 0;
+    L99 | logger.error('Neither OPTA allowlist nor OPTA_WEBHOOK_SECRET configured; refusing webhook');
+    L100 | return res.status(503).json({ success: false, error: 'Webhook trust controls are not configured' });
+    L107 | logger.warn({ clientIp }, 'Rejected OPTA webhook request from non-allowlisted source');
+    L108 | return res.status(403).json({ success: false, error: 'Webhook source is not allowed' });
+    L113 | logger.error('OPTA_WEBHOOK_SECRET is required but not configured');
+    L114 | return res.status(503).json({ success: false, error: 'Webhook API key is not configured' });
+    L116 | const provided = getWebhookApiKey(req);
+    ... (+5 more)
+  [VENDOR_OPTA_SDAPI] (3 hits):
+    L78 | (req.headers['x-opta-webhook-secret'] as string | undefined);
+    L99 | logger.error('Neither OPTA allowlist nor OPTA_WEBHOOK_SECRET configured; refusing webhook');
+    L107 | logger.warn({ clientIp }, 'Rejected OPTA webhook request from non-allowlisted source');
+  [PAYLOAD_BRANCH] (5 hits):
+    L40 | if (!Number.isInteger(octet) || octet < 0 || octet > 255) {
+    L53 | if (ipInt === null || networkInt === null || !Number.isInteger(prefix) || prefix < 0 || prefix > 32)
+    L76 | const legacy =
+    L79 | if (legacy?.trim()) return legacy.trim();
+    L96 | isProdLike || env.OPTA_WEBHOOK_REQUIRE_API_KEY || sourceAllowlist.length === 0;
+  [DORMANT_OR_MODE_GATED] (3 hits):
+    L100 | return res.status(503).json({ success: false, error: 'Webhook trust controls are not configured' });
+    L114 | return res.status(503).json({ success: false, error: 'Webhook API key is not configured' });
+    L155 | return res.status(503).json({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/routes/ingestion.routes.ts | deploy_unit: services/ingestion-service-legacy | unit_type: API_ROUTER | total lines: 182
+IMPORTS: relative=10 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ../config/env.config
+  L3 | REL | STATIC | ../crons/daily-schedule.cron
+  L4 | REL | STATIC | ../crons/home-data.cron
+  L5 | REL | STATIC | ../crons/pitch-reports.cron
+  L6 | REL | STATIC | ../integrations/accuweather.client
+  L7 | REL | STATIC | ../middleware/opta-security.middleware
+  L15 | REL | STATIC | ../sports/cricket/cricket.adapter
+  L16 | REL | STATIC | ../utils/logger
+  L17 | REL | STATIC | ../validation/opta-webhook.schema
+  L25 | REL | STATIC | ../workers/webhook-queue.worker
+EXPORTS (1): line | kind | name
+  L181 | const | ingestionRoutes
+EXTRACTED_HTTP_ROUTES (5): line | method | path | callee
+  L39 | POST | /opta/webhook | router.post
+  L142 | GET | /weather/:venueId | router.get
+  L177 | POST | /cron/daily-schedule | router.post
+  L178 | POST | /cron/home-data | router.post
+  L179 | POST | /cron/pitch-reports | router.post
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | runCron | Local | - | 164-175 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L47-139 | 93 | async | router.post('/opta/webhook')
+  L142-162 | 21 | async | router.get('/weather/:venueId')
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (5 hits):
+    L39 | router.post(
+    L142 | router.get('/weather/:venueId', internalRouteAuthMiddleware, async (req, res) => {
+    L177 | router.post('/cron/daily-schedule', internalRouteAuthMiddleware, runCron('Daily schedule', () => dai
+    L178 | router.post('/cron/home-data', internalRouteAuthMiddleware, runCron('Home data', () => homeDataCron.
+    L179 | router.post('/cron/pitch-reports', internalRouteAuthMiddleware, runCron('Pitch reports', () => pitch
+  [WEBHOOKS] (31 hits):
+    L9 | markOptaWebhookProcessed,
+    L10 | optaWebhookAuthMiddleware,
+    L11 | optaWebhookIdempotencyMiddleware,
+    L12 | releaseOptaWebhookReservation,
+    L13 | type OptaWebhookRequest
+    L19 | optaWebhookBodySchema,
+    L20 | optaWebhookHeadersSchema,
+    L24 | } from '../validation/opta-webhook.schema';
+    L26 | WebhookQueueFullError,
+    L27 | webhookQueueWorker
+    L28 | } from '../workers/webhook-queue.worker';
+    L40 | '/opta/webhook',
+    L41 | optaWebhookAuthMiddleware,
+    L46 | optaWebhookIdempotencyMiddleware,
+    L48 | const webhookReq = req as OptaWebhookRequest;
+    ... (+16 more)
+  [VENDOR_OPTA_SDAPI] (12 hits):
+    L14 | } from '../middleware/opta-security.middleware';
+    L24 | } from '../validation/opta-webhook.schema';
+    L40 | '/opta/webhook',
+    L56 | error: 'Invalid Opta webhook headers'
+    L65 | error: 'Invalid Opta webhook body'
+    L78 | error: 'Missing x-meta-game-id for match-level Opta feed'
+    L98 | message: 'OPTA feed accepted for async processing',
+    L113 | message: 'OPTA feed ingested successfully',
+    L124 | logger.error({ err: (releaseErr as Error).message }, 'Failed to release OPTA webhook reservation');
+    L127 | logger.warn('OPTA webhook rejected because the async queue is full');
+    L133 | logger.error({ err }, 'OPTA webhook processing failed');
+    L136 | error: 'Failed to ingest OPTA feed'
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L128 | return res.status(503).json({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/bowling-ml-maps.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 36
+IMPORTS: relative=0 | package=0
+EXPORTS (4): line | kind | name
+  L6 | const | ML_BOWLING_LINE_MAP
+  L16 | const | ML_BOWLING_LENGTH_MAP
+  L27 | function | mlBowlingLine
+  L32 | function | mlBowlingLength
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | mlBowlingLine | Public | - | 27-30 | 4 | sync | -
+  FUNCTION | mlBowlingLength | Public | - | 32-35 | 4 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 186
+IMPORTS: relative=8 | package=0
+  L1 | REL | STATIC | ../../cache/match-feature.cache
+  L2 | REL | STATIC | ../../cache/match-feature.keys
+  L7 | REL | STATIC | ../../config/redis.config
+  L8 | REL | STATIC | ../../utils/logger
+  L9 | REL | STATIC | ./charts/compute-charts-from-balls
+  L14 | REL | STATIC | ./charts/match-charts.types
+  L20 | REL | STATIC | ./parsers/c50-ball.parser
+  L21 | REL | STATIC | ./parsers/c6-manhattan.parser
+EXPORTS (2): line | kind | name
+  L64 | function | appendBallAndDeriveCharts
+  L122 | function | persistManhattanWormFromC6
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | decodeJsonArray | Local | - | 23-31 | 9 | sync | -
+  FUNCTION | ballLabel | Local | - | 33-41 | 9 | sync | -
+  FUNCTION | toBallByBallEntry | Local | - | 43-56 | 14 | sync | -
+  FUNCTION | appendBallAndDeriveCharts | Public | - | 64-116 | 53 | async | -
+  FUNCTION | persistManhattanWormFromC6 | Public | - | 122-185 | 64 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: persistManhattanWormFromC6 (L122-185, 64 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (3 hits):
+    L7 | import { redisClient } from '../../config/redis.config';
+    L73 | const transactionClient = redisClient.duplicate({ lazyConnect: true });
+    L131 | const transactionClient = redisClient.duplicate({ lazyConnect: true });
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L20 | import type { ParsedBallEvent } from './parsers/c50-ball.parser';
+    L101 | 'Persisted C50-derived charts'
+  [JSON_PARSE_SITES] (1 hits):
+    L26 | const parsed = JSON.parse(raw) as T[];
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/charts/compute-charts-from-balls.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 77
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./match-charts.types
+EXPORTS (4): line | kind | name
+  L13 | function | computeChartsFromBalls
+  L49 | function | extractLatestPoints
+  L58 | function | mergeInningsSeries
+  L70 | function | bowlerByOverMap
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | computeChartsFromBalls | Public | - | 13-47 | 35 | sync | -
+  FUNCTION | extractLatestPoints | Public | - | 49-55 | 7 | sync | -
+  FUNCTION | mergeInningsSeries | Public | - | 58-67 | 10 | sync | -
+  FUNCTION | bowlerByOverMap | Public | - | 70-76 | 7 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 23, 25
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/charts/match-charts.types.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 60
+IMPORTS: relative=0 | package=0
+EXPORTS (9): line | kind | name
+  L3 | type | OverBall
+  L11 | type | OverManhattan
+  L18 | type | WormPoint
+  L25 | type | BallByBallEntry
+  L32 | type | ManhattanEntry
+  L37 | type | WormEntry
+  L42 | type | MatchCharts
+  L49 | type | LatestChartPoints
+  L55 | type | C6ParseResult
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OverBall | Public | - | 3-9 | 7 | - | -
+  INTERFACE | OverManhattan | Public | - | 11-16 | 6 | - | -
+  INTERFACE | WormPoint | Public | - | 18-23 | 6 | - | -
+  INTERFACE | BallByBallEntry | Public | - | 25-30 | 6 | - | -
+  INTERFACE | ManhattanEntry | Public | - | 32-35 | 4 | - | -
+  INTERFACE | WormEntry | Public | - | 37-40 | 4 | - | -
+  INTERFACE | MatchCharts | Public | - | 42-46 | 5 | - | -
+  INTERFACE | LatestChartPoints | Public | - | 49-53 | 5 | - | -
+  INTERFACE | C6ParseResult | Public | - | 55-59 | 5 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/commentary-persist.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 152
+IMPORTS: relative=6 | package=0
+  L1 | REL | STATIC | ../../cache/match-feature.cache
+  L2 | REL | STATIC | ../../cache/match-feature.keys
+  L7 | REL | STATIC | ../../config/redis.config
+  L8 | REL | STATIC | ../../utils/logger
+  L9 | REL | STATIC | ./parsers/c3-c4-commentary.parser
+  L10 | REL | STATIC | ./parsers/c3-c4-commentary.parser
+EXPORTS (2): line | kind | name
+  L101 | function | persistC3Commentary
+  L136 | function | persistC4Roundup
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | CommentaryPersistResult | Local | - | 78-82 | 5 | - | -
+  FUNCTION | parsePersistResult | Local | - | 84-96 | 13 | sync | -
+  FUNCTION | persistC3Commentary | Public | - | 101-131 | 31 | async | -
+  FUNCTION | persistC4Roundup | Public | - | 136-151 | 16 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (2 hits):
+    L7 | import { redisClient } from '../../config/redis.config';
+    L113 | const rawResult = await redisClient.eval(
+  [JSON_PARSE_SITES] (2 hits):
+    L92 | const merged = JSON.parse(result[0]) as OptaCommentaryMessage[];
+    L93 | const latest = result[1] ? (JSON.parse(result[1]) as OptaCommentaryMessage) : null;
+  [PAYLOAD_BRANCH] (1 hits):
+    L88 | if (!Array.isArray(result) || typeof result[0] !== 'string' || typeof result[1] !== 'string') {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/cricket.adapter.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 80
+IMPORTS: relative=6 | package=0
+  L1 | REL | STATIC | ../../adapters/base.adapter
+  L2 | REL | STATIC | ../../archive/s3-archiver.service
+  L3 | REL | STATIC | ../../stream/redis-stream.publisher
+  L4 | REL | STATIC | ../../utils/logger
+  L5 | REL | STATIC | ./feeds/cricket-feed.router
+  L6 | REL | STATIC | ./feeds/feed.types
+EXPORTS (2): line | kind | name
+  L11 | class | CricketSportAdapter
+  L79 | const | cricketAdapter
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | CricketSportAdapter | Public | implements BaseSportAdapter | 11-77 | 67 | - | -
+  METHOD | CricketSportAdapter.processFeed | Public | - | 20-76 | 57 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L54 | new Promise<string>((resolve) => setTimeout(() => resolve(archivedPath), ARCHIVE_WAIT_MS))
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L25 | logger.info({ feedName, matchId }, 'Processing OPTA/SDAPI cricket feed');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/feeds/cricket-feed.router.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 76
+IMPORTS: relative=5 | package=0
+  L1 | REL | STATIC | ./feature.handlers
+  L8 | REL | STATIC | ./feed.types
+  L9 | REL | STATIC | ./feed.types
+  L10 | REL | STATIC | ./score.handlers
+  L11 | REL | STATIC | ./summary.handlers
+EXPORTS (1): line | kind | name
+  L73 | function | resolveCricketFeedRoute
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | resolveCricketFeedRoute | Public | - | 73-75 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (10 hits):
+    L19 | feedCode: 'MA2',
+    L20 | matches: (ctx) => hasFeedCode(ctx.feedName, 'ma2') || hasJsonKeys(ctx, 'matchInfo', 'liveData'),
+    L24 | feedCode: 'MA1',
+    L25 | matches: (ctx) => hasFeedCode(ctx.feedName, 'ma1') || hasJsonKeys(ctx, 'match'),
+    L29 | feedCode: 'C50',
+    L30 | matches: (ctx) => hasFeedCode(ctx.feedName, 'c50') || ctx.rawText.includes('BallSummary'),
+    L34 | feedCode: 'C14',
+    L36 | hasFeedCode(ctx.feedName, 'c14') || ctx.rawText.includes('CricketMatchSummary'),
+    L66 | feedCode: 'C40',
+    L67 | matches: (ctx) => hasFeedCode(ctx.feedName, 'c40') || ctx.rawText.includes('TeamSquads'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/feeds/feature.handlers.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 68
+IMPORTS: relative=5 | package=0
+  L1 | REL | STATIC | ../charts-persist.service
+  L2 | REL | STATIC | ../commentary-persist.service
+  L3 | REL | STATIC | ../lineup-cache.service
+  L4 | REL | STATIC | ../wagon-wheel-persist.service
+  L5 | REL | STATIC | ./feed.types
+EXPORTS (5): line | kind | name
+  L10 | function | handleC3Commentary
+  L22 | function | handleC4Roundup
+  L36 | function | handleC6Manhattan
+  L53 | function | handleC7WagonWheel
+  L64 | function | handleC40Squads
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | handleC3Commentary | Public | - | 10-17 | 8 | async | -
+  FUNCTION | handleC4Roundup | Public | - | 22-31 | 10 | async | -
+  FUNCTION | handleC6Manhattan | Public | - | 36-48 | 13 | async | -
+  FUNCTION | handleC7WagonWheel | Public | - | 53-59 | 7 | async | -
+  FUNCTION | handleC40Squads | Public | - | 64-67 | 4 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L66 | return { description: 'Team squads updated (squad fallback cached if XI missing)' };
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/feeds/feed.types.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 67
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../../../adapters/base.adapter
+EXPORTS (8): line | kind | name
+  L7 | type | CricketFeedContext
+  L18 | type | CricketFeedResult
+  L26 | type | CricketFeedHandler
+  L28 | type | CricketFeedRoute
+  L38 | function | hasFeedCode
+  L42 | function | createFeedContext
+  L58 | function | hasJsonKeys
+  L64 | function | toTeamSlug
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | CricketFeedContext | Public | - | 7-15 | 9 | - | -
+  INTERFACE | CricketFeedResult | Public | - | 18-24 | 7 | - | -
+  TYPE | CricketFeedHandler | Public | - | 26-26 | 1 | - | -
+  INTERFACE | CricketFeedRoute | Public | - | 28-33 | 6 | - | -
+  FUNCTION | hasFeedCode | Public | - | 38-40 | 3 | sync | -
+  FUNCTION | createFeedContext | Public | - | 42-56 | 15 | sync | -
+  FUNCTION | hasJsonKeys | Public | - | 58-62 | 5 | sync | -
+  FUNCTION | toTeamSlug | Public | - | 64-66 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [JSON_PARSE_SITES] (1 hits):
+    L54 | typeof rawPayload === 'object' ? rawPayload : (JSON.parse(rawText) as Record<string, unknown>)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/feeds/score.handlers.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 201
+IMPORTS: relative=17 | package=0
+  L1 | REL | STATIC | ../../../adapters/base.adapter
+  L2 | REL | STATIC | ../../../cache/match-feature.keys
+  L3 | REL | STATIC | ../../../cache/schedule-denormalize.service
+  L7 | REL | STATIC | ../../../config/env.config
+  L8 | REL | STATIC | ../../../config/redis.config
+  L9 | REL | STATIC | ../../../delivery/delivery-store.service
+  L10 | REL | STATIC | ../../../utils/logger
+  L11 | REL | STATIC | ../charts-persist.service
+  L12 | REL | STATIC | ../lineup-cache.service
+  L13 | REL | STATIC | ../parsers/c14-scorecard.parser
+  L14 | REL | STATIC | ../parsers/c50-ball.parser
+  L15 | REL | STATIC | ../parsers/ma1-fixtures.parser
+  L16 | REL | STATIC | ../parsers/ma2-scorecard.parser
+  L17 | REL | STATIC | ../ml-timeline.publish
+  L18 | REL | STATIC | ../win-probability.service
+  L19 | REL | STATIC | ./feed.types
+  L20 | REL | STATIC | ./feed.types
+EXPORTS (4): line | kind | name
+  L26 | function | handleMA2Scorecard
+  L62 | function | handleMA1Fixtures
+  L70 | function | handleC50Ball
+  L155 | function | handleC14Scorecard
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | handleMA2Scorecard | Public | - | 26-57 | 32 | async | -
+  FUNCTION | handleMA1Fixtures | Public | - | 62-65 | 4 | async | -
+  FUNCTION | handleC50Ball | Public | - | 70-150 | 81 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | handleC14Scorecard | Public | - | 155-200 | 46 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: handleC50Ball (L70-150, 81 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (2 hits):
+    L8 | import { redisClient } from '../../../config/redis.config';
+    L37 | await redisClient.set(
+  [VENDOR_OPTA_SDAPI] (8 hits):
+    L13 | import { parseC14ScorecardFeed } from '../parsers/c14-scorecard.parser';
+    L14 | import { parseC50BallXml } from '../parsers/c50-ball.parser';
+    L15 | import { parseMA1FixturesJson } from '../parsers/ma1-fixtures.parser';
+    L16 | import { parseMA2ScorecardJson } from '../parsers/ma2-scorecard.parser';
+    L29 | return { description: `SDAPI MA2 feed processed for Match ID: ${ctx.matchId}` };
+    L46 | description: `SDAPI MA2 Scorecard update for Match ID: ${ctx.matchId}`,
+    L64 | return { description: `SDAPI MA1 Fixtures updated (${fixtures.length} matches)` };
+    L114 | 'C50 chart persist failed; continuing with ball event'
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/feeds/summary.handlers.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 84
+IMPORTS: relative=9 | package=0
+  L1 | REL | STATIC | ../../../utils/logger
+  L2 | REL | STATIC | ../parsers/c1-fixtures.parser
+  L3 | REL | STATIC | ../parsers/c2-innings.parser
+  L4 | REL | STATIC | ../parsers/c5-stats.parser
+  L5 | REL | STATIC | ../parsers/c9-results.parser
+  L6 | REL | STATIC | ../parsers/c11-standings.parser
+  L7 | REL | STATIC | ../parsers/c30-timeline.parser
+  L8 | REL | STATIC | ./feed.types
+  L9 | REL | STATIC | ./feed.types
+EXPORTS (1): line | kind | name
+  L82 | const | SUMMARY_FEED_ROUTES
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | SummaryFeedSpec | Local | - | 11-17 | 7 | - | -
+  FUNCTION | toSummaryRoute | Local | - | 60-80 | 21 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L7 | import { parseC30Timeline } from '../parsers/c30-timeline.parser';
+    L54 | feedCode: 'C30',
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/impact-metrics.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 288
+IMPORTS: relative=5 | package=1
+  L1 | REL | STATIC | ../../adapters/base.adapter
+  L2 | REL | STATIC | ../../config/redis.config
+  L3 | REL | STATIC | ../../stream/redis-stream.publisher
+  L4 | REL | STATIC | ../../utils/logger
+  L5 | PKG | STATIC | ioredis
+  L6 | REL | STATIC | ../../config/env.config
+EXPORTS (6): line | kind | name
+  L8 | type | AdvancedMetricsEvent
+  L36 | type | PlayerImpactScore
+  L50 | function | matchImpactKey
+  L54 | function | matchImpactRegistryKey
+  L58 | class | ImpactMetricsService
+  L287 | const | impactMetricsService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | AdvancedMetricsEvent | Public | - | 8-34 | 27 | - | -
+  INTERFACE | PlayerImpactScore | Public | - | 36-48 | 13 | - | -
+  FUNCTION | matchImpactKey | Public | - | 50-52 | 3 | sync | -
+  FUNCTION | matchImpactRegistryKey | Public | - | 54-56 | 3 | sync | -
+  CLASS | ImpactMetricsService | Public | - | 58-285 | 228 | - | -
+  METHOD | ImpactMetricsService.accumulateMetrics | Public | - | 61-158 | 98 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | ImpactMetricsService.getMatchImpactMetrics | Public | - | 160-243 | 84 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | ImpactMetricsService.startListening | Public | - | 245-274 | 30 | async | -
+  METHOD | ImpactMetricsService.stop | Public | - | 276-284 | 9 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: ImpactMetricsService.accumulateMetrics (L61-158, 98 LOC)
+  FAT_FUNCTION_CANDIDATE: ImpactMetricsService.getMatchImpactMetrics (L160-243, 84 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (7 hits):
+    L2 | import { redisClient } from '../../config/redis.config';
+    L5 | import Redis from 'ioredis';
+    L92 | const batterCurrentScoreStr = await redisClient.hget(batterKey, 'arenaImpactScore');
+    L100 | const p = redisClient.pipeline();
+    L162 | const keys = await redisClient.smembers(matchImpactRegistryKey(matchId));
+    L167 | const pipeline = redisClient.pipeline();
+    L248 | this.#subscriber = new Redis(env.REDIS_URL, {
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L253 | await this.#subscriber.psubscribe('arena:opta:advanced_metrics:*');
+    L273 | logger.info('ImpactMetricsService listening on arena:opta:advanced_metrics:*');
+  [JSON_PARSE_SITES] (1 hits):
+    L258 | const payload = JSON.parse(message) as AdvancedMetricsEvent;
+  [PAYLOAD_BRANCH] (5 hits):
+    L134 | batterImpactScore: event.batterImpactScore ?? batterMetric?.arenaImpactScore ?? 0,
+    L135 | bowlerImpactScore: event.bowlerImpactScore ?? bowlerMetric?.arenaImpactScore ?? 0,
+    L174 | if (!tuple || tuple[0] || !tuple[1]) continue;
+    L180 | if (!role || !playerId || (role !== 'batter' && role !== 'bowler')) continue;
+    L259 | if (!payload.matchId || !payload.batterId || !payload.bowlerId) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/lineup-cache.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 74
+IMPORTS: relative=7 | package=0
+  L1 | REL | STATIC | ../../cache/match-feature.cache
+  L2 | REL | STATIC | ../../types/match-lineup
+  L3 | REL | STATIC | ../../utils/logger
+  L4 | REL | STATIC | ./lineup.transformer
+  L5 | REL | STATIC | ./parsers/c40-squads.parser
+  L6 | REL | STATIC | ./parsers/c14-lineups.parser
+  L7 | REL | STATIC | ./player-baselines.service
+EXPORTS (2): line | kind | name
+  L12 | function | buildAndCacheC14Lineups
+  L29 | function | cacheC40SquadFallback
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | buildAndCacheC14Lineups | Public | - | 12-23 | 12 | async | -
+  FUNCTION | cacheC40SquadFallback | Public | - | 29-73 | 45 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (5 hits):
+    L5 | import { parseC40Squads } from './parsers/c40-squads.parser';
+    L6 | import { parseC14Lineups } from './parsers/c14-lineups.parser';
+    L21 | 'Cached C14 Playing XI lineups'
+    L69 | logger.info({ matchId, players: squads.length }, 'Cached C40 squad fallback lineups');
+    L71 | logger.debug({ matchId }, 'Skipped C40 squad fallback; Playing XI already present');
+  [PAYLOAD_BRANCH] (2 hits):
+    L69 | logger.info({ matchId, players: squads.length }, 'Cached C40 squad fallback lineups');
+    L71 | logger.debug({ matchId }, 'Skipped C40 squad fallback; Playing XI already present');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/lineup.transformer.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 40
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../../types/match-lineup
+EXPORTS (1): line | kind | name
+  L6 | function | transformOptaLineupToSportradar
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | transformOptaLineupToSportradar | Public | - | 6-39 | 34 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/ml-timeline.publish.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 59
+IMPORTS: relative=4 | package=0
+  L1 | REL | STATIC | ../../config/redis.config
+  L2 | REL | STATIC | ../../utils/logger
+  L3 | REL | STATIC | ./bowling-ml-maps
+  L4 | REL | STATIC | ./parsers/c50-ball.parser
+EXPORTS (2): line | kind | name
+  L10 | function | buildMlTimelineEvent
+  L37 | function | publishMlTimeline
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | buildMlTimelineEvent | Public | - | 10-32 | 23 | sync | -
+  FUNCTION | publishMlTimeline | Public | - | 37-58 | 22 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (2 hits):
+    L1 | import { redisClient } from '../../config/redis.config';
+    L44 | void redisClient
+  [VENDOR_OPTA_SDAPI] (4 hits):
+    L4 | import type { ParsedBallEvent } from './parsers/c50-ball.parser';
+    L41 | const channel = `opta:timeline:${gameId}`;
+    L49 | 'Published opta:timeline for ML worker'
+    L55 | 'Failed to publish opta:timeline for ML worker'
+  [PAYLOAD_BRANCH] (1 hits):
+    L39 | if (!gameId || !ball.batterId || !ball.bowlerId) return;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/opta-code-maps.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 101
+IMPORTS: relative=0 | package=0
+EXPORTS (4): line | kind | name
+  L1 | type | OptaStatusString
+  L23 | const | DISMISSAL_MAP
+  L44 | const | WIN_TYPE_MAP
+  L52 | function | mapOptaStatus
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | OptaStatusString | Public | - | 1-21 | 21 | - | -
+  FUNCTION | mapOptaStatus | Public | - | 52-100 | 49 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/opta-xml.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 19
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | fast-xml-parser
+EXPORTS (1): line | kind | name
+  L6 | function | parseOptaXml
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | parseOptaXml | Public | - | 6-18 | 13 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c1-fixtures.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 36
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+EXPORTS (2): line | kind | name
+  L3 | type | OptaFixture
+  L17 | function | parseC1Fixtures
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaFixture | Public | - | 3-15 | 13 | - | -
+  FUNCTION | parseC1Fixtures | Public | - | 17-35 | 19 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 18
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (7 hits):
+    L19 | const fixturesRaw = raw.CricketFixtures?.Fixture || raw.Fixtures?.Fixture || [];
+    L23 | fixtureId: String(f.fixture_id || f.id || ''),
+    L24 | tournamentId: String(f.comp_id || f.tournament_id || ''),
+    L25 | tournamentName: String(f.comp_name || f.tournament_name || 'Tournament'),
+    L27 | homeTeamName: String(f.home_team_name || f.home_team || 'Home Team'),
+    L29 | awayTeamName: String(f.away_team_name || f.away_team || 'Away Team'),
+    L32 | startTimeUtc: String(f.start_date_utc || f.start_time || new Date().toISOString()),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c11-standings.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 32
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+EXPORTS (2): line | kind | name
+  L3 | type | OptaTeamStanding
+  L15 | function | parseC11Standings
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaTeamStanding | Public | - | 3-13 | 11 | - | -
+  FUNCTION | parseC11Standings | Public | - | 15-31 | 17 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 16
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (9 hits):
+    L17 | const standingsRaw = raw.TournamentStandings?.Team || raw.Standings?.Team || [];
+    L22 | teamId: String(t.team_id || t.id || ''),
+    L23 | teamName: String(t.team_name || t.name || 'Team'),
+    L24 | matchesPlayed: Number(t.played || t.p || 0),
+    L25 | matchesWon: Number(t.won || t.w || 0),
+    L26 | matchesLost: Number(t.lost || t.l || 0),
+    L27 | matchesTied: Number(t.tied || t.t || 0),
+    L28 | points: Number(t.points || t.pts || 0),
+    L29 | netRunRate: Number(t.nrr || t.net_run_rate || 0)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c14-lineups.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 94
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+  L2 | REL | STATIC | ../../../types/match-lineup
+EXPORTS (3): line | kind | name
+  L4 | type | PlayerTypeMap
+  L9 | function | parseC14Lineups
+  L78 | function | extractPlayerIdsFromC14
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | PlayerTypeMap | Public | - | 4-4 | 1 | - | -
+  FUNCTION | parseC14Lineups | Public | - | 9-76 | 68 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | extractPlayerIdsFromC14 | Public | - | 78-93 | 16 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseC14Lineups (L9-76, 68 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 10, 79
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c14-scorecard.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 167
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+  L2 | REL | STATIC | ../opta-code-maps
+EXPORTS (7): line | kind | name
+  L4 | type | BattingRow
+  L17 | type | BowlingRow
+  L33 | type | WicketFall
+  L41 | type | DidNotBatPlayer
+  L47 | type | ScorecardInnings
+  L57 | type | OptaC14Scorecard
+  L71 | function | parseC14ScorecardFeed
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | BattingRow | Public | - | 4-15 | 12 | - | -
+  INTERFACE | BowlingRow | Public | - | 17-31 | 15 | - | -
+  INTERFACE | WicketFall | Public | - | 33-39 | 7 | - | -
+  INTERFACE | DidNotBatPlayer | Public | - | 41-45 | 5 | - | -
+  INTERFACE | ScorecardInnings | Public | - | 47-55 | 9 | - | -
+  INTERFACE | OptaC14Scorecard | Public | - | 57-69 | 13 | - | -
+  FUNCTION | parseC14ScorecardFeed | Public | - | 71-166 | 96 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseC14ScorecardFeed (L71-166, 96 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L82-151 | 70 | sync | (raw.CricketMatchSummary?.Innings ?? []).map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (4): 72, 82, 113, 129
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+    L2 | import { DISMISSAL_MAP, mapOptaStatus } from '../opta-code-maps';
+  [PAYLOAD_BRANCH] (2 hits):
+    L88 | const isNotOut = disId === 0 || disId === 9 || disId === 16 || disId === 17;
+    L89 | const isDnb = disId === 0 && Number(b.balls_faced || 0) === 0 && Number(b.runs_scored || 0) === 0;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c2-innings.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 30
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+EXPORTS (2): line | kind | name
+  L3 | type | OptaInningsSummary
+  L14 | function | parseC2Innings
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaInningsSummary | Public | - | 3-12 | 10 | - | -
+  FUNCTION | parseC2Innings | Public | - | 14-29 | 16 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 15
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (4 hits):
+    L16 | const inningsRaw = raw.InningsSummary?.Innings || raw.Innings || [];
+    L20 | matchId: String(inn.game_id || inn.match_id || ''),
+    L21 | inningsNumber: Number(inn.id || inn.innings_number || 1),
+    L24 | totalRuns: Number(inn.runs || inn.total_runs || 0),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c3-c4-commentary.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 48
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | node:crypto
+  L2 | REL | STATIC | ../opta-xml.parser
+EXPORTS (2): line | kind | name
+  L4 | type | OptaCommentaryMessage
+  L32 | function | parseC3C4Commentary
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaCommentaryMessage | Public | - | 4-13 | 10 | - | -
+  FUNCTION | createStableCommentaryId | Local | - | 15-30 | 16 | sync | -
+  FUNCTION | parseC3C4Commentary | Public | - | 32-47 | 16 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 33
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L2 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (4 hits):
+    L34 | const commsRaw = raw.CricketCommentary?.Commentary || raw.Commentary || [];
+    L38 | commentaryId: String(c.id || c.commentary_id || createStableCommentaryId(c)),
+    L39 | matchId: String(c.game_id || c.match_id || ''),
+    L43 | commentaryText: String(c.text || c.commentary || ''),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c30-timeline.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 24
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+EXPORTS (2): line | kind | name
+  L3 | type | OptaTimelineEvent
+  L11 | function | parseC30Timeline
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaTimelineEvent | Public | - | 3-9 | 7 | - | -
+  FUNCTION | parseC30Timeline | Public | - | 11-23 | 13 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 12
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (3 hits):
+    L13 | const eventsRaw = raw.MatchTimeline?.Event || raw.Events?.Event || [];
+    L18 | matchId: String(e.game_id || e.match_id || ''),
+    L20 | description: String(e.description || e.text || ''),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c40-squads.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 45
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+EXPORTS (2): line | kind | name
+  L3 | type | OptaSquadPlayer
+  L12 | function | parseC40Squads
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaSquadPlayer | Public | - | 3-10 | 8 | - | -
+  FUNCTION | parseC40Squads | Public | - | 12-44 | 33 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 13
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (7 hits):
+    L14 | const root = raw.PlayerSquads || raw.TeamSquads || raw.Squads || {};
+    L20 | const teamsRaw = grouping?.Team ?? root.Team ?? [];
+    L31 | playerId: String(player.player_id || player.id || ''),
+    L32 | playerName: String(player.player_name || player.name || 'Player'),
+    L33 | teamId: String(player.team_id || team.id || team.team_id || ''),
+    L34 | teamName: String(team.team_name || team.name || player.team_name || ''),
+    L35 | role: String(player.specialist || player.position || player.role || 'Player'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c5-stats.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 36
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+EXPORTS (2): line | kind | name
+  L3 | type | OptaPlayerStatsSummary
+  L17 | function | parseC5Stats
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaPlayerStatsSummary | Public | - | 3-15 | 13 | - | -
+  FUNCTION | parseC5Stats | Public | - | 17-35 | 19 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 18
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (5 hits):
+    L19 | const statsRaw = raw.MatchStats?.PlayerStats || raw.PlayerStats || [];
+    L23 | playerId: String(p.player_id || p.id || ''),
+    L24 | playerName: String(p.player_name || p.name || 'Player'),
+    L25 | runsScored: Number(p.runs || p.runs_scored || 0),
+    L26 | ballsFaced: Number(p.balls || p.balls_faced || 0),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c50-ball.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 92
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+EXPORTS (2): line | kind | name
+  L3 | type | ParsedBallEvent
+  L31 | function | parseC50BallXml
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | ParsedBallEvent | Public | - | 3-29 | 27 | - | -
+  FUNCTION | parseC50BallXml | Public | - | 31-91 | 61 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseC50BallXml (L31-91, 61 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 32
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (3 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+    L36 | throw new Error('C50 BallDetail missing from payload');
+    L44 | `C50 BallDetail missing required ids (game_id=${gameId || '∅'}, batter_id=${batterId || '∅'}, bowler
+  [PAYLOAD_BRANCH] (4 hits):
+    L42 | if (!gameId || !batterId || !bowlerId) {
+    L44 | `C50 BallDetail missing required ids (game_id=${gameId || '∅'}, batter_id=${batterId || '∅'}, bowler
+    L52 | const teamRuns = Number(detail.team_runs || batterRuns || 0);
+    L57 | : Number.parseFloat(String(displayRaw || detail.over_ball_number || 0)) || 0;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c6-manhattan.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 116
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+  L2 | REL | STATIC | ../charts/match-charts.types
+EXPORTS (1): line | kind | name
+  L17 | function | parseC6Manhattan
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | CumulativeOver | Local | - | 4-8 | 5 | - | -
+  FUNCTION | parseC6Manhattan | Public | - | 17-56 | 40 | sync | -
+  FUNCTION | extractInningsOvers | Local | - | 58-115 | 58 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 18, 58
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 98, 98
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (5 hits):
+    L62 | const mantten = raw.ManttenFeed || raw.ManhattanFeed || raw.ManhattanChart;
+    L63 | let inningsNode = mantten?.Innings || raw.Innings || null;
+    L88 | overNo: Number(o.over_no ?? o.over_number ?? o.number ?? 0),
+    L90 | runs: Number(o.runs ?? o.total_runs ?? 0),
+    L91 | wickets: Number(o.wickets ?? o.total_wickets ?? 0)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c9-results.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 27
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+EXPORTS (2): line | kind | name
+  L3 | type | OptaMatchResultSummary
+  L13 | function | parseC9Results
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaMatchResultSummary | Public | - | 3-11 | 9 | - | -
+  FUNCTION | parseC9Results | Public | - | 13-26 | 14 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 14
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (4 hits):
+    L15 | const d = raw.MatchResult || raw.Result || raw;
+    L18 | matchId: String(d.game_id || d.match_id || ''),
+    L20 | winnerTeamName: String(d.winner_team_name || d.winner || 'Winner'),
+    L21 | winMargin: String(d.win_margin || d.margin || 'won'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/ma1-fixtures.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 188
+IMPORTS: relative=0 | package=0
+EXPORTS (3): line | kind | name
+  L1 | type | OptaScheduleMatchItem
+  L77 | function | parseMA1ToScheduleMatches
+  L187 | const | parseMA1FixturesJson
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaScheduleMatchItem | Public | - | 1-18 | 18 | - | -
+  FUNCTION | resolveGameTypeId | Local | - | 58-70 | 13 | sync | -
+  FUNCTION | mapGameTypeLabel | Local | - | 72-75 | 4 | sync | -
+  FUNCTION | parseMA1ToScheduleMatches | Public | - | 77-185 | 109 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseMA1ToScheduleMatches (L77-185, 109 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L86-184 | 99 | sync | matches.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (7): 58, 77, 86, 92, 93, 115, 133
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (15 hits):
+    L92 | const homeTeam = contestants.find((c: any) => c.position === 'home') || contestants[0] || {};
+    L93 | const awayTeam = contestants.find((c: any) => c.position === 'away') || contestants[1] || {};
+    L95 | const statusId = String(matchDetails.statusId ?? matchInfo.matchStatus ?? '').trim();
+    L106 | const resultText = String(matchDetails.result || matchDetails.matchResult || '').toLowerCase();
+    L117 | const runs = inn.total?.runsScored ?? inn.total?.runs ?? inn.runs ?? 0;
+    L118 | const wickets = inn.total?.wickets ?? inn.wickets ?? 0;
+    L119 | const overs = inn.total?.overs ?? inn.overs ?? 0;
+    L140 | const winMarginText = matchDetails.result || matchDetails.matchResult || (matchDetails.winMargin ? `
+    L145 | winnerTeamName: winnerTeam?.name || winnerTeam?.shortName || undefined,
+    L151 | let startTimeUtc = matchInfo.date || matchInfo.startDate || new Date().toISOString();
+    L161 | matchId: matchInfo.id || m.id || `m_${Date.now()}`,
+    L165 | id: matchInfo.tournament?.id || matchInfo.tournamentCalendar?.id || 't1',
+    L166 | name: matchInfo.tournamentCalendar?.name || matchInfo.tournament?.name || matchInfo.competition?.nam
+    L171 | name: homeTeam.name || homeTeam.shortName || 'Home Team',
+    L176 | name: awayTeam.name || awayTeam.shortName || 'Away Team',
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/ma2-scorecard.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 232
+IMPORTS: relative=0 | package=0
+EXPORTS (6): line | kind | name
+  L1 | type | DetailedScorecardBattingRow
+  L16 | type | DetailedScorecardBowlingRow
+  L28 | type | DetailedScorecardInnings
+  L49 | type | OptaDetailedMatchScorecard
+  L78 | function | parseMA2ToDetailedScorecard
+  L231 | const | parseMA2ScorecardJson
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | DetailedScorecardBattingRow | Public | - | 1-14 | 14 | - | -
+  INTERFACE | DetailedScorecardBowlingRow | Public | - | 16-26 | 11 | - | -
+  INTERFACE | DetailedScorecardInnings | Public | - | 28-47 | 20 | - | -
+  INTERFACE | OptaDetailedMatchScorecard | Public | - | 49-76 | 28 | - | -
+  FUNCTION | parseMA2ToDetailedScorecard | Public | - | 78-218 | 141 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | mapStatus | Local | - | 220-229 | 10 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseMA2ToDetailedScorecard (L78-218, 141 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L102-199 | 98 | sync | rawInnings.map(...)
+  L106-137 | 32 | sync | (inn.batters?.batter || []).map(...)
+  L139-174 | 36 | sync | (inn.bowlers?.bowler || []).map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (6): 78, 94, 95, 102, 106, 139
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (7 hits):
+    L79 | if (!sdapiMa2Response || !sdapiMa2Response.matchInfo || !sdapiMa2Response.liveData) return null;
+    L89 | playerMap.set(String(player.id), player.matchName || player.lastName || player.firstName || 'Player'
+    L94 | const getTeamName = (teamId: string) => contestants.find((c: any) => c.id === teamId || c.opId === t
+    L95 | const getTeamCode = (teamId: string) => contestants.find((c: any) => c.id === teamId || c.opId === t
+    L140 | const totalBalls = parseInt(b.totalBallsBowled) || ((parseInt(b.oversBowled) || 0) * 6 + (parseInt(b
+    L185 | runs: parseInt(totalObj.runsScored || totalObj.runs) || 0,
+    L212 | margin: matchDetails.result || matchDetails.matchResult || null,
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/pe6-performers.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 157
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L1 | type | OptaPerformerItem
+  L34 | function | parsePE6ToPerformers
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaPerformerItem | Public | - | 1-26 | 26 | - | -
+  FUNCTION | toNum | Local | - | 28-32 | 5 | sync | -
+  FUNCTION | parsePE6ToPerformers | Public | - | 34-156 | 123 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parsePE6ToPerformers (L34-156, 123 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 28, 34
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [UI_PRESENTATION_LEAK] (4 hits):
+    L107 | value = `${wkts} Wkts`;
+    L109 | value = `${sixes} Sixes`;
+    L111 | value = `${fours} Fours`;
+    L117 | value = `${runs} Runs`;
+  [PAYLOAD_BRANCH] (5 hits):
+    L78 | const pId = String(p.opId || p.id || `${p.playerKnownName || 'p'}_${idx}`);
+    L84 | const teamName = String(p.teamName || p.team?.name || 'Team');
+    L92 | const sixes = toNum(p.sixesScored ?? p.sixeScored ?? p.sixes);
+    L102 | const matches = toNum(p.matchesPlayed ?? p.matches ?? (ballsFaced > 0 ? Math.max(1, Math.ceil(ballsF
+    L103 | const imageUrl = String(p.imageUrl || p.image || '');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/tm2-standings.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 98
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L1 | type | OptaStandingItem
+  L17 | function | parseTM2ToStandings
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaStandingItem | Public | - | 1-15 | 15 | - | -
+  FUNCTION | parseTM2ToStandings | Public | - | 17-97 | 81 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseTM2ToStandings (L17-97, 81 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 17
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (16 hits):
+    L22 | const tc = json.tournamentCalendar || json.competition || json;
+    L23 | const tournamentId = String(tc?.opId || tc?.id || '');
+    L36 | const groupName = String(g.name || g.groupName || r.name || 'Points Table');
+    L37 | let rankingsTypes = g.rankingsType || g.rankingType || g;
+    L47 | const teamId = String(item.contestantId || item.teamId || item.id || '');
+    L48 | const teamName = String(item.contestantName || item.teamName || item.name || 'Team');
+    L49 | const abbreviation = String(item.contestantClubName || item.abbreviation || item.code || teamName);
+    L80 | teamId: String(t.team?.id || t.team_id || t.teamId || ''),
+    L81 | teamName: String(t.team?.name || t.team_name || t.teamName || 'Team'),
+    L82 | abbreviation: String(t.team?.abbreviation || t.team?.code || t.abbreviation || t.team?.name || 'Team
+    L84 | played: Number(t.played || t.matchesPlayed || 0),
+    L85 | won: Number(t.won || t.matchesWon || 0),
+    L86 | lost: Number(t.lost || t.matchesLost || 0),
+    L87 | tied: Number(t.tied || t.matchesTied || 0),
+    L88 | noResult: Number(t.noResult || t.matchesNoResult || 0),
+    ... (+1 more)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/player-baselines.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 60
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../../config/supabase.config
+  L2 | REL | STATIC | ../../config/redis.config
+  L3 | REL | STATIC | ../../utils/logger
+EXPORTS (3): line | kind | name
+  L7 | function | baselineKey
+  L15 | function | scheduleBaselineWarm
+  L23 | function | warmPlayerBaselines
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | baselineKey | Public | - | 7-9 | 3 | sync | -
+  FUNCTION | scheduleBaselineWarm | Public | - | 15-21 | 7 | sync | -
+  FUNCTION | warmPlayerBaselines | Public | - | 23-59 | 37 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L1 | import { supabaseAdmin } from '../../config/supabase.config';
+    L26 | const { data, error } = await supabaseAdmin
+  [REDIS_OR_QUEUE] (2 hits):
+    L2 | import { redisClient } from '../../config/redis.config';
+    L51 | const pipeline = redisClient.pipeline();
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/wagon-wheel-persist.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 232
+IMPORTS: relative=5 | package=0
+  L1 | REL | STATIC | ../../cache/match-feature.cache
+  L2 | REL | STATIC | ../../cache/match-feature.keys
+  L3 | REL | STATIC | ../../config/redis.config
+  L4 | REL | STATIC | ../../utils/logger
+  L5 | REL | STATIC | ./opta-xml.parser
+EXPORTS (5): line | kind | name
+  L7 | type | WagonWheelShot
+  L19 | type | WagonWheelBatter
+  L29 | type | WagonWheelInnings
+  L37 | function | parseC7WagonWheelGrouped
+  L202 | function | persistC7WagonWheel
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | WagonWheelShot | Public | - | 7-17 | 11 | - | -
+  INTERFACE | WagonWheelBatter | Public | - | 19-27 | 9 | - | -
+  INTERFACE | WagonWheelInnings | Public | - | 29-32 | 4 | - | -
+  FUNCTION | parseC7WagonWheelGrouped | Public | - | 37-129 | 93 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | mergeWagonWheel | Local | - | 131-184 | 54 | sync | -
+  FUNCTION | decodeExisting | Local | - | 186-193 | 8 | sync | -
+  FUNCTION | persistC7WagonWheel | Public | - | 202-231 | 30 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseC7WagonWheelGrouped (L37-129, 93 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 38
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (2 hits):
+    L3 | import { redisClient } from '../../config/redis.config';
+    L205 | const transactionClient = redisClient.duplicate({ lazyConnect: true });
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L5 | import { parseOptaXml } from './opta-xml.parser';
+  [JSON_PARSE_SITES] (1 hits):
+    L189 | return JSON.parse(raw) as WagonWheelInnings[];
+  [PAYLOAD_BRANCH] (6 hits):
+    L58 | const inningId = Number(innings.id || innings.innings_id || 1);
+    L66 | const shotsRaw = batter.shot ?? batter.Shot ?? [];
+    L78 | magnitude: Number(s.mag || s.magnitude || 0),
+    L97 | const ballsRaw = root.Ball || root.Balls?.Ball || [];
+    L107 | angle: Number(b.field_direction || b.direction || b.angle || 0),
+    L108 | magnitude: Number(b.field_magnitude || b.magnitude || 0),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/win-probability.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 95
+IMPORTS: relative=7 | package=1
+  L1 | PKG | STATIC | node:crypto
+  L2 | REL | STATIC | ../../adapters/base.adapter
+  L3 | REL | STATIC | ../../cache/match-feature.keys
+  L4 | REL | STATIC | ../../config/env.config
+  L5 | REL | STATIC | ../../config/redis.config
+  L6 | REL | STATIC | ../../integrations/sdapi.client
+  L7 | REL | STATIC | ../../stream/redis-stream.publisher
+  L8 | REL | STATIC | ../../utils/logger
+EXPORTS (2): line | kind | name
+  L13 | function | scheduleWinProbabilityRefresh
+  L47 | function | refreshAndPublishWinProbability
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | scheduleWinProbabilityRefresh | Public | - | 13-20 | 8 | sync | -
+  FUNCTION | refreshWinProbabilityIfDue | Local | - | 22-45 | 24 | async | -
+  FUNCTION | refreshAndPublishWinProbability | Public | - | 47-94 | 48 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (4 hits):
+    L5 | import { redisClient } from '../../config/redis.config';
+    L26 | acquired = await redisClient.set(
+    L60 | const previousHash = await redisClient.get(hashKey);
+    L61 | await redisClient
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L6 | import { sdapiClient } from '../../integrations/sdapi.client';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/stream/redis-stream.publisher.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 133
+IMPORTS: relative=7 | package=0
+  L1 | REL | STATIC | ../adapters/base.adapter
+  L2 | REL | STATIC | ../cache/match-feature.cache
+  L3 | REL | STATIC | ../cache/match-feature.keys
+  L4 | REL | STATIC | ../cache/schedule-denormalize.service
+  L5 | REL | STATIC | ../config/env.config
+  L6 | REL | STATIC | ../config/redis.config
+  L7 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L9 | class | RedisStreamPublisher
+  L132 | const | streamPublisher
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | RedisStreamPublisher | Public | - | 9-130 | 122 | - | -
+  METHOD | RedisStreamPublisher.publishLiveEvent | Public | - | 19-67 | 49 | async | -
+  METHOD | RedisStreamPublisher.#cacheLiveScores | Private | - | 69-94 | 26 | async | -
+  METHOD | RedisStreamPublisher.#denormalizeScheduleScores | Private | - | 100-114 | 15 | async | -
+  METHOD | RedisStreamPublisher.#invalidateMatchCache | Private | - | 120-129 | 10 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (4 hits):
+    L6 | import { redisClient } from '../config/redis.config';
+    L23 | const streamMessageId = await redisClient.xadd(
+    L38 | await redisClient.publish(
+    L81 | await redisClient.set(
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/types/match-lineup.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 52
+IMPORTS: relative=0 | package=0
+EXPORTS (4): line | kind | name
+  L1 | type | MatchLineupPlayer
+  L19 | type | MatchLineupTeam
+  L28 | type | MatchLineup
+  L35 | type | MatchLineupsResponse
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | MatchLineupPlayer | Public | - | 1-17 | 17 | - | -
+  INTERFACE | MatchLineupTeam | Public | - | 19-26 | 8 | - | -
+  INTERFACE | MatchLineup | Public | - | 28-33 | 6 | - | -
+  INTERFACE | MatchLineupsResponse | Public | - | 35-51 | 17 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/utils/logger.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 17
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | pino
+  L2 | REL | STATIC | ../config/env.config
+EXPORTS (1): line | kind | name
+  L4 | const | logger
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/validation/opta-webhook.schema.ts | deploy_unit: services/ingestion-service-legacy | unit_type: INGESTION_WEBHOOK | total lines: 53
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (7): line | kind | name
+  L7 | const | optaWebhookHeadersSchema
+  L33 | const | optaWebhookBodySchema
+  L35 | type | OptaWebhookHeaders
+  L37 | function | resolveOptaFeedType
+  L41 | function | resolveOptaGameId
+  L45 | function | resolveOptaCompetitionId
+  L49 | function | isTourLevelFeed
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | OptaWebhookHeaders | Public | - | 35-35 | 1 | - | -
+  FUNCTION | resolveOptaFeedType | Public | - | 37-39 | 3 | sync | -
+  FUNCTION | resolveOptaGameId | Public | - | 41-43 | 3 | sync | -
+  FUNCTION | resolveOptaCompetitionId | Public | - | 45-47 | 3 | sync | -
+  FUNCTION | isTourLevelFeed | Public | - | 49-52 | 4 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (6 hits):
+    L7 | export const optaWebhookHeadersSchema = z
+    L33 | export const optaWebhookBodySchema = z.string().trim().min(1).max(52_428_800);
+    L35 | export type OptaWebhookHeaders = z.infer<typeof optaWebhookHeadersSchema>;
+    L37 | export function resolveOptaFeedType(headers: OptaWebhookHeaders): string {
+    L41 | export function resolveOptaGameId(headers: OptaWebhookHeaders): string {
+    L45 | export function resolveOptaCompetitionId(headers: OptaWebhookHeaders): string {
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L51 | return upper === 'C1' || upper === 'C40';
+  [PAYLOAD_BRANCH] (3 hits):
+    L38 | return (headers['x-meta-feed-type'] || headers['x-meta-feedtype'] || '').trim();
+    L42 | return (headers['x-meta-game-id'] || headers['x-meta-gameid'] || '').trim();
+    L46 | return (headers['x-meta-competition-id'] || headers['x-meta-competitionid'] || '').trim();
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service-legacy/src/workers/webhook-queue.worker.ts | deploy_unit: services/ingestion-service-legacy | unit_type: INGESTION_WEBHOOK | total lines: 194
+IMPORTS: relative=5 | package=0
+  L1 | REL | STATIC | ../middleware/opta-security.middleware
+  L5 | REL | STATIC | ../config/env.config
+  L6 | REL | STATIC | ../config/redis.config
+  L7 | REL | STATIC | ../sports/cricket/cricket.adapter
+  L8 | REL | STATIC | ../utils/logger
+EXPORTS (6): line | kind | name
+  L10 | const | WEBHOOK_QUEUE_KEY
+  L11 | const | WEBHOOK_DLQ_KEY
+  L22 | class | WebhookQueueFullError
+  L29 | type | WebhookQueueJob
+  L50 | class | WebhookQueueWorker
+  L193 | const | webhookQueueWorker
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | WebhookQueueFullError | Public | extends Error | 22-27 | 6 | - | -
+  CONSTRUCTOR | WebhookQueueFullError.constructor | Public | - | 23-26 | 4 | sync | -
+  TYPE | WebhookQueueJob | Public | - | 29-39 | 11 | - | -
+  CLASS | WebhookQueueWorker | Public | - | 50-187 | 138 | - | -
+  METHOD | WebhookQueueWorker.start | Public | - | 54-68 | 15 | sync | -
+  METHOD | WebhookQueueWorker.stop | Public | - | 70-72 | 3 | sync | -
+  METHOD | WebhookQueueWorker.enqueue | Public | - | 74-86 | 13 | async | -
+  METHOD | WebhookQueueWorker.loop | Private | - | 88-110 | 23 | async | -
+  METHOD | WebhookQueueWorker.#processJob | Private | - | 112-147 | 36 | async | -
+  METHOD | WebhookQueueWorker.#deadLetter | Private | - | 149-186 | 38 | async | -
+  FUNCTION | sleep | Local | - | 189-191 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L190 | return new Promise((resolve) => setTimeout(resolve, ms));
+  [WEBHOOKS] (38 hits):
+    L2 | markOptaWebhookProcessedByKey,
+    L3 | releaseOptaWebhookReservationByKey
+    L10 | export const WEBHOOK_QUEUE_KEY = 'arena:ingest:webhook:queue';
+    L11 | export const WEBHOOK_DLQ_KEY = 'arena:ingest:webhook:dlq';
+    L22 | export class WebhookQueueFullError extends Error {
+    L24 | super('Webhook queue is at capacity');
+    L25 | this.name = 'WebhookQueueFullError';
+    L29 | export type WebhookQueueJob = {
+    L50 | export class WebhookQueueWorker {
+    L57 | const concurrency = Math.max(1, env.INGESTION_WEBHOOK_WORKER_CONCURRENCY);
+    L60 | queue: WEBHOOK_QUEUE_KEY,
+    L61 | dlq: WEBHOOK_DLQ_KEY,
+    L62 | maxAttempts: env.INGESTION_WEBHOOK_MAX_ATTEMPTS,
+    L65 | 'Webhook queue worker started'
+    L74 | public async enqueue(job: WebhookQueueJob): Promise<void> {
+    ... (+23 more)
+  [REDIS_OR_QUEUE] (6 hits):
+    L6 | import { redisClient } from '../config/redis.config';
+    L18 | redis.call('LPUSH', KEYS[1], ARGV[2])
+    L75 | const depth = await redisClient.eval(
+    L91 | const result = await redisClient.brpop(WEBHOOK_QUEUE_KEY, 2);
+    L156 | await redisClient.lpush(WEBHOOK_DLQ_KEY, JSON.stringify(entry));
+    L158 | await redisClient.ltrim(WEBHOOK_DLQ_KEY, 0, 999);
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L4 | } from '../middleware/opta-security.middleware';
+    L184 | 'Webhook queue job moved to DLQ; idempotency released for Opta redelivery'
+  [JSON_PARSE_SITES] (1 hits):
+    L97 | job = JSON.parse(raw) as WebhookQueueJob;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

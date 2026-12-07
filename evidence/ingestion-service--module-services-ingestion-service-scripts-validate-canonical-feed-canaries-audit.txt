@@ -1,0 +1,117 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/scripts/validate-canonical-feed-canaries.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts | DORMANT_OR_EXTERNAL_CALLER | 813 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts:L4 (STATIC) -> ../src/services/ingestion/canonical-feed-canary.js (outside scanned batch)
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts:L25 (STATIC) -> ../src/services/opta/opta-ingestion.service.js (outside scanned batch)
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts:L26 (STATIC) -> ../src/services/opta/parsers/c5-parser.js (outside scanned batch)
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts:L27 (STATIC) -> ../src/services/opta/parsers/c30-feed-parser.js (outside scanned batch)
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts:L28 (STATIC) -> ../src/services/opta/parsers/c40-squads-parser.js (outside scanned batch)
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts:L681 (DYNAMIC) -> ../src/services/opta/parsers/c5-parser.js (outside scanned batch)
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts:L683 (DYNAMIC) -> ../src/services/opta/parsers/c30-feed-parser.js (outside scanned batch)
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts:L685 (DYNAMIC) -> ../src/services/opta/parsers/c40-squads-parser.js (outside scanned batch)
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts:L714 (DYNAMIC) -> ../src/services/cache/redis.client.js (outside scanned batch)
+    services/ingestion-service/scripts/validate-canonical-feed-canaries.ts:L720 (DYNAMIC) -> ../src/services/opta/opta-ingestion.service.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/scripts/validate-canonical-feed-canaries.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 813 | FAT_FILE_CANDIDATE
+IMPORTS: relative=10 | package=2
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | node:fs/promises
+  L4 | REL | STATIC | ../src/services/ingestion/canonical-feed-canary.js
+  L25 | REL | STATIC | ../src/services/opta/opta-ingestion.service.js
+  L26 | REL | STATIC | ../src/services/opta/parsers/c5-parser.js
+  L27 | REL | STATIC | ../src/services/opta/parsers/c30-feed-parser.js
+  L28 | REL | STATIC | ../src/services/opta/parsers/c40-squads-parser.js
+  L681 | REL | DYNAMIC | ../src/services/opta/parsers/c5-parser.js
+  L683 | REL | DYNAMIC | ../src/services/opta/parsers/c30-feed-parser.js
+  L685 | REL | DYNAMIC | ../src/services/opta/parsers/c40-squads-parser.js
+  L714 | REL | DYNAMIC | ../src/services/cache/redis.client.js
+  L720 | REL | DYNAMIC | ../src/services/opta/opta-ingestion.service.js
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | FeedType | Local | - | 30-30 | 1 | - | -
+  TYPE | Row | Local | - | 31-31 | 1 | - | -
+  TYPE | CanaryDatabaseTarget | Local | - | 33-36 | 4 | - | -
+  TYPE | CliOptions | Local | - | 38-45 | 8 | - | -
+  FUNCTION | parseArgs | Local | - | 47-95 | 49 | sync | -
+  FUNCTION | assertProviderIds | Local | - | 97-105 | 9 | sync | -
+  FUNCTION | inFilter | Local | - | 107-112 | 6 | sync | -
+  FUNCTION | restRows | Local | - | 128-162 | 35 | async | -
+  FUNCTION | restRowsByProviderIds | Local | - | 164-187 | 24 | async | -
+  FUNCTION | duplicateKeys | Local | - | 189-200 | 12 | sync | -
+  FUNCTION | combineIssues | Local | - | 202-209 | 8 | sync | -
+  FUNCTION | statSnapshot | Local | - | 211-380 | 170 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | squadSnapshot | Local | - | 382-539 | 158 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | snapshotCounts | Local | - | 541-550 | 10 | sync | -
+  FUNCTION | c5SourceScopes | Local | - | 552-578 | 27 | sync | -
+  FUNCTION | c30SourceScopes | Local | - | 580-611 | 32 | sync | -
+  FUNCTION | processFeedAndObserveC40Skip | Local | - | 613-654 | 42 | async | -
+  FUNCTION | main | Local | - | 658-802 | 145 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/ingestion-service/scripts/validate-canonical-feed-canaries.ts (813 LOC)
+  FAT_FUNCTION_CANDIDATE: statSnapshot (L211-380, 170 LOC)
+  FAT_FUNCTION_CANDIDATE: squadSnapshot (L382-539, 158 LOC)
+  FAT_FUNCTION_CANDIDATE: main (L658-802, 145 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (4): 111, 288, 728, 730
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (6 hits):
+    L34 | supabaseUrl: string;
+    L137 | const url = new URL(`${target.supabaseUrl}/rest/v1/${table}`);
+    L661 | const { supabaseUrl } = assertCanonicalFeedCanaryTarget({
+    L663 | supabaseUrl: process.env.SUPABASE_URL ?? "",
+    L675 | const target = { supabaseUrl, serviceRoleKey };
+    L763 | target: { projectRef: STAGING_PROJECT_REF, supabaseUrl },
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L142 | const response = await fetch(url, {
+  [VENDOR_OPTA_SDAPI] (28 hits):
+    L25 | import type { OptaIngestionService } from "../src/services/opta/opta-ingestion.service.js";
+    L26 | import type { C5PlayerStatEntry } from "../src/services/opta/parsers/c5-parser.js";
+    L27 | import type { ParsedC30 } from "../src/services/opta/parsers/c30-feed-parser.js";
+    L28 | import type { ParsedC40 } from "../src/services/opta/parsers/c40-squads-parser.js";
+    L30 | type FeedType = "C5" | "C30" | "C40";
+    L74 | if (feed !== "C5" && feed !== "C30" && feed !== "C40") {
+    L75 | throw new Error("--feed must be C5, C30, or C40");
+    L92 | if (feed === "C40" && !options.seasonId)
+    L93 | throw new Error("--season-id is required for C40");
+    L236 | { provider: "eq.opta" },
+    L246 | { provider: "eq.opta" },
+    L257 | { provider: "eq.opta" },
+    L297 | provider: "eq.opta",
+    L398 | throw new Error("C40 canary exceeds 1,000 parsed teams");
+    L411 | { provider: "eq.opta" },
+    ... (+13 more)
+  [PAYLOAD_BRANCH] (1 hits):
+    L586 | (payload.season_id ?? "") !== (options.seasonId ?? "")
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

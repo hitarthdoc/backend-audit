@@ -1,0 +1,283 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/core-data-service/src/app.ts, services/core-data-service/src/config/env.config.ts, services/core-data-service/src/http/api-error.ts, services/core-data-service/src/http/api-response.ts, services/core-data-service/src/middleware/error-handler.ts, services/core-data-service/src/middleware/internal-gateway-auth.ts, services/core-data-service/src/utils/logger.ts
+Code files scanned (excluding tests): 7
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/core-data-service | API_ROUTER | services/core-data-service/src/app.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/core-data-service/src/app.ts -> services/core-data-service/src/middleware/internal-gateway-auth.ts (L2, STATIC)
+    services/core-data-service/src/app.ts -> services/core-data-service/src/middleware/error-handler.ts (L3, STATIC)
+    services/core-data-service/src/middleware/error-handler.ts -> services/core-data-service/src/http/api-error.ts (L3, STATIC)
+    services/core-data-service/src/middleware/error-handler.ts -> services/core-data-service/src/http/api-response.ts (L4, STATIC)
+    services/core-data-service/src/middleware/error-handler.ts -> services/core-data-service/src/utils/logger.ts (L5, STATIC)
+    services/core-data-service/src/middleware/internal-gateway-auth.ts -> services/core-data-service/src/config/env.config.ts (L3, STATIC)
+    services/core-data-service/src/utils/logger.ts -> services/core-data-service/src/config/env.config.ts (L2, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/core-data-service/src/app.ts | API_ROUTER | 47 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/core-data-service/src/app.ts:L4 (STATIC) -> ./modules/auth/auth.routes (outside scanned batch)
+    services/core-data-service/src/app.ts:L5 (STATIC) -> ./modules/catalog/catalog.routes (outside scanned batch)
+    services/core-data-service/src/app.ts:L6 (STATIC) -> ./modules/catalog/asset-teams.routes (outside scanned batch)
+    services/core-data-service/src/app.ts:L7 (STATIC) -> ./modules/follows/follows.routes (outside scanned batch)
+    services/core-data-service/src/app.ts:L8 (STATIC) -> ./modules/notifications/notifications.routes (outside scanned batch)
+    services/core-data-service/src/app.ts:L9 (STATIC) -> ./modules/onboarding/users.routes (outside scanned batch)
+    services/core-data-service/src/app.ts:L10 (STATIC) -> ./modules/sponsors/sponsors.routes (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/core-data-service/src/app.ts | deploy_unit: services/core-data-service | unit_type: API_ROUTER | total lines: 47
+IMPORTS: relative=9 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ./middleware/internal-gateway-auth
+  L3 | REL | STATIC | ./middleware/error-handler
+  L4 | REL | STATIC | ./modules/auth/auth.routes
+  L5 | REL | STATIC | ./modules/catalog/catalog.routes
+  L6 | REL | STATIC | ./modules/catalog/asset-teams.routes
+  L7 | REL | STATIC | ./modules/follows/follows.routes
+  L8 | REL | STATIC | ./modules/notifications/notifications.routes
+  L9 | REL | STATIC | ./modules/onboarding/users.routes
+  L10 | REL | STATIC | ./modules/sponsors/sponsors.routes
+EXPORTS (1): line | kind | name
+  L46 | named-export | app
+EXTRACTED_HTTP_ROUTES (10): line | method | path | callee
+  L24 | GET | /health | app.get
+  L34 | USE | /api/v1/auth | app.use
+  L35 | USE | /api/auth | app.use
+  L36 | USE | /api/v1/users | app.use
+  L37 | USE | /api/v1/follows | app.use
+  L38 | USE | /api/v1/notifications | app.use
+  L39 | USE | /api/v1/teams | app.use
+  L40 | USE | /api/teams | app.use
+  L41 | USE | /api/v1/players | app.use
+  L42 | USE | /api/v1/sponsors | app.use
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (13 hits):
+    L16 | app.use((req, res, next) => {
+    L24 | app.get('/health', (_req, res) => {
+    L32 | app.use(requireInternalGateway);
+    L34 | app.use('/api/v1/auth', authRoutes);
+    L35 | app.use('/api/auth', authRoutes);
+    L36 | app.use('/api/v1/users', usersRoutes);
+    L37 | app.use('/api/v1/follows', followsRoutes);
+    L38 | app.use('/api/v1/notifications', notificationsRoutes);
+    L39 | app.use('/api/v1/teams', teamsRoutes);
+    L40 | app.use('/api/teams', assetTeamsRoutes);
+    L41 | app.use('/api/v1/players', playersRoutes);
+    L42 | app.use('/api/v1/sponsors', sponsorsRoutes);
+    L44 | app.use(errorHandler);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/config/env.config.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 67
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+EXPORTS (2): line | kind | name
+  L65 | const | env
+  L66 | const | isProdLikeEnv
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L41 | DATA_PROVIDER: z.string().default('opta'),
+  [PAYLOAD_BRANCH] (2 hits):
+    L6 | const appEnv = process.env.APP_ENV || process.env.NODE_ENV || 'development';
+    L48 | (value) => (value === '' || value === undefined || value === null ? undefined : value),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/http/api-error.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 12
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | class | ApiError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | ApiError | Public | extends Error | 1-11 | 11 | - | -
+  CONSTRUCTOR | ApiError.constructor | Public | - | 2-10 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/http/api-response.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 14
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (3): line | kind | name
+  L3 | function | sendSuccess
+  L7 | function | sendError
+  L11 | function | sendInternalError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | sendSuccess | Public | - | 3-5 | 3 | sync | -
+  FUNCTION | sendError | Public | - | 7-9 | 3 | sync | -
+  FUNCTION | sendInternalError | Public | - | 11-13 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/middleware/error-handler.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 19
+IMPORTS: relative=3 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | zod
+  L3 | REL | STATIC | ../http/api-error
+  L4 | REL | STATIC | ../http/api-response
+  L5 | REL | STATIC | ../utils/logger
+EXPORTS (1): line | kind | name
+  L7 | const | errorHandler
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | errorHandler | Public | - | 7-18 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/middleware/internal-gateway-auth.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 35
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | express
+  L3 | REL | STATIC | ../config/env.config
+EXPORTS (1): line | kind | name
+  L12 | const | requireInternalGateway
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | safeEqual | Local | - | 5-10 | 6 | sync | -
+  ARROW_FN | requireInternalGateway | Public | - | 12-34 | 23 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L19 | return res.status(503).json({
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/utils/logger.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 11
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | pino
+  L2 | REL | STATIC | ../config/env.config
+EXPORTS (1): line | kind | name
+  L4 | const | logger
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

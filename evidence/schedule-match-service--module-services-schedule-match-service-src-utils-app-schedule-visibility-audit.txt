@@ -1,0 +1,89 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/utils/app-schedule-visibility.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/utils/app-schedule-visibility.ts | DORMANT_OR_EXTERNAL_CALLER | 218 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/utils/app-schedule-visibility.ts:L1 (STATIC) -> ../services/competition-priority.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/utils/app-schedule-visibility.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 218
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../services/competition-priority.js
+EXPORTS (9): line | kind | name
+  L14 | type | ScheduleVisibilityInput
+  L85 | function | scheduleVisibilityInputFromMatch
+  L136 | function | shouldHideFromAppSchedule
+  L158 | function | isAppVisibleCricketMatch
+  L162 | function | isAppVisibleScheduleItem
+  L166 | function | filterAppVisibleSchedule
+  L170 | function | filterAppVisibleLeagues
+  L174 | function | filterAppVisiblePlayerStats
+  L190 | function | filterAppVisibleLeagueScreenPayload
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | ScheduleVisibilityInput | Public | - | 14-25 | 12 | - | -
+  FUNCTION | asRecord | Local | - | 34-37 | 4 | sync | -
+  FUNCTION | asString | Local | - | 39-41 | 3 | sync | -
+  FUNCTION | parseGameTypeId | Local | - | 43-47 | 5 | sync | -
+  FUNCTION | competitionId | Local | - | 49-53 | 5 | sync | -
+  FUNCTION | joinedNames | Local | - | 55-60 | 6 | sync | -
+  FUNCTION | optaFormatText | Local | - | 62-67 | 6 | sync | -
+  FUNCTION | isWomenGameType | Local | - | 69-75 | 7 | sync | -
+  FUNCTION | isTestGameType | Local | - | 77-83 | 7 | sync | -
+  FUNCTION | scheduleVisibilityInputFromMatch | Public | - | 85-134 | 50 | sync | -
+  FUNCTION | shouldHideFromAppSchedule | Public | - | 136-156 | 21 | sync | -
+  FUNCTION | isAppVisibleCricketMatch | Public | - | 158-160 | 3 | sync | -
+  FUNCTION | isAppVisibleScheduleItem | Public | - | 162-164 | 3 | sync | -
+  FUNCTION | filterAppVisibleSchedule | Public | - | 166-168 | 3 | sync | -
+  FUNCTION | filterAppVisibleLeagues | Public | - | 170-172 | 3 | sync | -
+  FUNCTION | filterAppVisiblePlayerStats | Public | - | 174-188 | 15 | sync | -
+  FUNCTION | filterAppVisibleLeagueScreenPayload | Public | - | 190-217 | 28 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L32 | new Set() | module-top-level | SUPPRESSED_OPTA_COMPETITION_IDS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L51 | .replace(/^urn:perform:opta:(?:tournament|competition):/, '')
+  [PAYLOAD_BRANCH] (13 hits):
+    L35 | if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    L89 | asRecord(row.tournament) ?? asRecord(sportEvent.tournament) ?? {};
+    L91 | const home = asRecord(teams.home) ?? asRecord(row.homeTeam) ?? {};
+    L92 | const away = asRecord(teams.away) ?? asRecord(row.awayTeam) ?? {};
+    L93 | const matchId = asString(row.matchId) ?? asString(row.id) ?? asString(sportEvent.id);
+    L113 | gameTypeId: (row.gameTypeId ?? row.game_type_id ?? sportEvent.game_type_id ?? tournament.gameTypeId)
+    L131 | homeTeamName: asString(home.name) ?? namedCompetitors[0] ?? null,
+    L132 | awayTeamName: asString(away.name) ?? namedCompetitors[1] ?? null
+    L180 | id: row.arena_tournament_id ?? row.tournamentId ?? row.competitionId,
+    L181 | name: row.competition_name ?? row.competitionName ?? row.tournamentName
+    L184 | matchType: row.matchType ?? row.match_type ?? row.format,
+    L209 | const fallback = asRecord(leagues[0]);
+    L213 | selectedLeagueId: fallback?.id ?? null,
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

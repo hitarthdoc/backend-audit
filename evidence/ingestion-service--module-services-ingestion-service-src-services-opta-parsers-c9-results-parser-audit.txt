@@ -1,0 +1,76 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/services/opta/parsers/c9-results-parser.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/services/opta/parsers/c9-results-parser.ts | DORMANT_OR_EXTERNAL_CALLER | 274 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/services/opta/parsers/c9-results-parser.ts:L1 (STATIC) -> ../xml-parser.js (outside scanned batch)
+    services/ingestion-service/src/services/opta/parsers/c9-results-parser.ts:L2 (STATIC) -> ../opta-status-map.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/services/opta/parsers/c9-results-parser.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 274
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../xml-parser.js
+  L2 | REL | STATIC | ../opta-status-map.js
+EXPORTS (8): line | kind | name
+  L4 | type | OptaResultTeam
+  L10 | type | OptaResultVenue
+  L21 | type | OptaResult
+  L49 | type | OptaResultsTour
+  L57 | type | OptaResultsCompetition
+  L63 | type | OptaTeamRef
+  L70 | type | ParsedC9
+  L166 | function | parseC9Results
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaResultTeam | Public | - | 4-8 | 5 | - | -
+  INTERFACE | OptaResultVenue | Public | - | 10-19 | 10 | - | -
+  INTERFACE | OptaResult | Public | - | 21-47 | 27 | - | -
+  INTERFACE | OptaResultsTour | Public | - | 49-55 | 7 | - | -
+  INTERFACE | OptaResultsCompetition | Public | - | 57-61 | 5 | - | -
+  INTERFACE | OptaTeamRef | Public | - | 63-68 | 6 | - | -
+  INTERFACE | ParsedC9 | Public | - | 70-77 | 8 | - | -
+  INTERFACE | RawResult | Local | - | 79-120 | 42 | - | -
+  INTERFACE | RawTeam | Local | - | 122-127 | 6 | - | -
+  INTERFACE | RawRoot | Local | - | 129-138 | 10 | - | -
+  FUNCTION | toSlug | Local | - | 140-146 | 7 | sync | -
+  FUNCTION | gameDateToIso | Local | - | 148-152 | 5 | sync | -
+  FUNCTION | toNum | Local | - | 154-158 | 5 | sync | -
+  FUNCTION | toStr | Local | - | 160-164 | 5 | sync | -
+  FUNCTION | parseC9Results | Public | - | 166-273 | 108 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseC9Results (L166-273, 108 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L206-257 | 52 | sync | rawResults.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 267
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 186
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L2 | import { mapOptaStatus, mapOptaGameType, type SportradarLikeStatus } from '../opta-status-map.js';
+  [PAYLOAD_BRANCH] (1 hits):
+    L182 | teams: rawTeams.map(t => ({ id: String(t.id), uuid: t.uuid ?? null, symid: t.SYMID ?? null, name: t.
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

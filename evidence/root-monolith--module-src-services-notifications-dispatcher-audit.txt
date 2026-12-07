@@ -1,0 +1,67 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/services/notifications/dispatcher.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/services/notifications/dispatcher.ts | DORMANT_OR_EXTERNAL_CALLER | 121 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/services/notifications/dispatcher.ts:L1 (STATIC) -> ../fcm/firebase-admin (outside scanned batch)
+    src/services/notifications/dispatcher.ts:L2 (STATIC) -> ../supabase/client (outside scanned batch)
+    src/services/notifications/dispatcher.ts:L3 (STATIC) -> ../../config/logger (outside scanned batch)
+    src/services/notifications/dispatcher.ts:L4 (STATIC) -> ../../config/env (outside scanned batch)
+    src/services/notifications/dispatcher.ts:L5 (STATIC) -> ./fcm-payload (outside scanned batch)
+    src/services/notifications/dispatcher.ts:L6 (STATIC) -> ./types (outside scanned batch)
+    src/services/notifications/dispatcher.ts:L7 (STATIC) -> ./audience (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/services/notifications/dispatcher.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 121
+IMPORTS: relative=7 | package=0
+  L1 | REL | STATIC | ../fcm/firebase-admin
+  L2 | REL | STATIC | ../supabase/client
+  L3 | REL | STATIC | ../../config/logger
+  L4 | REL | STATIC | ../../config/env
+  L5 | REL | STATIC | ./fcm-payload
+  L6 | REL | STATIC | ./types
+  L7 | REL | STATIC | ./audience
+EXPORTS (2): line | kind | name
+  L15 | type | DispatchDeps
+  L19 | function | dispatchNotification
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | chunk | Local | - | 9-13 | 5 | sync | -
+  TYPE | DispatchDeps | Public | - | 15-17 | 3 | - | -
+  FUNCTION | dispatchNotification | Public | - | 19-111 | 93 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | isTokenInvalidError | Local | - | 113-120 | 8 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: dispatchNotification (L19-111, 93 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 23
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 54, 66
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SSE_OR_PUSH_OR_CHAT] (1 hits):
+    L1 | import { firebaseMessaging } from '../fcm/firebase-admin';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,112 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-engine/parser.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-engine/parser.ts | DORMANT_OR_EXTERNAL_CALLER | 178 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-engine/parser.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 178
+IMPORTS: relative=0 | package=0
+EXPORTS (48): line | kind | name
+  L7 | const | PITCH_LENGTH
+  L8 | const | PITCH_WIDTH
+  L9 | const | PITCH_HALF_LENGTH
+  L10 | const | PITCH_HALF_WIDTH
+  L12 | const | QUAL_LONG_BALL
+  L13 | const | QUAL_CHIPPED
+  L14 | const | QUAL_OWN_GOAL
+  L15 | const | QUAL_OWN_GOAL_FLAG
+  L16 | const | QUAL_DIR
+  L17 | const | QUAL_TARGET_X
+  L18 | const | QUAL_TARGET_Y
+  L19 | const | QUAL_LINEUP_PLAYERS
+  L20 | const | QUAL_LINEUP_POSITIONS
+  L21 | const | QUAL_LINEUP_SHIRTS
+  L22 | const | QUAL_LINEUP_SLOTS
+  L24 | const | EVENT_TYPE_PASS
+  L25 | const | EVENT_TYPE_FOUL
+  L26 | const | EVENT_TYPE_OUT
+  L27 | const | EVENT_TYPE_CORNER
+  L28 | const | EVENT_TYPE_GOAL
+  L29 | const | EVENT_TYPE_AERIAL
+  L30 | const | EVENT_TYPE_CARD
+  L31 | const | EVENT_TYPE_PLAYER_OFF
+  L32 | const | EVENT_TYPE_PLAYER_ON
+  L33 | const | EVENT_TYPE_CONDITION_CHANGE
+  L34 | const | EVENT_TYPE_PERIOD_END
+  L35 | const | EVENT_TYPE_PERIOD_START
+  L36 | const | EVENT_TYPE_TEAM_SETUP
+  L37 | const | EVENT_TYPE_COLLECTION_END
+  L38 | const | EVENT_TYPE_FORMATION_CHANGE
+  L39 | const | EVENT_TYPE_DELETED
+  L40 | const | EVENT_TYPE_INJURY_TIME
+  L42 | const | PERIOD_PREMATCH
+  L45 | function | isGameplayEvent
+  L72 | function | eventTypeName
+  L78 | function | isBallEvent
+  L83 | function | isDeadBallEvent
+  L88 | function | isNotableEvent
+  L92 | type | AttackDirection
+  L94 | function | attackDirectionFromOpta
+  L101 | type | NormalizedEvent
+  L120 | function | hasTarget
+  L124 | type | LineupPlayer
+  L133 | function | isStarter
+  L137 | type | MatchContext
+  L159 | function | normalizeCoord
+  L171 | function | canonicalDirection
+  L175 | function | startingXi
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | isGameplayEvent | Public | - | 45-59 | 15 | sync | -
+  FUNCTION | eventTypeName | Public | - | 72-74 | 3 | sync | -
+  FUNCTION | isBallEvent | Public | - | 78-80 | 3 | sync | -
+  FUNCTION | isDeadBallEvent | Public | - | 83-85 | 3 | sync | -
+  FUNCTION | isNotableEvent | Public | - | 88-90 | 3 | sync | -
+  TYPE | AttackDirection | Public | - | 92-92 | 1 | - | -
+  FUNCTION | attackDirectionFromOpta | Public | - | 94-99 | 6 | sync | -
+  INTERFACE | NormalizedEvent | Public | - | 101-118 | 18 | - | -
+  FUNCTION | hasTarget | Public | - | 120-122 | 3 | sync | -
+  INTERFACE | LineupPlayer | Public | - | 124-131 | 8 | - | -
+  FUNCTION | isStarter | Public | - | 133-135 | 3 | sync | -
+  INTERFACE | MatchContext | Public | - | 137-152 | 16 | - | -
+  FUNCTION | clampF | Local | - | 154-156 | 3 | sync | -
+  FUNCTION | normalizeCoord | Public | - | 159-169 | 11 | sync | -
+  FUNCTION | canonicalDirection | Public | - | 171-173 | 3 | sync | -
+  FUNCTION | startingXi | Public | - | 175-177 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L76 | new Set() | module-top-level | BALL_EVENTS
+  L87 | new Set() | module-top-level | NOTABLE_EVENTS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,92 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-overlay-layers.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-overlay-layers.ts | DORMANT_OR_EXTERNAL_CALLER | 605 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/gev-overlay-layers.ts:L1 (STATIC) -> ./gev-reference/tactical-analysis (outside scanned batch)
+    services/football-service/src/services/gev-overlay-layers.ts:L2 (STATIC) -> ../dtos/opta-archive.dto (outside scanned batch)
+    services/football-service/src/services/gev-overlay-layers.ts:L3 (STATIC) -> ../dtos/gev-replay.dto (outside scanned batch)
+    services/football-service/src/services/gev-overlay-layers.ts:L4 (STATIC) -> ./opta-archive-motion.service (outside scanned batch)
+    services/football-service/src/services/gev-overlay-layers.ts:L5 (STATIC) -> ./opta-parser.utils (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-overlay-layers.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 605 | FAT_FILE_CANDIDATE
+IMPORTS: relative=5 | package=0
+  L1 | REL | STATIC | ./gev-reference/tactical-analysis
+  L2 | REL | STATIC | ../dtos/opta-archive.dto
+  L3 | REL | STATIC | ../dtos/gev-replay.dto
+  L4 | REL | STATIC | ./opta-archive-motion.service
+  L5 | REL | STATIC | ./opta-parser.utils
+EXPORTS (2): line | kind | name
+  L7 | type | GevOverlayLayers
+  L149 | function | buildGevOverlayLayers
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | GevOverlayLayers | Public | - | 7-110 | 104 | - | -
+  FUNCTION | buildGevOverlayLayers | Public | - | 149-249 | 101 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | buildTrails | Local | - | 251-277 | 27 | sync | -
+  FUNCTION | buildSplitHeatmap | Local | - | 279-338 | 60 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | smoothGrid | Local | - | 340-361 | 22 | sync | -
+  FUNCTION | shotOutcome | Local | - | 363-374 | 12 | sync | -
+  FUNCTION | isIncompletePass | Local | - | 376-385 | 10 | sync | -
+  FUNCTION | eventPoint | Local | - | 387-407 | 21 | sync | -
+  FUNCTION | clamp01 | Local | - | 409-411 | 3 | sync | -
+  FUNCTION | clampPoint | Local | - | 413-421 | 9 | sync | -
+  FUNCTION | getSpatialXt | Local | - | 436-440 | 5 | sync | -
+  FUNCTION | buildPassNetwork | Local | - | 442-604 | 163 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/gev-overlay-layers.ts (605 LOC)
+  FAT_FUNCTION_CANDIDATE: buildGevOverlayLayers (L149-249, 101 LOC)
+  FAT_FUNCTION_CANDIDATE: buildSplitHeatmap (L279-338, 60 LOC)
+  FAT_FUNCTION_CANDIDATE: buildPassNetwork (L442-604, 163 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L212-235 | 24 | sync | passEvents .map(...)
+  L531-551 | 21 | sync | sortedPlayers.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L112 | new Set() | module-top-level | SHOT_TYPES
+  L121 | new Set() | module-top-level | HEATMAP_TYPES
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (14): 297, 297, 298, 298, 312, 312, 313, 313, 354, 354, 357, 466, 500, 537
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (3 hits):
+    L2 | import type { OptaCanonicalEvent, OptaPlayer } from '../dtos/opta-archive.dto';
+    L4 | import { eventMatchClockMs } from './opta-archive-motion.service';
+    L5 | import { optaIdAliases } from './opta-parser.utils';
+  [PAYLOAD_BRANCH] (13 hits):
+    L177 | number: object.number || meta?.number || '',
+    L196 | playerName: event.playerName || metaFor(event.playerId)?.name || '',
+    L209 | .filter((event) => event.type === 'pass' || event.type === 'offside_pass' || event.type === 'cross')
+    L226 | playerName: event.playerName || metaFor(event.playerId)?.name || '',
+    L289 | const rawX = Number(event.qualifiers.end_x ?? event.qualifiers.x ?? event.qualifiers.start_x);
+    L290 | const rawY = Number(event.qualifiers.end_y ?? event.qualifiers.y ?? event.qualifiers.start_y);
+    L469 | const rawX = Number(e.qualifiers.end_x ?? e.qualifiers.x ?? e.qualifiers.start_x);
+    L470 | const rawY = Number(e.qualifiers.end_y ?? e.qualifiers.y ?? e.qualifiers.start_y);
+    L484 | const startX = clamp01(Number(e.qualifiers.start_x ?? e.qualifiers.x ?? 0) / 100);
+    L485 | const startY = clamp01(Number(e.qualifiers.start_y ?? e.qualifiers.y ?? 50) / 100);
+    L486 | const endX = clamp01(Number(e.qualifiers.end_x ?? e.qualifiers.x ?? startX) / 100);
+    L487 | const endY = clamp01(Number(e.qualifiers.end_y ?? e.qualifiers.y ?? startY) / 100);
+    L513 | } else if (e.type === 'shot' || e.type === 'goal' || e.type === 'attempt_saved') {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

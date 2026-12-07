@@ -1,0 +1,78 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/football-win-probability-model.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/football-win-probability-model.ts | DORMANT_OR_EXTERNAL_CALLER | 327 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/football-win-probability-model.ts:L1 (STATIC) -> ./football-standings-format (outside scanned batch)
+    services/football-service/src/services/football-win-probability-model.ts:L6 (STATIC) -> ../utils/football-opta-id (outside scanned batch)
+    services/football-service/src/services/football-win-probability-model.ts:L7 (STATIC) -> ./football-win-probability-from-history (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/football-win-probability-model.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 327
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ./football-standings-format
+  L6 | REL | STATIC | ../utils/football-opta-id
+  L7 | REL | STATIC | ./football-win-probability-from-history
+EXPORTS (8): line | kind | name
+  L15 | type | TeamStandingSnapshot
+  L30 | function | resolveTournamentCalendarId
+  L40 | const | KNOWN_COMPETITION_CALENDARS
+  L85 | function | parseTeamStandingSnapshot
+  L111 | function | formFromMa8Preview
+  L218 | function | winProbabilityFromModel
+  L311 | function | isRenderableWinProbability
+  L319 | function | findStandingRow
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | TeamStandingSnapshot | Public | - | 15-26 | 12 | - | -
+  FUNCTION | resolveTournamentCalendarId | Public | - | 30-38 | 9 | sync | -
+  FUNCTION | num | Local | - | 56-59 | 4 | sync | -
+  FUNCTION | standingGoals | Local | - | 61-83 | 23 | sync | -
+  FUNCTION | parseTeamStandingSnapshot | Public | - | 85-108 | 24 | sync | -
+  FUNCTION | formFromMa8Preview | Public | - | 111-172 | 62 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | h2hEmpirical | Local | - | 174-182 | 9 | sync | -
+  FUNCTION | splitFromStandings | Local | - | 184-216 | 33 | sync | -
+  FUNCTION | winProbabilityFromModel | Public | - | 218-274 | 57 | sync | -
+  FUNCTION | sigmoid | Local | - | 276-278 | 3 | sync | -
+  FUNCTION | calibrateDrawPct | Local | - | 280-287 | 8 | sync | -
+  FUNCTION | roundSplit | Local | - | 289-305 | 17 | sync | -
+  FUNCTION | clamp | Local | - | 307-309 | 3 | sync | -
+  FUNCTION | isRenderableWinProbability | Public | - | 311-317 | 7 | sync | -
+  FUNCTION | findStandingRow | Public | - | 319-326 | 8 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: formFromMa8Preview (L111-172, 62 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (8): 236, 236, 291, 291, 291, 292, 293, 294
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L6 | import { foldFootballIdentity, stripProviderId } from '../utils/football-opta-id';
+  [PAYLOAD_BRANCH] (1 hits):
+    L74 | const id = stripProviderId(String(row.contestantId ?? row.teamId ?? row.id ?? ''));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

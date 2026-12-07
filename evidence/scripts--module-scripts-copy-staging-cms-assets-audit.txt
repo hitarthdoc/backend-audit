@@ -1,0 +1,63 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/copy-staging-cms-assets.mjs
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/copy-staging-cms-assets.mjs | DORMANT_OR_EXTERNAL_CALLER | 200 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/copy-staging-cms-assets.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 200
+IMPORTS: relative=0 | package=1
+  L18 | PKG | STATIC | @supabase/supabase-js
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | required | Local | - | 56-62 | 7 | sync | -
+  FUNCTION | assertProject | Local | - | 64-74 | 11 | sync | -
+  FUNCTION | identityKey | Local | - | 76-78 | 3 | sync | -
+  FUNCTION | altKeys | Local | - | 80-92 | 13 | sync | -
+  FUNCTION | hasAsset | Local | - | 94-96 | 3 | sync | -
+  FUNCTION | missingColumn | Local | - | 98-102 | 5 | sync | -
+  FUNCTION | listAll | Local | - | 104-128 | 25 | async | -
+  FUNCTION | patchFor | Local | - | 130-139 | 10 | sync | -
+  FUNCTION | copyTable | Local | - | 141-189 | 49 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (3 hits):
+    L18 | import { createClient } from '@supabase/supabase-js';
+    L31 | const staging = createClient(stagingUrl, required('STAGING_SUPABASE_SERVICE_ROLE_KEY'), {
+    L34 | const prod = createClient(prodUrl, required('PROD_SUPABASE_SERVICE_ROLE_KEY'), {
+  [PAYLOAD_BRANCH] (1 hits):
+    L152 | if (!row.provider || !row.external_id || !row.sport_id) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

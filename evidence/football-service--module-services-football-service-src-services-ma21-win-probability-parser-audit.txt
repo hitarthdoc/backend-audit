@@ -1,0 +1,67 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/ma21-win-probability.parser.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/ma21-win-probability.parser.ts | DORMANT_OR_EXTERNAL_CALLER | 133 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/ma21-win-probability.parser.ts:L1 (STATIC) -> ./opta-parser.utils (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/ma21-win-probability.parser.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 133
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./opta-parser.utils
+EXPORTS (3): line | kind | name
+  L3 | type | Ma21WinPoint
+  L10 | type | Ma21WinProbability
+  L15 | function | parseMa21WinProbability
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | Ma21WinPoint | Public | - | 3-8 | 6 | - | -
+  INTERFACE | Ma21WinProbability | Public | - | 10-13 | 4 | - | -
+  FUNCTION | parseMa21WinProbability | Public | - | 15-57 | 43 | sync | -
+  FUNCTION | addTimedSplit | Local | - | 59-68 | 10 | sync | -
+  FUNCTION | splitFromPredictions | Local | - | 70-89 | 20 | sync | -
+  FUNCTION | splitFromLiveWinProbability | Local | - | 91-99 | 9 | sync | -
+  FUNCTION | roundSplit | Local | - | 101-109 | 9 | sync | -
+  FUNCTION | minuteFrom | Local | - | 111-114 | 4 | sync | -
+  FUNCTION | percentValue | Local | - | 116-120 | 5 | sync | -
+  FUNCTION | isErrorPayload | Local | - | 122-126 | 5 | sync | -
+  FUNCTION | asRecord | Local | - | 128-132 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 56
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { asArray, asNumber, asText } from './opta-parser.utils';
+  [PAYLOAD_BRANCH] (3 hits):
+    L41 | const legacy = splitFromLiveWinProbability(nestedPredictions.liveWinProbability);
+    L42 | if (legacy && byMinute.size === 0) byMinute.set(0, { minute: 0, ...legacy });
+    L112 | const minute = asNumber(record.timeMin ?? record.minute ?? record.timeMinSec);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

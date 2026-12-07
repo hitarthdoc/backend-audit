@@ -1,0 +1,84 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/upload-pl-cms-assets.mjs
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/upload-pl-cms-assets.mjs | DORMANT_OR_EXTERNAL_CALLER | 452 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/upload-pl-cms-assets.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 452 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=7
+  L12 | PKG | STATIC | @supabase/supabase-js
+  L13 | PKG | STATIC | @aws-sdk/client-s3
+  L14 | PKG | STATIC | node:crypto
+  L15 | PKG | STATIC | node:fs
+  L16 | PKG | STATIC | node:path
+  L17 | PKG | STATIC | node:url
+  L18 | PKG | STATIC | dotenv
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | required | Local | - | 27-31 | 5 | sync | -
+  FUNCTION | fold | Local | - | 93-109 | 17 | sync | -
+  FUNCTION | contentType | Local | - | 118-125 | 8 | sync | -
+  FUNCTION | uploadToS3 | Local | - | 127-150 | 24 | async | -
+  FUNCTION | loadFootballSportId | Local | - | 152-162 | 11 | async | -
+  FUNCTION | loadAll | Local | - | 164-178 | 15 | async | -
+  FUNCTION | buildPlayerIndex | Local | - | 180-194 | 15 | sync | -
+  FUNCTION | buildTeamIndex | Local | - | 196-213 | 18 | sync | -
+  FUNCTION | uniqueMatch | Local | - | 215-230 | 16 | sync | -
+  FUNCTION | listPngs | Local | - | 232-237 | 6 | sync | -
+  FUNCTION | parseJersey | Local | - | 239-258 | 20 | sync | -
+  FUNCTION | playerNameFromFile | Local | - | 260-264 | 5 | sync | -
+  FUNCTION | main | Local | - | 266-446 | 181 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: scripts/upload-pl-cms-assets.mjs (452 LOC)
+  FAT_FUNCTION_CANDIDATE: main (L266-446, 181 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L38 | new Set() | module-top-level | SKIP_TEAMS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (3 hits):
+    L13 | import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+    L89 | const s3 = new S3Client({
+    L139 | new PutObjectCommand({
+  [SUPABASE] (2 hits):
+    L12 | import { createClient } from '@supabase/supabase-js';
+    L86 | const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  [SYNC_IO_OR_CPU_BLOCK] (4 hits):
+    L128 | const buffer = readFileSync(filePath);
+    L233 | if (!existsSync(dir)) return [];
+    L234 | return readdirSync(dir)
+    L356 | if (existsSync(logoPath)) {
+  [PAYLOAD_BRANCH] (3 hits):
+    L159 | const row = (data ?? []).find((r) => fold(r.slug || r.name || '') === 'football');
+    L190 | put(`${p.first_name || ''} ${p.last_name || ''}`, p);
+    L219 | const exact = list.filter((x) => fold(x.full_name || x.name || '') === preferred);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,61 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service-legacy/src/sports/cricket/parsers/c6-manhattan.parser.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c6-manhattan.parser.ts | DORMANT_OR_EXTERNAL_CALLER | 116 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c6-manhattan.parser.ts:L1 (STATIC) -> ../opta-xml.parser (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c6-manhattan.parser.ts:L2 (STATIC) -> ../charts/match-charts.types (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c6-manhattan.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 116
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+  L2 | REL | STATIC | ../charts/match-charts.types
+EXPORTS (1): line | kind | name
+  L17 | function | parseC6Manhattan
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | CumulativeOver | Local | - | 4-8 | 5 | - | -
+  FUNCTION | parseC6Manhattan | Public | - | 17-56 | 40 | sync | -
+  FUNCTION | extractInningsOvers | Local | - | 58-115 | 58 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 18, 58
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 98, 98
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+  [PAYLOAD_BRANCH] (5 hits):
+    L62 | const mantten = raw.ManttenFeed || raw.ManhattanFeed || raw.ManhattanChart;
+    L63 | let inningsNode = mantten?.Innings || raw.Innings || null;
+    L88 | overNo: Number(o.over_no ?? o.over_number ?? o.number ?? 0),
+    L90 | runs: Number(o.runs ?? o.total_runs ?? 0),
+    L91 | wickets: Number(o.wickets ?? o.total_wickets ?? 0)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

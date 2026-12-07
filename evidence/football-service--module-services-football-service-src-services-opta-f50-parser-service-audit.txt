@@ -1,0 +1,58 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/opta-f50-parser.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/opta-f50-parser.service.ts | DORMANT_OR_EXTERNAL_CALLER | 116 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/opta-f50-parser.service.ts:L1 (STATIC) -> ../dtos/opta-archive.dto (outside scanned batch)
+    services/football-service/src/services/opta-f50-parser.service.ts:L8 (STATIC) -> ./opta-parser.utils (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/opta-f50-parser.service.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 116
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../dtos/opta-archive.dto
+  L8 | REL | STATIC | ./opta-parser.utils
+EXPORTS (2): line | kind | name
+  L17 | class | OptaF50ParserService
+  L115 | const | optaF50ParserService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | OptaF50ParserService | Public | - | 17-113 | 97 | - | -
+  METHOD | OptaF50ParserService.parse | Public | - | 18-59 | 42 | sync | -
+  METHOD | OptaF50ParserService.team | Private | - | 61-74 | 14 | sync | -
+  METHOD | OptaF50ParserService.event | Private | - | 76-112 | 37 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L23-42 | 20 | sync | teams.flatMap(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (7): 22, 24, 50, 52, 64, 79, 82
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L7 | } from '../dtos/opta-archive.dto';
+    L15 | } from './opta-parser.utils';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

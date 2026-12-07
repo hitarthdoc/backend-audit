@@ -1,0 +1,60 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/utils/schedule-catalog-merge.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/utils/schedule-catalog-merge.ts | DORMANT_OR_EXTERNAL_CALLER | 70 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/utils/schedule-catalog-merge.ts:L1 (STATIC) -> ./match-status (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/utils/schedule-catalog-merge.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 70
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./match-status
+EXPORTS (6): line | kind | name
+  L3 | function | shouldLoadFinishedProviderFeeds
+  L17 | function | shouldMergeCatalogIntoDailySchedule
+  L28 | function | scheduleSourceOrder
+  L46 | function | shouldHydrateScorecardOnScheduleList
+  L52 | function | catalogMatchDate
+  L61 | function | catalogMatchInDateRange
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | shouldLoadFinishedProviderFeeds | Public | - | 3-7 | 5 | sync | -
+  FUNCTION | shouldMergeCatalogIntoDailySchedule | Public | - | 17-21 | 5 | sync | -
+  FUNCTION | scheduleSourceOrder | Public | - | 28-39 | 12 | sync | -
+  FUNCTION | shouldHydrateScorecardOnScheduleList | Public | - | 46-50 | 5 | sync | -
+  FUNCTION | catalogMatchDate | Public | - | 52-59 | 8 | sync | -
+  FUNCTION | catalogMatchInDateRange | Public | - | 61-69 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

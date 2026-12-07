@@ -1,0 +1,255 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/live-push-service/src/app.ts, services/live-push-service/src/config.ts, services/live-push-service/src/infra.ts, services/live-push-service/src/repository.ts, services/live-push-service/src/schemas.ts, services/live-push-service/src/security.ts
+Code files scanned (excluding tests): 6
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/live-push-service | API_ROUTER | services/live-push-service/src/app.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/live-push-service/src/app.ts -> services/live-push-service/src/repository.ts (L3, STATIC)
+    services/live-push-service/src/app.ts -> services/live-push-service/src/schemas.ts (L4, STATIC)
+    services/live-push-service/src/app.ts -> services/live-push-service/src/security.ts (L5, STATIC)
+    services/live-push-service/src/infra.ts -> services/live-push-service/src/config.ts (L4, STATIC)
+    services/live-push-service/src/repository.ts -> services/live-push-service/src/schemas.ts (L1, STATIC)
+    services/live-push-service/src/repository.ts -> services/live-push-service/src/infra.ts (L2, STATIC)
+    services/live-push-service/src/security.ts -> services/live-push-service/src/config.ts (L3, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/live-push-service/src/app.ts | API_ROUTER | 95 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/live-push-service/src/app.ts | deploy_unit: services/live-push-service | unit_type: API_ROUTER | total lines: 95
+IMPORTS: relative=3 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | zod
+  L3 | REL | STATIC | ./repository
+  L4 | REL | STATIC | ./schemas
+  L5 | REL | STATIC | ./security
+EXPORTS (1): line | kind | name
+  L7 | const | app
+EXTRACTED_HTTP_ROUTES (7): line | method | path | callee
+  L14 | GET | /health | app.get
+  L15 | GET | /api/v1/live-push/health | app.get
+  L18 | USE | /api/v1/live-push | app.use
+  L20 | POST | /api/v1/live-push/subscriptions | app.post
+  L32 | GET | /api/v1/live-push/subscriptions | app.get
+  L41 | DELETE | /api/v1/live-push/subscriptions/:subscriptionId | app.delete
+  L57 | PATCH | /api/v1/live-push/activity-tokens | app.patch
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | health | Local | - | 11-12 | 2 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (11 hits):
+    L9 | app.use(express.json({ limit: '16kb' }));
+    L14 | app.get('/health', health);
+    L15 | app.get('/api/v1/live-push/health', health);
+    L17 | app.use(requireInternalGateway);
+    L18 | app.use('/api/v1/live-push', requireGatewayUser);
+    L20 | app.post('/api/v1/live-push/subscriptions', async (req, res, next) => {
+    L32 | app.get('/api/v1/live-push/subscriptions', async (_req, res, next) => {
+    L41 | app.delete('/api/v1/live-push/subscriptions/:subscriptionId', async (req, res, next) => {
+    L57 | app.patch('/api/v1/live-push/activity-tokens', async (req, res, next) => {
+    L69 | app.use((_req, res) =>
+    L76 | app.use(
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/live-push-service/src/config.ts | deploy_unit: services/live-push-service | unit_type: SERVICE_OR_UTIL | total lines: 72
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L71 | const | env
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L6 | const appEnv = process.env.APP_ENV || process.env.NODE_ENV || 'development';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/live-push-service/src/infra.ts | deploy_unit: services/live-push-service | unit_type: SERVICE_OR_UTIL | total lines: 37
+IMPORTS: relative=1 | package=3
+  L1 | PKG | STATIC | @supabase/supabase-js
+  L2 | PKG | STATIC | ioredis
+  L3 | PKG | STATIC | pino
+  L4 | REL | STATIC | ./config
+EXPORTS (4): line | kind | name
+  L6 | const | logger
+  L27 | const | redis
+  L28 | const | redisSubscriber
+  L29 | const | supabase
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L1 | import { createClient } from '@supabase/supabase-js';
+    L29 | export const supabase = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+  [REDIS_OR_QUEUE] (3 hits):
+    L2 | import Redis from 'ioredis';
+    L27 | export const redis = new Redis(env.REDIS_URL, redisOptions);
+    L28 | export const redisSubscriber = new Redis(env.REDIS_URL, redisOptions);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/live-push-service/src/repository.ts | deploy_unit: services/live-push-service | unit_type: SERVICE_OR_UTIL | total lines: 129
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ./schemas
+  L2 | REL | STATIC | ./infra
+EXPORTS (3): line | kind | name
+  L4 | type | SubscriptionTarget
+  L9 | type | ActivityTarget
+  L15 | const | repository
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | SubscriptionTarget | Public | - | 4-8 | 5 | - | -
+  TYPE | ActivityTarget | Public | - | 9-9 | 1 | - | -
+  ARROW_FN | fail | Local | - | 11-13 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/live-push-service/src/schemas.ts | deploy_unit: services/live-push-service | unit_type: SERVICE_OR_UTIL | total lines: 70
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (8): line | kind | name
+  L6 | const | subscriptionSchema
+  L30 | const | activityTokenSchema
+  L37 | const | subscriptionIdSchema
+  L50 | const | liveEventSchema
+  L65 | type | SubscriptionInput
+  L66 | type | ActivityTokenInput
+  L67 | type | LiveEvent
+  L69 | const | parseBody
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | SubscriptionInput | Public | - | 65-65 | 1 | - | -
+  TYPE | ActivityTokenInput | Public | - | 66-66 | 1 | - | -
+  TYPE | LiveEvent | Public | - | 67-67 | 1 | - | -
+  ARROW_FN | parseBody | Public | - | 69-69 | 1 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/live-push-service/src/security.ts | deploy_unit: services/live-push-service | unit_type: SERVICE_OR_UTIL | total lines: 33
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | express
+  L3 | REL | STATIC | ./config
+EXPORTS (3): line | kind | name
+  L5 | function | safeTokenEqual
+  L11 | function | requireInternalGateway
+  L22 | function | requireGatewayUser
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | safeTokenEqual | Public | - | 5-9 | 5 | sync | -
+  FUNCTION | requireInternalGateway | Public | - | 11-20 | 10 | sync | -
+  FUNCTION | requireGatewayUser | Public | - | 22-32 | 11 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

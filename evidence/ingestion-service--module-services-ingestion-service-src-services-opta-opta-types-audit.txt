@@ -1,0 +1,69 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/services/opta/opta.types.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/services/opta/opta.types.ts | DORMANT_OR_EXTERNAL_CALLER | 232 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/services/opta/opta.types.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 232
+IMPORTS: relative=0 | package=0
+EXPORTS (11): line | kind | name
+  L4 | type | OptaBallEvent
+  L79 | type | OptaMatchContext
+  L115 | type | OptaInningsScore
+  L134 | type | OptaMatchScoreState
+  L140 | type | OptaPlayerStats
+  L159 | type | OptaPlayerStatsMap
+  L162 | type | C14MatchResult
+  L175 | type | C14PlayerStats
+  L188 | type | C14ParseResult
+  L202 | type | C4CommentaryMessage
+  L218 | type | C4ParseResult
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaBallEvent | Public | - | 4-77 | 74 | - | -
+  INTERFACE | OptaMatchContext | Public | - | 79-113 | 35 | - | -
+  INTERFACE | OptaInningsScore | Public | - | 115-132 | 18 | - | -
+  INTERFACE | OptaMatchScoreState | Public | - | 134-138 | 5 | - | -
+  INTERFACE | OptaPlayerStats | Public | - | 140-157 | 18 | - | -
+  TYPE | OptaPlayerStatsMap | Public | - | 159-159 | 1 | - | -
+  INTERFACE | C14MatchResult | Public | - | 162-172 | 11 | - | -
+  INTERFACE | C14PlayerStats | Public | - | 175-185 | 11 | - | -
+  INTERFACE | C14ParseResult | Public | - | 188-199 | 12 | - | -
+  INTERFACE | C4CommentaryMessage | Public | - | 202-215 | 14 | - | -
+  INTERFACE | C4ParseResult | Public | - | 218-231 | 14 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

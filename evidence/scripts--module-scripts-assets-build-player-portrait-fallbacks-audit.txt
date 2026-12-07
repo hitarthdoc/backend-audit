@@ -1,0 +1,66 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/assets/build-player-portrait-fallbacks.mjs
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/assets/build-player-portrait-fallbacks.mjs | DORMANT_OR_EXTERNAL_CALLER | 79 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/assets/build-player-portrait-fallbacks.mjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 79
+IMPORTS: relative=0 | package=3
+  L3 | PKG | STATIC | node:fs
+  L4 | PKG | STATIC | dotenv
+  L5 | PKG | STATIC | @supabase/supabase-js
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | canonical | Local | - | 10-15 | 6 | sync | -
+  FUNCTION | put | Local | - | 42-49 | 8 | sync | -
+  ARROW_FN | stamp | Local | - | 60-60 | 1 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (5): line | kind | scope | owner
+  L25 | new Map() | module-top-level | groups
+  L31 | new Set() | module-top-level | urls
+  L33 | new Set() | module-top-level | valid
+  L41 | new Set() | module-top-level | conflicts
+  L55 | new Set() | module-top-level | dobs
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L5 | import { createClient } from '@supabase/supabase-js';
+    L8 | const db = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY,
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L36 | const res=await fetch(url,{method:'HEAD',signal:AbortSignal.timeout(12000)});
+  [SYNC_IO_OR_CPU_BLOCK] (3 hits):
+    L7 | const env = {...parse(fs.readFileSync('.env.staging')), ...process.env};
+    L72 | fs.mkdirSync(target, {recursive:true});
+    L73 | fs.writeFileSync(`${target}/verified-player-portraits.json`, JSON.stringify(maps));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,146 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/services/match-feature.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/services/match-feature.service.ts | DORMANT_OR_EXTERNAL_CALLER | 419 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/services/match-feature.service.ts:L2 (STATIC) -> ../utils/sdapi-archive-balls (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L3 (STATIC) -> ./cricket-feature-recovery (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L4 (STATIC) -> ./cricket-replay-identity (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L5 (STATIC) -> ./cricket-lineup-fallback (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L6 (STATIC) -> ../cache/match-feature.keys (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L7 (STATIC) -> ../cache/match-feature.reader (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L8 (STATIC) -> ../cache/cache-registry.service (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L9 (STATIC) -> ../integrations/sdapi.client (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L10 (STATIC) -> ../config/env.config (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L11 (STATIC) -> ../utils/performers-extractor (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L15 (STATIC) -> ../utils/cricket-charts.util (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L20 (STATIC) -> ../utils/logger (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L114 (DYNAMIC) -> ./cricket-replay-archive.service.js (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L119 (DYNAMIC) -> ./cricket-replay-archive.service.js (outside scanned batch)
+    services/schedule-match-service/src/services/match-feature.service.ts:L213 (DYNAMIC) -> ./cricket-replay-archive.service.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/services/match-feature.service.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 419 | FAT_FILE_CANDIDATE
+IMPORTS: relative=15 | package=1
+  L1 | PKG | STATIC | @arena/s3-client
+  L2 | REL | STATIC | ../utils/sdapi-archive-balls
+  L3 | REL | STATIC | ./cricket-feature-recovery
+  L4 | REL | STATIC | ./cricket-replay-identity
+  L5 | REL | STATIC | ./cricket-lineup-fallback
+  L6 | REL | STATIC | ../cache/match-feature.keys
+  L7 | REL | STATIC | ../cache/match-feature.reader
+  L8 | REL | STATIC | ../cache/cache-registry.service
+  L9 | REL | STATIC | ../integrations/sdapi.client
+  L10 | REL | STATIC | ../config/env.config
+  L11 | REL | STATIC | ../utils/performers-extractor
+  L15 | REL | STATIC | ../utils/cricket-charts.util
+  L20 | REL | STATIC | ../utils/logger
+  L114 | REL | DYNAMIC | ./cricket-replay-archive.service.js
+  L119 | REL | DYNAMIC | ./cricket-replay-archive.service.js
+  L213 | REL | DYNAMIC | ./cricket-replay-archive.service.js
+EXPORTS (6): line | kind | name
+  L24 | type | MatchLineupsPayload
+  L34 | type | CommentaryMessage
+  L47 | type | CommentaryFilters
+  L99 | type | WagonWheelInnings
+  L108 | class | MatchFeatureService
+  L418 | const | matchFeatureService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | MatchLineupsPayload | Public | - | 24-32 | 9 | - | -
+  INTERFACE | CommentaryMessage | Public | - | 34-45 | 12 | - | -
+  INTERFACE | CommentaryFilters | Public | - | 47-50 | 4 | - | -
+  FUNCTION | isKeyMomentKind | Local | - | 52-58 | 7 | sync | -
+  FUNCTION | coerceCommentaryMessages | Local | - | 60-97 | 38 | sync | -
+  INTERFACE | WagonWheelInnings | Public | - | 99-102 | 4 | - | -
+  CLASS | MatchFeatureService | Public | - | 108-416 | 309 | - | -
+  CONSTRUCTOR | MatchFeatureService.constructor | Public | - | 110-122 | 13 | sync | -
+  METHOD | MatchFeatureService.featureIds | Private | - | 123-127 | 5 | async | -
+  METHOD | MatchFeatureService.withMatchSquads | Private | - | 129-142 | 14 | async | -
+  METHOD | MatchFeatureService.withRecordedMatchRoster | Private | - | 143-152 | 10 | sync | -
+  METHOD | MatchFeatureService.getLineups | Public | - | 153-196 | 44 | async | -
+  METHOD | MatchFeatureService.getCommentary | Public | - | 198-237 | 40 | async | -
+  METHOD | MatchFeatureService.getWagonWheel | Public | - | 239-254 | 16 | async | -
+  METHOD | MatchFeatureService.getCharts | Public | - | 259-396 | 138 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | MatchFeatureService.#applyCommentaryFilters | Private | - | 398-408 | 11 | sync | -
+  METHOD | MatchFeatureService.#require | Private | - | 410-415 | 6 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/schedule-match-service/src/services/match-feature.service.ts (419 LOC)
+  FAT_FUNCTION_CANDIDATE: MatchFeatureService.getCharts (L259-396, 138 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L109 | new Map() | class-field | MatchFeatureService.pendingArchiveCharts
+  L128 | new Map() | class-field | MatchFeatureService.previousLineups
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (11): 62, 128, 129, 129, 143, 143, 153, 174, 174, 175, 322
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 184
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L354 | pending, new Promise<unknown[]>(resolve => { timer = setTimeout(() => resolve([]), 10000); })
+  [S3_STORAGE] (6 hits):
+    L1 | import { s3OnlySource } from '@arena/s3-client';
+    L124 | if (s3OnlySource()) return [matchId];
+    L155 | for (const key of s3OnlySource() ? [] : [`arena:${matchFeatureKeys.legacyLineups(matchId)}`, `arena:
+    L167 | const recovered = s3OnlySource() ? null : await this.summaryReader(matchId);
+    L203 | let all: CommentaryMessage[] | null = s3OnlySource()
+    L333 | const stored = s3OnlySource() ? sdapiArchiveBalls(await new SdapiClient().fetchMatchEvents(matchId))
+  [REDIS_OR_QUEUE] (3 hits):
+    L8 | import { cacheRegistryService } from '../cache/cache-registry.service';
+    L339 | cacheRegistryService.setCached(matchFeatureKeys.ballByBall(matchId), balls, 15, matchId),
+    L340 | cacheRegistryService.setCached(matchFeatureKeys.optaBallByBall(matchId), balls, 15, matchId),
+  [VENDOR_OPTA_SDAPI] (10 hits):
+    L2 | import { sdapiArchiveBalls } from '../utils/sdapi-archive-balls';
+    L9 | import { SdapiClient } from '../integrations/sdapi.client';
+    L170 | const sdapi = this.lineupClient();
+    L171 | const feed = await sdapi.fetchScorecard(matchId).catch(() => null)
+    L172 | ?? await sdapi.fetchLineupFixture?.(matchId);
+    L179 | ? Promise.resolve(cachedPrevious.value) : resolveMatchLineups(feed, sdapi).catch(() => null),
+    L180 | resolveMatchSquads(feed, sdapi),
+    L368 | const sdapi = new SdapiClient();
+    L369 | const rawManhattan = await sdapi.fetchManhattan(matchId);
+    L378 | logger.debug({ err, matchId }, 'Fallback SDAPI MA10 fetch failed');
+  [PAYLOAD_BRANCH] (14 hits):
+    L5 | import { lineupForTeam, resolveMatchLineups, resolveMatchSquads, startingEleven, type LineupFeedClie
+    L54 | if (kind === 'wicket' || kind === 'boundary' || kind === 'free_hit') return true;
+    L57 | return t === 'wide' || t === 'no ball' || t === 'four' || t === 'six' || t === 'wicket';
+    L78 | const text = String(m.commentaryText ?? m.comment ?? m.text ?? m.displayText ?? '').trim();
+    L83 | commentaryId: String(m.commentaryId ?? m.id ?? ''),
+    L85 | inningsId: Number(m.inningsId ?? m.innId ?? m.inning ?? 0) || 0,
+    L86 | overNumber: Number(m.overNumber ?? overStr ?? 0) || 0,
+    L87 | ballNumber: Number(m.ballNumber ?? ballStr ?? 0) || 0,
+    L144 | if (payload.squads || payload.source !== 'lineup' || !payload.isConfirmed) return payload;
+    L174 | const currentTeams = (feed.matchInfo as any)?.contestants?.contestant || (feed.matchInfo as any)?.co
+    L212 | if (!all || (filters.limit ?? 0) > 500) {
+    L222 | all = [...merged.values()].sort((a, b) => a.inningsId - b.inningsId || a.overNumber - b.overNumber |
+    L227 | const messages = mergeCommentaryWithBallSummaries(all ?? [], charts.ballByBall ?? [], matchId);
+    L378 | logger.debug({ err, matchId }, 'Fallback SDAPI MA10 fetch failed');
+  [DORMANT_OR_MODE_GATED] (5 hits):
+    L124 | if (s3OnlySource()) return [matchId];
+    L155 | for (const key of s3OnlySource() ? [] : [`arena:${matchFeatureKeys.legacyLineups(matchId)}`, `arena:
+    L167 | const recovered = s3OnlySource() ? null : await this.summaryReader(matchId);
+    L203 | let all: CommentaryMessage[] | null = s3OnlySource()
+    L333 | const stored = s3OnlySource() ? sdapiArchiveBalls(await new SdapiClient().fetchMatchEvents(matchId))
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

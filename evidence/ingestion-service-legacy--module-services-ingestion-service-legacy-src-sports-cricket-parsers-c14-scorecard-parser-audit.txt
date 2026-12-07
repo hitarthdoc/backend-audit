@@ -1,0 +1,69 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service-legacy/src/sports/cricket/parsers/c14-scorecard.parser.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c14-scorecard.parser.ts | DORMANT_OR_EXTERNAL_CALLER | 167 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c14-scorecard.parser.ts:L1 (STATIC) -> ../opta-xml.parser (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/parsers/c14-scorecard.parser.ts:L2 (STATIC) -> ../opta-code-maps (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/parsers/c14-scorecard.parser.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 167
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../opta-xml.parser
+  L2 | REL | STATIC | ../opta-code-maps
+EXPORTS (7): line | kind | name
+  L4 | type | BattingRow
+  L17 | type | BowlingRow
+  L33 | type | WicketFall
+  L41 | type | DidNotBatPlayer
+  L47 | type | ScorecardInnings
+  L57 | type | OptaC14Scorecard
+  L71 | function | parseC14ScorecardFeed
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | BattingRow | Public | - | 4-15 | 12 | - | -
+  INTERFACE | BowlingRow | Public | - | 17-31 | 15 | - | -
+  INTERFACE | WicketFall | Public | - | 33-39 | 7 | - | -
+  INTERFACE | DidNotBatPlayer | Public | - | 41-45 | 5 | - | -
+  INTERFACE | ScorecardInnings | Public | - | 47-55 | 9 | - | -
+  INTERFACE | OptaC14Scorecard | Public | - | 57-69 | 13 | - | -
+  FUNCTION | parseC14ScorecardFeed | Public | - | 71-166 | 96 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseC14ScorecardFeed (L71-166, 96 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L82-151 | 70 | sync | (raw.CricketMatchSummary?.Innings ?? []).map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (4): 72, 82, 113, 129
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L1 | import { parseOptaXml } from '../opta-xml.parser';
+    L2 | import { DISMISSAL_MAP, mapOptaStatus } from '../opta-code-maps';
+  [PAYLOAD_BRANCH] (2 hits):
+    L88 | const isNotOut = disId === 0 || disId === 9 || disId === 16 || disId === 17;
+    L89 | const isDnb = disId === 0 && Number(b.balls_faced || 0) === 0 && Number(b.runs_scored || 0) === 0;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

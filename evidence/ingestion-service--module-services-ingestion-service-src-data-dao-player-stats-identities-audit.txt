@@ -1,0 +1,64 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/data/dao/player-stats-identities.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/data/dao/player-stats-identities.ts | DORMANT_OR_EXTERNAL_CALLER | 128 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/data/dao/player-stats-identities.ts:L1 (STATIC) -> ../identity/identity.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/data/dao/player-stats-identities.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 128
+IMPORTS: relative=1 | package=1
+  L1 | REL | STATIC | ../identity/identity.js
+  L2 | PKG | STATIC | @supabase/supabase-js
+EXPORTS (7): line | kind | name
+  L4 | type | ProviderTournamentRow
+  L10 | type | ProviderSeasonRow
+  L14 | type | PlayerStatCanonicalScope
+  L20 | type | PlayerStatsIdentityStore
+  L22 | function | playerStatScopeKey
+  L41 | function | resolvePlayerStatCanonicalScope
+  L89 | function | fetchPlayerStatCanonicalScopes
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | ProviderTournamentRow | Public | - | 4-8 | 5 | - | -
+  TYPE | ProviderSeasonRow | Public | - | 10-12 | 3 | - | -
+  TYPE | PlayerStatCanonicalScope | Public | - | 14-18 | 5 | - | -
+  TYPE | PlayerStatsIdentityStore | Public | - | 20-20 | 1 | - | -
+  FUNCTION | playerStatScopeKey | Public | - | 22-24 | 3 | sync | -
+  FUNCTION | findExactProviderMapping | Local | - | 26-33 | 8 | sync | -
+  FUNCTION | resolvePlayerStatCanonicalScope | Public | - | 41-82 | 42 | sync | -
+  FUNCTION | fetchPlayerStatCanonicalScopes | Public | - | 89-127 | 39 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 32
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

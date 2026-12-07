@@ -1,0 +1,54 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/presort-scrape-catalog.cjs
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/presort-scrape-catalog.cjs | DORMANT_OR_EXTERNAL_CALLER | 21 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/presort-scrape-catalog.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 21
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SYNC_IO_OR_CPU_BLOCK] (4 hits):
+    L8 | let src = fs.readFileSync(file, 'utf8');
+    L12 | const catalog = JSON.parse(zlib.gunzipSync(Buffer.from(gz, 'base64')).toString());
+    L17 | return head + zlib.gzipSync(Buffer.from(JSON.stringify(catalog)), { level: 9 }).toString('base64') +
+    L19 | fs.writeFileSync(file, src);
+  [JSON_PARSE_SITES] (1 hits):
+    L12 | const catalog = JSON.parse(zlib.gunzipSync(Buffer.from(gz, 'base64')).toString());
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

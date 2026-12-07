@@ -1,0 +1,399 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/search-analytics-service/src/index.ts, services/search-analytics-service/src/config/env.config.ts, services/search-analytics-service/src/config/redis.config.ts, services/search-analytics-service/src/http/api-error.ts, services/search-analytics-service/src/search/app-search-catalog.client.ts, services/search-analytics-service/src/search/app-search-catalog.ts, services/search-analytics-service/src/search/search-rank.ts, services/search-analytics-service/src/search/search.schema.ts, services/search-analytics-service/src/utils/app-schedule-visibility.ts, services/search-analytics-service/src/utils/logger.ts
+Code files scanned (excluding tests): 10
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/search-analytics-service/src/config/redis.config.ts -> services/search-analytics-service/src/config/env.config.ts (L2, STATIC)
+    services/search-analytics-service/src/config/redis.config.ts -> services/search-analytics-service/src/utils/logger.ts (L3, STATIC)
+    services/search-analytics-service/src/index.ts -> services/search-analytics-service/src/search/app-search-catalog.client.ts (L1, STATIC)
+    services/search-analytics-service/src/index.ts -> services/search-analytics-service/src/config/env.config.ts (L4, STATIC)
+    services/search-analytics-service/src/index.ts -> services/search-analytics-service/src/config/redis.config.ts (L5, STATIC)
+    services/search-analytics-service/src/index.ts -> services/search-analytics-service/src/utils/logger.ts (L6, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.client.ts -> services/search-analytics-service/src/config/env.config.ts (L1, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.client.ts -> services/search-analytics-service/src/http/api-error.ts (L2, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.client.ts -> services/search-analytics-service/src/search/search.schema.ts (L3, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.client.ts -> services/search-analytics-service/src/search/app-search-catalog.ts (L4, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.ts -> services/search-analytics-service/src/search/search-rank.ts (L1, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.ts -> services/search-analytics-service/src/utils/app-schedule-visibility.ts (L2, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.ts -> services/search-analytics-service/src/search/search.schema.ts (L3, STATIC)
+    services/search-analytics-service/src/search/search.schema.ts -> services/search-analytics-service/src/config/env.config.ts (L2, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/search-analytics-service/src/index.ts | DORMANT_OR_EXTERNAL_CALLER | 38 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/search-analytics-service/src/index.ts:L3 (STATIC) -> ./app (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/search-analytics-service/src/config/env.config.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 53
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L52 | const | env
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L31 | DATA_PROVIDER: z.string().trim().min(1).max(32).default('opta'),
+  [PAYLOAD_BRANCH] (1 hits):
+    L6 | const appEnv = process.env.APP_ENV || process.env.NODE_ENV || 'development';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/config/redis.config.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 16
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | ioredis
+  L2 | REL | STATIC | ./env.config
+  L3 | REL | STATIC | ../utils/logger
+EXPORTS (1): line | kind | name
+  L5 | const | redisClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (3 hits):
+    L1 | import Redis from 'ioredis';
+    L5 | export const redisClient = new Redis(env.REDIS_URL, {
+    L13 | redisClient.on('error', (error) => {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/http/api-error.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 11
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | class | ApiError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | ApiError | Public | extends Error | 1-10 | 10 | - | -
+  CONSTRUCTOR | ApiError.constructor | Public | - | 2-9 | 8 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/index.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 38
+IMPORTS: relative=5 | package=1
+  L1 | REL | STATIC | ./search/app-search-catalog.client
+  L2 | PKG | STATIC | node:http
+  L3 | REL | STATIC | ./app
+  L4 | REL | STATIC | ./config/env.config
+  L5 | REL | STATIC | ./config/redis.config
+  L6 | REL | STATIC | ./utils/logger
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | warmSearchCatalogs | Local | - | 9-14 | 6 | sync | -
+  ARROW_FN | shutdown | Local | - | 23-34 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L16 | const catalogRefresh = setInterval(warmSearchCatalogs, 60000);
+  [REDIS_OR_QUEUE] (3 hits):
+    L5 | import { redisClient } from './config/redis.config';
+    L28 | await redisClient.quit();
+    L30 | redisClient.disconnect();
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/app-search-catalog.client.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 39
+IMPORTS: relative=4 | package=0
+  L1 | REL | STATIC | ../config/env.config
+  L2 | REL | STATIC | ../http/api-error
+  L3 | REL | STATIC | ./search.schema
+  L4 | REL | STATIC | ./app-search-catalog
+EXPORTS (1): line | kind | name
+  L7 | function | fetchAppSearchCatalog
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | fetchAppSearchCatalog | Public | - | 7-38 | 32 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L5 | new Map() | module-top-level | cached
+  L6 | new Map() | module-top-level | pending
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/app-search-catalog.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 99
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ./search-rank
+  L2 | REL | STATIC | ../utils/app-schedule-visibility
+  L3 | REL | STATIC | ./search.schema
+EXPORTS (5): line | kind | name
+  L6 | type | AppSearchCatalog
+  L10 | function | catalogFootballPlayerMatches
+  L13 | type | CatalogRequest
+  L22 | function | catalogContains
+  L41 | function | loadAppSearchCatalog
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Row | Local | - | 5-5 | 1 | - | -
+  TYPE | AppSearchCatalog | Public | - | 6-8 | 3 | - | -
+  FUNCTION | catalogFootballPlayerMatches | Public | - | 10-12 | 3 | sync | -
+  TYPE | CatalogRequest | Public | - | 13-13 | 1 | - | -
+  ARROW_FN | identity | Local | - | 14-14 | 1 | sync | -
+  ARROW_FN | nameKey | Local | - | 15-15 | 1 | sync | -
+  FUNCTION | add | Local | - | 16-21 | 6 | sync | -
+  FUNCTION | catalogContains | Public | - | 22-26 | 5 | sync | -
+  FUNCTION | visibleCricketLeague | Local | - | 31-35 | 5 | sync | -
+  FUNCTION | shifted | Local | - | 36-38 | 3 | sync | -
+  FUNCTION | loadAppSearchCatalog | Public | - | 41-98 | 58 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 5, 13
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 90, 91
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L14 | const identity = (value: unknown) => String(value ?? '').trim().replace(/^urn:perform:opta:(?:person
+  [PAYLOAD_BRANCH] (2 hits):
+    L20 | if (names && nameKey(row.name ?? row.fullName)) set.add(`name:${nameKey(row.name ?? row.fullName)}`)
+    L73 | if (!league?.id || !visibleCricketLeague(league) || !isAppVisibleScheduleItem(match)) continue;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/search-rank.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 22
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L6 | function | rankSearchMatches
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | rankSearchMatches | Public | - | 6-21 | 16 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/search.schema.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 53
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | zod
+  L2 | REL | STATIC | ../config/env.config
+EXPORTS (9): line | kind | name
+  L6 | const | SPORT_SLUGS
+  L7 | type | SportSlug
+  L9 | const | SPORT_IDS
+  L14 | const | SportSlugSchema
+  L19 | function | sportIdFor
+  L23 | const | SearchQuerySchema
+  L40 | type | SearchQuery
+  L42 | const | TrendingQuerySchema
+  L52 | type | TrendingQuery
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | firstValue | Local | - | 4-4 | 1 | sync | -
+  TYPE | SportSlug | Public | - | 7-7 | 1 | - | -
+  FUNCTION | sportIdFor | Public | - | 19-21 | 3 | sync | -
+  TYPE | SearchQuery | Public | - | 40-40 | 1 | - | -
+  TYPE | TrendingQuery | Public | - | 52-52 | 1 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/utils/app-schedule-visibility.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 176
+IMPORTS: relative=0 | package=0
+EXPORTS (7): line | kind | name
+  L117 | function | filterSuppressedScheduleMatches
+  L121 | function | filterSuppressedTournaments
+  L125 | const | filterAppVisibleSchedule
+  L126 | const | filterAppVisibleLeagues
+  L128 | function | isAppVisibleScheduleItem
+  L132 | function | filterAppVisiblePlayerStats
+  L148 | function | filterAppVisibleLeagueScreenPayload
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | asRecord | Local | - | 17-20 | 4 | sync | -
+  FUNCTION | asString | Local | - | 22-24 | 3 | sync | -
+  FUNCTION | getCompetitionId | Local | - | 26-32 | 7 | sync | -
+  FUNCTION | collectText | Local | - | 34-64 | 31 | sync | -
+  FUNCTION | gameTypeId | Local | - | 66-76 | 11 | sync | -
+  FUNCTION | isWomenOrTestMatch | Local | - | 78-115 | 38 | sync | -
+  FUNCTION | filterSuppressedScheduleMatches | Public | - | 117-119 | 3 | sync | -
+  FUNCTION | filterSuppressedTournaments | Public | - | 121-123 | 3 | sync | -
+  FUNCTION | isAppVisibleScheduleItem | Public | - | 128-130 | 3 | sync | -
+  FUNCTION | filterAppVisiblePlayerStats | Public | - | 132-146 | 15 | sync | -
+  FUNCTION | filterAppVisibleLeagueScreenPayload | Public | - | 148-175 | 28 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L9 | new Set() | module-top-level | SUPPRESSED_OPTA_COMPETITION_IDS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (7 hits):
+    L18 | if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    L69 | const raw = row?.gameTypeId ?? row?.game_type_id ?? sportEvent?.game_type_id;
+    L138 | id: row.arena_tournament_id ?? row.tournamentId ?? row.competitionId,
+    L139 | name: row.competition_name ?? row.competitionName ?? row.tournamentName
+    L142 | matchType: row.matchType ?? row.match_type ?? row.format,
+    L167 | const fallback = asRecord(leagues[0]);
+    L171 | selectedLeagueId: fallback?.id ?? null,
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/utils/logger.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 10
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | pino
+EXPORTS (1): line | kind | name
+  L3 | const | logger
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,306 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/controllers/leaderboard.controller.ts, services/schedule-match-service/src/services/opta-metrics.service.ts, services/schedule-match-service/src/services/leaderboard-format.util.ts, services/schedule-match-service/src/cache/request-collapse.ts
+Code files scanned (excluding tests): 4
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/schedule-match-service | API_ROUTER | services/schedule-match-service/src/controllers/leaderboard.controller.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/schedule-match-service/src/controllers/leaderboard.controller.ts -> services/schedule-match-service/src/cache/request-collapse.ts (L3, STATIC)
+    services/schedule-match-service/src/controllers/leaderboard.controller.ts -> services/schedule-match-service/src/services/opta-metrics.service.ts (L6, STATIC)
+    services/schedule-match-service/src/services/leaderboard-format.util.ts -> services/schedule-match-service/src/services/opta-metrics.service.ts (L1, STATIC)
+    services/schedule-match-service/src/services/opta-metrics.service.ts -> services/schedule-match-service/src/cache/request-collapse.ts (L4, STATIC)
+    services/schedule-match-service/src/services/opta-metrics.service.ts -> services/schedule-match-service/src/services/leaderboard-format.util.ts (L20, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/controllers/leaderboard.controller.ts | API_ROUTER | 123 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/cache/request-collapse.ts:L1 (STATIC) -> ../config/redis.config (outside scanned batch)
+    services/schedule-match-service/src/cache/request-collapse.ts:L2 (STATIC) -> ../utils/logger (outside scanned batch)
+    services/schedule-match-service/src/controllers/leaderboard.controller.ts:L2 (STATIC) -> ../cache/cache-registry.service (outside scanned batch)
+    services/schedule-match-service/src/controllers/leaderboard.controller.ts:L4 (STATIC) -> ../config/env.config (outside scanned batch)
+    services/schedule-match-service/src/controllers/leaderboard.controller.ts:L5 (STATIC) -> ../dtos/query-filter.dto (outside scanned batch)
+    services/schedule-match-service/src/controllers/leaderboard.controller.ts:L7 (STATIC) -> ../utils/pagination (outside scanned batch)
+    services/schedule-match-service/src/controllers/leaderboard.controller.ts:L8 (STATIC) -> ../services/match-query.service (outside scanned batch)
+    services/schedule-match-service/src/controllers/leaderboard.controller.ts:L9 (STATIC) -> ../utils/app-schedule-visibility (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L1 (STATIC) -> ./cricket-initial-standings (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L2 (STATIC) -> ./cricket-standings-reader (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L3 (STATIC) -> ./cricket-scorecard-leaderboard (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L5 (STATIC) -> ../utils/live-opta-scorecard (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L6 (STATIC) -> ../cache/match-feature.keys (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L8 (STATIC) -> ../utils/cricket-standings-scope (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L10 (STATIC) -> ../cache/cache-registry.service (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L11 (STATIC) -> ../config/env.config (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L12 (STATIC) -> ../dtos/query-filter.dto (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L13 (STATIC) -> ../integrations/sdapi.client (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L14 (STATIC) -> ../utils/logger (outside scanned batch)
+    services/schedule-match-service/src/services/opta-metrics.service.ts:L15 (STATIC) -> ../utils/tournament-id (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/cache/request-collapse.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 88
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../config/redis.config
+  L2 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L11 | function | singleflight
+  L27 | function | collapseCacheMiss
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | sleep | Local | - | 6-6 | 1 | sync | -
+  FUNCTION | singleflight | Public | - | 11-22 | 12 | async | -
+  FUNCTION | collapseCacheMiss | Public | - | 27-87 | 61 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: collapseCacheMiss (L27-87, 61 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L44-86 | 43 | async | singleflight(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L4 | new Map() | module-top-level | inflight
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L6 | const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  [REDIS_OR_QUEUE] (5 hits):
+    L1 | import { redisClient } from '../config/redis.config';
+    L27 | export async function collapseCacheMiss<T>(options: {
+    L53 | const result = await redisClient.set(lockKey, token, 'EX', lockTtlSec, 'NX');
+    L77 | const current = await redisClient.get(lockKey);
+    L79 | await redisClient.del(lockKey);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/schedule-match-service/src/controllers/leaderboard.controller.ts | deploy_unit: services/schedule-match-service | unit_type: API_ROUTER | total lines: 123
+IMPORTS: relative=8 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ../cache/cache-registry.service
+  L3 | REL | STATIC | ../cache/request-collapse
+  L4 | REL | STATIC | ../config/env.config
+  L5 | REL | STATIC | ../dtos/query-filter.dto
+  L6 | REL | STATIC | ../services/opta-metrics.service
+  L7 | REL | STATIC | ../utils/pagination
+  L8 | REL | STATIC | ../services/match-query.service
+  L9 | REL | STATIC | ../utils/app-schedule-visibility
+EXPORTS (2): line | kind | name
+  L11 | class | LeaderboardController
+  L122 | const | leaderboardController
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | LeaderboardController | Public | - | 11-120 | 110 | - | -
+  METHOD | LeaderboardController.getLeaderboard | Public | - | 16-119 | 104 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: LeaderboardController.getLeaderboard (L16-119, 104 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L36-106 | 71 | async | collapseCacheMiss({ buildAndCache })
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 57, 71
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (8 hits):
+    L2 | import { cacheRegistryService } from '../cache/cache-registry.service';
+    L3 | import { collapseCacheMiss } from '../cache/request-collapse';
+    L26 | const cacheKey = cacheRegistryService.generateQueryHash('leaderboard_screen_v7', queryDto);
+    L28 | const cached = await cacheRegistryService.getCached<Record<string, unknown>>(cacheKey);
+    L33 | const responsePayload = await collapseCacheMiss({
+    L35 | getCached: () => cacheRegistryService.getCached<Record<string, unknown>>(cacheKey),
+    L51 | await cacheRegistryService.setCached(cacheKey, emptyPayload, env.CACHE_SCHEDULE_TTL_SEC);
+    L99 | await cacheRegistryService.setCached(
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L6 | import { optaMetricsService } from '../services/opta-metrics.service';
+  [PAYLOAD_BRANCH] (2 hits):
+    L18 | const requestedId = String(req.query.competitionId || req.query.tournamentId || req.query.compId || 
+    L56 | leagues.find((l) => l.id === requestedId || l.name === requestedId) ||
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/schedule-match-service/src/services/leaderboard-format.util.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 90
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./opta-metrics.service.js
+EXPORTS (3): line | kind | name
+  L30 | function | formatLeaderboardCategories
+  L71 | function | leaderboardHasRenderableData
+  L78 | function | resolveMetricList
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | formatLeaderboardCategories | Public | - | 30-68 | 39 | sync | -
+  FUNCTION | leaderboardHasRenderableData | Public | - | 71-76 | 6 | sync | -
+  FUNCTION | resolveMetricList | Public | - | 78-89 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | import type { PerformerItem } from './opta-metrics.service.js';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/schedule-match-service/src/services/opta-metrics.service.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 734 | FAT_FILE_CANDIDATE
+IMPORTS: relative=14 | package=2
+  L1 | REL | STATIC | ./cricket-initial-standings
+  L2 | REL | STATIC | ./cricket-standings-reader
+  L3 | REL | STATIC | ./cricket-scorecard-leaderboard
+  L4 | REL | STATIC | ../cache/request-collapse
+  L5 | REL | STATIC | ../utils/live-opta-scorecard
+  L6 | REL | STATIC | ../cache/match-feature.keys
+  L7 | PKG | STATIC | @arena/s3-client
+  L8 | REL | STATIC | ../utils/cricket-standings-scope
+  L9 | PKG | STATIC | @supabase/supabase-js
+  L10 | REL | STATIC | ../cache/cache-registry.service
+  L11 | REL | STATIC | ../config/env.config
+  L12 | REL | STATIC | ../dtos/query-filter.dto
+  L13 | REL | STATIC | ../integrations/sdapi.client
+  L14 | REL | STATIC | ../utils/logger
+  L15 | REL | STATIC | ../utils/tournament-id
+  L20 | REL | STATIC | ./leaderboard-format.util.js
+EXPORTS (5): line | kind | name
+  L26 | named-export | leaderboardHasRenderableData
+  L28 | type | StandingsItem
+  L42 | type | PerformerItem
+  L77 | class | OptaMetricsService
+  L733 | const | optaMetricsService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | StandingsItem | Public | - | 28-40 | 13 | - | -
+  INTERFACE | PerformerItem | Public | - | 42-60 | 19 | - | -
+  FUNCTION | metricsSourceKey | Local | - | 62-62 | 1 | sync | -
+  FUNCTION | isStandingsArray | Local | - | 64-66 | 3 | sync | -
+  FUNCTION | flattenCachedStandings | Local | - | 68-75 | 8 | sync | -
+  CLASS | OptaMetricsService | Public | - | 77-731 | 655 | - | -
+  CONSTRUCTOR | OptaMetricsService.constructor | Public | - | 81-86 | 6 | sync | -
+  METHOD | OptaMetricsService.#standingsKeys | Private | - | 94-97 | 4 | sync | -
+  METHOD | OptaMetricsService.#performersKeys | Private | - | 100-110 | 11 | sync | -
+  METHOD | OptaMetricsService.#readFirstStandings | Private | - | 112-119 | 8 | async | -
+  METHOD | OptaMetricsService.#readFirstPerformers | Private | - | 121-130 | 10 | async | -
+  METHOD | OptaMetricsService.hasStandingsData | Public | - | 133-174 | 42 | async | -
+  METHOD | OptaMetricsService.hasLeaderboardData | Public | - | 181-197 | 17 | async | -
+  METHOD | OptaMetricsService.getStandings | Public | - | 202-293 | 92 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | OptaMetricsService.getLeaderboard | Public | - | 298-528 | 231 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | OptaMetricsService.#calculatePointsTableFromSchedule | Private | - | 533-655 | 123 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | OptaMetricsService.#parseTM2StandingsResponse | Private | - | 657-730 | 74 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/schedule-match-service/src/services/opta-metrics.service.ts (734 LOC)
+  FAT_FUNCTION_CANDIDATE: OptaMetricsService.getStandings (L202-293, 92 LOC)
+  FAT_FUNCTION_CANDIDATE: OptaMetricsService.getLeaderboard (L298-528, 231 LOC)
+  FAT_FUNCTION_CANDIDATE: OptaMetricsService.#calculatePointsTableFromSchedule (L533-655, 123 LOC)
+  FAT_FUNCTION_CANDIDATE: OptaMetricsService.#parseTM2StandingsResponse (L657-730, 74 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L566-635 | 70 | sync | filtered.forEach(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (10): 216, 322, 325, 326, 534, 657, 657, 661, 678, 714
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (5 hits):
+    L7 | import { sourceCacheKey, s3OnlySource, scrapeCatalog } from '@arena/s3-client';
+    L62 | function metricsSourceKey(key: string): string { return s3OnlySource() ? sourceCacheKey(`cricket:cac
+    L135 | if(s3OnlySource()){
+    L206 | if(s3OnlySource() && specific){
+    L534 | const matches = await cacheRegistryService.getCached<any[]>(s3OnlySource() ? sourceCacheKey('cricket
+  [SUPABASE] (2 hits):
+    L9 | import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+    L82 | this.supabase = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+  [REDIS_OR_QUEUE] (21 hits):
+    L4 | import {collapseCacheMiss} from '../cache/request-collapse';
+    L10 | import { cacheRegistryService } from '../cache/cache-registry.service';
+    L89 | key=>cacheRegistryService.getCached(key),calendar=>this.sdapi.fetchStandings(calendar),
+    L90 | (key,raw,ttl)=>cacheRegistryService.setCached(key,raw,ttl),
+    L114 | const raw = await cacheRegistryService.getCached<unknown>(metricsSourceKey(key));
+    L123 | const map = await cacheRegistryService.getCached<Record<string, PerformerItem[]>>(metricsSourceKey(k
+    L163 | await cacheRegistryService.setCached(metricsSourceKey(`opta_standings:${cleanId}`), flat, env.CACHE_
+    L165 | await cacheRegistryService.setCached(metricsSourceKey(`opta_standings:${tournamentId}`), flat, env.C
+    L216 | const cachedRaw = await cacheRegistryService.getCached<any>(key);
+    L219 | if (!cachedRaw) await cacheRegistryService.setCached(key, raw, CRICKET_STANDINGS_TTL);
+    L228 | const globalRaw = await cacheRegistryService.getCached<unknown>(metricsSourceKey('opta_standings:all
+    L269 | await cacheRegistryService.setCached(
+    L275 | await cacheRegistryService.setCached(
+    L472 | await cacheRegistryService.setCached(
+    L478 | await cacheRegistryService.setCached(
+    ... (+6 more)
+  [VENDOR_OPTA_SDAPI] (11 hits):
+    L5 | import {readLiveOptaScorecard} from '../utils/live-opta-scorecard';
+    L13 | import { SdapiClient } from '../integrations/sdapi.client';
+    L79 | private sdapi: SdapiClient;
+    L85 | this.sdapi = new SdapiClient();
+    L89 | key=>cacheRegistryService.getCached(key),calendar=>this.sdapi.fetchStandings(calendar),
+    L144 | const sdapiRes = await this.sdapi.fetchStandings(tournamentId);
+    L217 | const raw = cachedRaw ?? await this.sdapi.fetchStandings(tournamentId);
+    L250 | const sdapiRes = await this.sdapi.fetchStandings(tournamentId);
+    L322 | const sdapiRes = (await this.sdapi.fetchTopPerformers(tournamentId)) as any;
+    L510 | fetchFixturesAndResults: id => this.sdapi.fetchFixturesAndResults(id),
+    L514 | await this.sdapi.fetchScorecard(id)
+  [UI_PRESENTATION_LEAK] (8 hits):
+    L399 | valStr = runs > 0 ? `${runs} Runs` : p.value ? `${p.value}` : `${runs}`;
+    L401 | valStr = wkts > 0 ? `${wkts} Wkts` : p.value ? `${p.value}` : `${wkts}`;
+    L406 | else if (catKey === 'most_fours') valStr = fours > 0 ? `${fours} Fours` : `${fours}`;
+    L407 | else if (catKey === 'most_sixes') valStr = sixes > 0 ? `${sixes} Sixes` : `${sixes}`;
+    L448 | item.value = `${item.runsScored} Runs`;
+    L453 | item.value = `${item.wicketsTaken} Wkts`;
+    L458 | item.value = `${item.foursScored} Fours`;
+    L460 | item.value = `${item.sixesScored} Sixes`;
+  [PAYLOAD_BRANCH] (42 hits):
+    L70 | if (typeof value === 'object' && value !== null && 'groups' in value) {
+    L194 | !!category && typeof category === 'object' && 'leaders' in category &&
+    L359 | const pId = String(p.id || p.playerId || p.opId || `${p.playerKnownName}_${idx}`);
+    L365 | const team = String(p.teamName || p.team?.name || 'Team');
+    L367 | const runs = Number(p.runsScored ?? p.runs ?? 0);
+    L368 | const wkts = Number(p.wicketsTaken ?? p.wickets ?? 0);
+    L369 | const econ = Number(p.bowlingEcon ?? p.economy ?? 0);
+    L370 | const sr = Number(p.strikeRate ?? p.sr ?? 0);
+    L371 | const fours = Number(p.foursScored ?? p.fours ?? 0);
+    L372 | const sixes = Number(p.sixesScored ?? p.sixeScored ?? p.sixes ?? 0);
+    L373 | const avg = Number(p.bowlingAverage ?? p.average ?? 0);
+    L393 | imageUrl: p.imageUrl || p.image || existing.imageUrl || ''
+    L425 | imageUrl: p.imageUrl || p.image || ''
+    L447 | if (catKey === 'top_scorers' && (!item.value || item.value === '0' || item.value === '0 Runs')) {
+    L451 | (!item.value || item.value === '0' || item.value === '0 Wkts')
+    ... (+27 more)
+  [DORMANT_OR_MODE_GATED] (4 hits):
+    L62 | function metricsSourceKey(key: string): string { return s3OnlySource() ? sourceCacheKey(`cricket:cac
+    L135 | if(s3OnlySource()){
+    L206 | if(s3OnlySource() && specific){
+    L534 | const matches = await cacheRegistryService.getCached<any[]>(s3OnlySource() ? sourceCacheKey('cricket
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,74 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-reference/tactical-analysis.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-reference/tactical-analysis.ts | DORMANT_OR_EXTERNAL_CALLER | 380 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/gev-reference/tactical-analysis.ts:L1 (STATIC) -> ../../dtos/gev-replay.dto (outside scanned batch)
+    services/football-service/src/services/gev-reference/tactical-analysis.ts:L2 (STATIC) -> ../../dtos/opta-archive.dto (outside scanned batch)
+    services/football-service/src/services/gev-reference/tactical-analysis.ts:L3 (STATIC) -> ./analysis (outside scanned batch)
+    services/football-service/src/services/gev-reference/tactical-analysis.ts:L19 (STATIC) -> ./dribbles (outside scanned batch)
+    services/football-service/src/services/gev-reference/tactical-analysis.ts:L20 (STATIC) -> ../opta-archive-motion.service (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-reference/tactical-analysis.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 380 | FAT_FILE_CANDIDATE
+IMPORTS: relative=5 | package=0
+  L1 | REL | STATIC | ../../dtos/gev-replay.dto
+  L2 | REL | STATIC | ../../dtos/opta-archive.dto
+  L3 | REL | STATIC | ./analysis
+  L19 | REL | STATIC | ./dribbles
+  L20 | REL | STATIC | ../opta-archive-motion.service
+EXPORTS (2): line | kind | name
+  L31 | type | ReplayTacticalAnalysis
+  L77 | function | buildReplayTacticalAnalysis
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Point | Local | - | 22-22 | 1 | - | -
+  TYPE | Actor | Local | - | 23-30 | 8 | - | -
+  INTERFACE | ReplayTacticalAnalysis | Public | - | 31-57 | 27 | - | -
+  ARROW_FN | role | Local | - | 58-67 | 10 | sync | -
+  ARROW_FN | world | Local | - | 68-68 | 1 | sync | -
+  ARROW_FN | normalized | Local | - | 69-72 | 4 | sync | -
+  ARROW_FN | finite | Local | - | 73-73 | 1 | sync | -
+  ARROW_FN | sameId | Local | - | 74-74 | 1 | sync | -
+  FUNCTION | buildReplayTacticalAnalysis | Public | - | 77-379 | 303 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/gev-reference/tactical-analysis.ts (380 LOC)
+  FAT_FUNCTION_CANDIDATE: buildReplayTacticalAnalysis (L77-379, 303 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (13): 168, 169, 175, 261, 265, 265, 266, 301, 307, 313, 321, 328, 376
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 231
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L2 | import type { OptaCanonicalEvent, OptaPlayer } from '../../dtos/opta-archive.dto';
+    L20 | import { eventMatchClockMs } from '../opta-archive-motion.service';
+  [PAYLOAD_BRANCH] (3 hits):
+    L101 | shirt: Number(o.number || r?.number) || 0,
+    L185 | if (t < 0 || q.x == null || q.y == null || !Number.isFinite(x) || !Number.isFinite(y)) continue;
+    L341 | if(!pass || !q || q.x==null || q.y==null || q['140']==null || q['141']==null) return undefined;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

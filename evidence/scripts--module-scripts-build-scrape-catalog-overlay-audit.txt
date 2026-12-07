@@ -1,0 +1,76 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/build-scrape-catalog-overlay.cjs
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/build-scrape-catalog-overlay.cjs | DORMANT_OR_EXTERNAL_CALLER | 223 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/build-scrape-catalog-overlay.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 223
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | option | Local | - | 18-18 | 1 | sync | -
+  ARROW_FN | list | Local | - | 26-26 | 1 | sync | -
+  ARROW_FN | logical | Local | - | 27-27 | 1 | sync | -
+  ARROW_FN | seasonPrefixOf | Local | - | 28-31 | 4 | sync | -
+  FUNCTION | read | Local | - | 32-44 | 13 | async | -
+  FUNCTION | parallel | Local | - | 45-54 | 10 | async | -
+  FUNCTION | listPrefix | Local | - | 55-67 | 13 | async | -
+  ARROW_FN | newestByLogical | Local | - | 69-76 | 8 | sync | -
+  FUNCTION | build | Local | - | 77-181 | 105 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | publish | Local | - | 185-194 | 10 | async | -
+  FUNCTION | scraperCursor | Local | - | 195-198 | 4 | async | -
+  FUNCTION | runOnce | Local | - | 199-204 | 6 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: build (L77-181, 105 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L25 | new Map() | module-top-level | objectVersions
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L220 | await new Promise((resolve) => setTimeout(resolve, watchMinutes * 60_000));
+  [S3_STORAGE] (7 hits):
+    L15 | const { S3Client, ListObjectsV2Command, GetObjectCommand, HeadObjectCommand, PutObjectCommand } = re
+    L23 | const client = new S3Client({ region: process.env.AWS_REGION || 'ap-south-1', maxAttempts: 3 });
+    L37 | const result = await client.send(new GetObjectCommand({ Bucket: bucket, Key: key }), { abortSignal: 
+    L59 | const page = await client.send(new ListObjectsV2Command({ Bucket: bucket, Prefix: prefix, Continuati
+    L189 | await client.send(new PutObjectCommand({ Bucket: processedBucket, Key: `${key}.summary.json`, Conten
+    L191 | await client.send(new PutObjectCommand({ Bucket: processedBucket, Key: `${key}.json.gz`, ContentType
+    L196 | const head = await client.send(new HeadObjectCommand({ Bucket: bucket, Key: `${continuous}_state/cur
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L21 | const bucket = process.env.S3_SCRAPE_BUCKET || 'scrape-opta-data';
+  [SYNC_IO_OR_CPU_BLOCK] (1 hits):
+    L176 | await fs.writeFile(file + '.tmp', gzipSync(JSON.stringify(catalog), { level: 9 }));
+  [JSON_PARSE_SITES] (2 hits):
+    L35 | if ((await fs.readFile(file + '.version', 'utf8')) === objectVersions.get(key)) return JSON.parse(aw
+    L39 | const data = JSON.parse(text);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

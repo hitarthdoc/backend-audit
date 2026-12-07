@@ -1,0 +1,1064 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/search-analytics-service
+Code files scanned (excluding tests): 25
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/search-analytics-service | API_ROUTER | services/search-analytics-service/src/app.ts
+  services/search-analytics-service | API_ROUTER | services/search-analytics-service/src/search/search.routes.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/search-analytics-service/src/app.ts -> services/search-analytics-service/src/middleware/error-handler.ts (L2, STATIC)
+    services/search-analytics-service/src/app.ts -> services/search-analytics-service/src/middleware/internal-gateway-auth.ts (L3, STATIC)
+    services/search-analytics-service/src/app.ts -> services/search-analytics-service/src/search/search.routes.ts (L4, STATIC)
+    services/search-analytics-service/src/cache/search-cache.ts -> services/search-analytics-service/src/cache/search-memory-cache.ts (L1, STATIC)
+    services/search-analytics-service/src/cache/search-cache.ts -> services/search-analytics-service/src/config/env.config.ts (L3, STATIC)
+    services/search-analytics-service/src/cache/search-cache.ts -> services/search-analytics-service/src/config/redis.config.ts (L4, STATIC)
+    services/search-analytics-service/src/cache/search-cache.ts -> services/search-analytics-service/src/utils/logger.ts (L5, STATIC)
+    services/search-analytics-service/src/config/redis.config.ts -> services/search-analytics-service/src/config/env.config.ts (L2, STATIC)
+    services/search-analytics-service/src/config/redis.config.ts -> services/search-analytics-service/src/utils/logger.ts (L3, STATIC)
+    services/search-analytics-service/src/config/supabase.config.ts -> services/search-analytics-service/src/config/env.config.ts (L2, STATIC)
+    services/search-analytics-service/src/index.ts -> services/search-analytics-service/src/search/app-search-catalog.client.ts (L1, STATIC)
+    services/search-analytics-service/src/index.ts -> services/search-analytics-service/src/app.ts (L3, STATIC)
+    services/search-analytics-service/src/index.ts -> services/search-analytics-service/src/config/env.config.ts (L4, STATIC)
+    services/search-analytics-service/src/index.ts -> services/search-analytics-service/src/config/redis.config.ts (L5, STATIC)
+    services/search-analytics-service/src/index.ts -> services/search-analytics-service/src/utils/logger.ts (L6, STATIC)
+    services/search-analytics-service/src/middleware/error-handler.ts -> services/search-analytics-service/src/http/api-error.ts (L3, STATIC)
+    services/search-analytics-service/src/middleware/error-handler.ts -> services/search-analytics-service/src/utils/logger.ts (L4, STATIC)
+    services/search-analytics-service/src/middleware/internal-gateway-auth.ts -> services/search-analytics-service/src/config/env.config.ts (L3, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.client.ts -> services/search-analytics-service/src/config/env.config.ts (L1, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.client.ts -> services/search-analytics-service/src/http/api-error.ts (L2, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.client.ts -> services/search-analytics-service/src/search/search.schema.ts (L3, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.client.ts -> services/search-analytics-service/src/search/app-search-catalog.ts (L4, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.ts -> services/search-analytics-service/src/search/search-rank.ts (L1, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.ts -> services/search-analytics-service/src/utils/app-schedule-visibility.ts (L2, STATIC)
+    services/search-analytics-service/src/search/app-search-catalog.ts -> services/search-analytics-service/src/search/search.schema.ts (L3, STATIC)
+    services/search-analytics-service/src/search/cricket-player-availability.client.ts -> services/search-analytics-service/src/config/env.config.ts (L1, STATIC)
+    services/search-analytics-service/src/search/cricket-player-availability.client.ts -> services/search-analytics-service/src/utils/logger.ts (L2, STATIC)
+    services/search-analytics-service/src/search/football-player-availability.client.ts -> services/search-analytics-service/src/config/env.config.ts (L1, STATIC)
+    services/search-analytics-service/src/search/football-player-availability.client.ts -> services/search-analytics-service/src/utils/logger.ts (L2, STATIC)
+    services/search-analytics-service/src/search/football-player-availability.client.ts -> services/search-analytics-service/src/search/search-football-ids.ts (L3, STATIC)
+    services/search-analytics-service/src/search/search.routes.ts -> services/search-analytics-service/src/cache/search-cache.ts (L2, STATIC)
+    services/search-analytics-service/src/search/search.routes.ts -> services/search-analytics-service/src/search/search.schema.ts (L3, STATIC)
+    services/search-analytics-service/src/search/search.routes.ts -> services/search-analytics-service/src/search/search.service.ts (L4, STATIC)
+    services/search-analytics-service/src/search/search.schema.ts -> services/search-analytics-service/src/config/env.config.ts (L2, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/search/cricket-browse-selection.ts (L1, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/search/app-search-catalog.client.ts (L2, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/search/app-search-catalog.ts (L3, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/utils/player-portrait.ts (L4, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/config/env.config.ts (L5, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/search/search-rank.ts (L6, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/config/supabase.config.ts (L7, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/http/api-error.ts (L8, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/utils/asset-url.ts (L9, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/utils/logger.ts (L10, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/search/search.schema.ts (L11, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/search/sport-trending.client.ts (L18, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/utils/app-schedule-visibility.ts (L19, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/search/search-football-ids.ts (L20, STATIC)
+    services/search-analytics-service/src/search/search.service.ts -> services/search-analytics-service/src/search/cricket-player-availability.client.ts (L30, STATIC)
+    services/search-analytics-service/src/search/sport-trending.client.ts -> services/search-analytics-service/src/config/env.config.ts (L1, STATIC)
+    services/search-analytics-service/src/search/sport-trending.client.ts -> services/search-analytics-service/src/utils/logger.ts (L2, STATIC)
+    services/search-analytics-service/src/search/sport-trending.client.ts -> services/search-analytics-service/src/search/search.schema.ts (L3, STATIC)
+    services/search-analytics-service/src/utils/asset-url.ts -> services/search-analytics-service/src/config/env.config.ts (L1, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/search-analytics-service/src/index.ts | DORMANT_OR_EXTERNAL_CALLER | 38 LOC
+    services/search-analytics-service/src/search/football-player-availability.client.ts | DORMANT_OR_EXTERNAL_CALLER | 68 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/search-analytics-service/src/utils/player-portrait.ts:L1 (STATIC) -> ../data/verified-player-portraits.json (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/search-analytics-service/src/app.ts | deploy_unit: services/search-analytics-service | unit_type: API_ROUTER | total lines: 20
+IMPORTS: relative=3 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ./middleware/error-handler
+  L3 | REL | STATIC | ./middleware/internal-gateway-auth
+  L4 | REL | STATIC | ./search/search.routes
+EXPORTS (1): line | kind | name
+  L6 | const | app
+EXTRACTED_HTTP_ROUTES (3): line | method | path | callee
+  L14 | GET | /health | app.get
+  L15 | GET | /api/v1/search/health | app.get
+  L18 | USE | /api/v1/search | app.use
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | health | Local | - | 11-12 | 2 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (6 hits):
+    L9 | app.use(express.json({ limit: '32kb' }));
+    L14 | app.get('/health', health);
+    L15 | app.get('/api/v1/search/health', health);
+    L17 | app.use(requireInternalGateway);
+    L18 | app.use('/api/v1/search', searchRoutes);
+    L19 | app.use(errorHandler);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/cache/search-cache.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 80
+IMPORTS: relative=4 | package=1
+  L1 | REL | STATIC | ./search-memory-cache
+  L2 | PKG | STATIC | node:crypto
+  L3 | REL | STATIC | ../config/env.config
+  L4 | REL | STATIC | ../config/redis.config
+  L5 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L11 | function | searchCacheKey
+  L26 | function | cachedSearch
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | sleep | Local | - | 9-9 | 1 | sync | -
+  FUNCTION | searchCacheKey | Public | - | 11-14 | 4 | sync | -
+  FUNCTION | readCache | Local | - | 16-24 | 9 | async | -
+  FUNCTION | cachedSearch | Public | - | 26-79 | 54 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L8 | new Map() | module-top-level | inflight
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L9 | const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  [REDIS_OR_QUEUE] (5 hits):
+    L4 | import { redisClient } from '../config/redis.config';
+    L18 | const raw = await redisClient.get(key);
+    L43 | ownsLock = (await redisClient.set(lockKey, token, 'EX', 5, 'NX')) === 'OK';
+    L61 | await redisClient.set(key, JSON.stringify(value), 'EX', env.SEARCH_CACHE_TTL_SEC);
+    L69 | if ((await redisClient.get(lockKey)) === token) await redisClient.del(lockKey);
+  [JSON_PARSE_SITES] (1 hits):
+    L19 | return raw ? (JSON.parse(raw) as T) : null;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/cache/search-memory-cache.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 29
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L2 | class | SearchMemoryCache
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | SearchMemoryCache | Public | - | 2-28 | 27 | - | -
+  CONSTRUCTOR | SearchMemoryCache.constructor | Public | - | 5-6 | 2 | sync | -
+  METHOD | SearchMemoryCache.get | Public | - | 7-13 | 7 | sync | -
+  METHOD | SearchMemoryCache.set | Public | - | 14-23 | 10 | sync | -
+  METHOD | SearchMemoryCache.remove | Private | - | 24-27 | 4 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L3 | new Map() | class-field | SearchMemoryCache.entries
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 21
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/config/env.config.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 53
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L52 | const | env
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L31 | DATA_PROVIDER: z.string().trim().min(1).max(32).default('opta'),
+  [PAYLOAD_BRANCH] (1 hits):
+    L6 | const appEnv = process.env.APP_ENV || process.env.NODE_ENV || 'development';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/config/redis.config.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 16
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | ioredis
+  L2 | REL | STATIC | ./env.config
+  L3 | REL | STATIC | ../utils/logger
+EXPORTS (1): line | kind | name
+  L5 | const | redisClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (3 hits):
+    L1 | import Redis from 'ioredis';
+    L5 | export const redisClient = new Redis(env.REDIS_URL, {
+    L13 | redisClient.on('error', (error) => {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/config/supabase.config.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 7
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | @supabase/supabase-js
+  L2 | REL | STATIC | ./env.config
+EXPORTS (1): line | kind | name
+  L4 | const | supabaseAdmin
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L1 | import { createClient } from '@supabase/supabase-js';
+    L4 | export const supabaseAdmin = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/http/api-error.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 11
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | class | ApiError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | ApiError | Public | extends Error | 1-10 | 10 | - | -
+  CONSTRUCTOR | ApiError.constructor | Public | - | 2-9 | 8 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/index.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 38
+IMPORTS: relative=5 | package=1
+  L1 | REL | STATIC | ./search/app-search-catalog.client
+  L2 | PKG | STATIC | node:http
+  L3 | REL | STATIC | ./app
+  L4 | REL | STATIC | ./config/env.config
+  L5 | REL | STATIC | ./config/redis.config
+  L6 | REL | STATIC | ./utils/logger
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | warmSearchCatalogs | Local | - | 9-14 | 6 | sync | -
+  ARROW_FN | shutdown | Local | - | 23-34 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L16 | const catalogRefresh = setInterval(warmSearchCatalogs, 60000);
+  [REDIS_OR_QUEUE] (3 hits):
+    L5 | import { redisClient } from './config/redis.config';
+    L28 | await redisClient.quit();
+    L30 | redisClient.disconnect();
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/middleware/error-handler.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 25
+IMPORTS: relative=2 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | zod
+  L3 | REL | STATIC | ../http/api-error
+  L4 | REL | STATIC | ../utils/logger
+EXPORTS (1): line | kind | name
+  L6 | const | errorHandler
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | errorHandler | Public | - | 6-24 | 19 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/middleware/internal-gateway-auth.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 23
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | node:crypto
+  L2 | PKG | STATIC | express
+  L3 | REL | STATIC | ../config/env.config
+EXPORTS (2): line | kind | name
+  L5 | function | safeTokenEqual
+  L11 | function | requireInternalGateway
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | safeTokenEqual | Public | - | 5-9 | 5 | sync | -
+  FUNCTION | requireInternalGateway | Public | - | 11-22 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/app-search-catalog.client.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 39
+IMPORTS: relative=4 | package=0
+  L1 | REL | STATIC | ../config/env.config
+  L2 | REL | STATIC | ../http/api-error
+  L3 | REL | STATIC | ./search.schema
+  L4 | REL | STATIC | ./app-search-catalog
+EXPORTS (1): line | kind | name
+  L7 | function | fetchAppSearchCatalog
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | fetchAppSearchCatalog | Public | - | 7-38 | 32 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L5 | new Map() | module-top-level | cached
+  L6 | new Map() | module-top-level | pending
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/app-search-catalog.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 99
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ./search-rank
+  L2 | REL | STATIC | ../utils/app-schedule-visibility
+  L3 | REL | STATIC | ./search.schema
+EXPORTS (5): line | kind | name
+  L6 | type | AppSearchCatalog
+  L10 | function | catalogFootballPlayerMatches
+  L13 | type | CatalogRequest
+  L22 | function | catalogContains
+  L41 | function | loadAppSearchCatalog
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Row | Local | - | 5-5 | 1 | - | -
+  TYPE | AppSearchCatalog | Public | - | 6-8 | 3 | - | -
+  FUNCTION | catalogFootballPlayerMatches | Public | - | 10-12 | 3 | sync | -
+  TYPE | CatalogRequest | Public | - | 13-13 | 1 | - | -
+  ARROW_FN | identity | Local | - | 14-14 | 1 | sync | -
+  ARROW_FN | nameKey | Local | - | 15-15 | 1 | sync | -
+  FUNCTION | add | Local | - | 16-21 | 6 | sync | -
+  FUNCTION | catalogContains | Public | - | 22-26 | 5 | sync | -
+  FUNCTION | visibleCricketLeague | Local | - | 31-35 | 5 | sync | -
+  FUNCTION | shifted | Local | - | 36-38 | 3 | sync | -
+  FUNCTION | loadAppSearchCatalog | Public | - | 41-98 | 58 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 5, 13
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 90, 91
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L14 | const identity = (value: unknown) => String(value ?? '').trim().replace(/^urn:perform:opta:(?:person
+  [PAYLOAD_BRANCH] (2 hits):
+    L20 | if (names && nameKey(row.name ?? row.fullName)) set.add(`name:${nameKey(row.name ?? row.fullName)}`)
+    L73 | if (!league?.id || !visibleCricketLeague(league) || !isAppVisibleScheduleItem(match)) continue;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/cricket-browse-selection.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 23
+IMPORTS: relative=0 | package=0
+EXPORTS (3): line | kind | name
+  L2 | function | cricketBrowseCountry
+  L9 | function | selectCricketBrowsePlayers
+  L18 | function | selectCricketBrowseTeams
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | cricketBrowseCountry | Public | - | 2-8 | 7 | sync | -
+  FUNCTION | selectCricketBrowsePlayers | Public | - | 9-17 | 9 | sync | -
+  FUNCTION | selectCricketBrowseTeams | Public | - | 18-22 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/cricket-player-availability.client.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 53
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../config/env.config
+  L2 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L4 | type | CricketPlayerAvailability
+  L8 | function | fetchAvailableCricketPlayers
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | CricketPlayerAvailability | Public | - | 4-6 | 3 | - | -
+  FUNCTION | fetchAvailableCricketPlayers | Public | - | 8-52 | 45 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L14 | const timer = setTimeout(() => controller.abort(), 1_500);
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L47 | logger.warn({ error }, 'Unable to filter cricket search by SDAPI availability');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/football-player-availability.client.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 68
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../config/env.config
+  L2 | REL | STATIC | ../utils/logger
+  L3 | REL | STATIC | ./search-football-ids
+EXPORTS (1): line | kind | name
+  L16 | function | fetchAvailableFootballPlayers
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | AvailabilityPayload | Local | - | 8-14 | 7 | - | -
+  FUNCTION | fetchAvailableFootballPlayers | Public | - | 16-67 | 52 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L21 | const timer = setTimeout(() => controller.abort(), 1_500);
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L62 | logger.warn({ error, query }, 'Unable to filter football search by SDAPI availability');
+  [PAYLOAD_BRANCH] (1 hits):
+    L57 | dateOfBirth: String(player.dateOfBirth ?? '').slice(0, 10) || null,
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/search-football-ids.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 348
+IMPORTS: relative=0 | package=0
+EXPORTS (16): line | kind | name
+  L4 | function | optaFootballSearchPersonId
+  L14 | function | soccerdataFootballSearchPersonId
+  L22 | function | footballSearchFeedPersonId
+  L26 | function | foldFootballSearchName
+  L41 | function | footballSearchSignificantLastName
+  L51 | function | footballSearchLastNames
+  L59 | function | indexFootballSearchTwins
+  L91 | function | footballSearchTwinNames
+  L105 | function | footballSearchMetricsIds
+  L136 | type | AvailableFootballSearchPlayer
+  L147 | function | retainAvailableFootballSearchRows
+  L213 | type | FootballPlayerAvailability
+  L221 | function | combineFootballSearchRows
+  L249 | function | dedupeFootballSearchRows
+  L312 | function | footballSearchDisplayName
+  L333 | function | footballSearchLogoUrl
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | optaFootballSearchPersonId | Public | - | 4-11 | 8 | sync | -
+  FUNCTION | soccerdataFootballSearchPersonId | Public | - | 14-20 | 7 | sync | -
+  FUNCTION | footballSearchFeedPersonId | Public | - | 22-24 | 3 | sync | -
+  FUNCTION | foldFootballSearchName | Public | - | 26-34 | 9 | sync | -
+  FUNCTION | footballSearchSignificantLastName | Public | - | 41-49 | 9 | sync | -
+  FUNCTION | footballSearchLastNames | Public | - | 51-57 | 7 | sync | -
+  FUNCTION | indexFootballSearchTwins | Public | - | 59-89 | 31 | sync | -
+  FUNCTION | footballSearchTwinNames | Public | - | 91-103 | 13 | sync | -
+  FUNCTION | footballSearchMetricsIds | Public | - | 105-121 | 17 | sync | -
+  TYPE | FootballSearchPresentationRow | Local | - | 123-134 | 12 | - | -
+  TYPE | AvailableFootballSearchPlayer | Public | - | 136-140 | 5 | - | -
+  FUNCTION | retainAvailableFootballSearchRows | Public | - | 147-199 | 53 | sync | -
+  FUNCTION | footballSearchIdentityKey | Local | - | 201-207 | 7 | sync | -
+  FUNCTION | footballSearchLegalName | Local | - | 209-211 | 3 | sync | -
+  TYPE | FootballPlayerAvailability | Public | - | 213-215 | 3 | - | -
+  FUNCTION | combineFootballSearchRows | Public | - | 221-242 | 22 | sync | -
+  FUNCTION | dedupeFootballSearchRows | Public | - | 249-306 | 58 | sync | -
+  FUNCTION | footballSearchDisplayName | Public | - | 312-326 | 15 | sync | -
+  FUNCTION | footballSearchLogoUrl | Public | - | 333-347 | 15 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L36 | new Set() | module-top-level | NAME_PARTICLES
+  L39 | new Set() | module-top-level | NAME_SUFFIXES
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (3): 45, 46, 47
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L1 | const OPTA_URN = /^urn:perform:opta:(?:person|player):/i;
+  [PAYLOAD_BRANCH] (5 hits):
+    L111 | footballSearchFeedPersonId(row.external_id ?? '') ??
+    L187 | return !dob || !candidateDob || candidateDob === dob;
+    L203 | footballSearchFeedPersonId(row.external_id ?? '') ??
+    L210 | return `${row.first_name ?? ''} ${row.last_name ?? ''}`.replace(/\s+/g, ' ').trim();
+    L232 | if (!id || seen.has(feed) || seen.has(id.toLowerCase())) continue;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/search-rank.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 22
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L6 | function | rankSearchMatches
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | rankSearchMatches | Public | - | 6-21 | 16 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/search.routes.ts | deploy_unit: services/search-analytics-service | unit_type: API_ROUTER | total lines: 41
+IMPORTS: relative=3 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ../cache/search-cache
+  L3 | REL | STATIC | ./search.schema
+  L4 | REL | STATIC | ./search.service
+EXPORTS (1): line | kind | name
+  L6 | const | searchRoutes
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/search.schema.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 53
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | zod
+  L2 | REL | STATIC | ../config/env.config
+EXPORTS (9): line | kind | name
+  L6 | const | SPORT_SLUGS
+  L7 | type | SportSlug
+  L9 | const | SPORT_IDS
+  L14 | const | SportSlugSchema
+  L19 | function | sportIdFor
+  L23 | const | SearchQuerySchema
+  L40 | type | SearchQuery
+  L42 | const | TrendingQuerySchema
+  L52 | type | TrendingQuery
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | firstValue | Local | - | 4-4 | 1 | sync | -
+  TYPE | SportSlug | Public | - | 7-7 | 1 | - | -
+  FUNCTION | sportIdFor | Public | - | 19-21 | 3 | sync | -
+  TYPE | SearchQuery | Public | - | 40-40 | 1 | - | -
+  TYPE | TrendingQuery | Public | - | 52-52 | 1 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/search.service.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 593 | FAT_FILE_CANDIDATE
+IMPORTS: relative=15 | package=0
+  L1 | REL | STATIC | ./cricket-browse-selection
+  L2 | REL | STATIC | ./app-search-catalog.client
+  L3 | REL | STATIC | ./app-search-catalog
+  L4 | REL | STATIC | ../utils/player-portrait
+  L5 | REL | STATIC | ../config/env.config
+  L6 | REL | STATIC | ./search-rank
+  L7 | REL | STATIC | ../config/supabase.config
+  L8 | REL | STATIC | ../http/api-error
+  L9 | REL | STATIC | ../utils/asset-url
+  L10 | REL | STATIC | ../utils/logger
+  L11 | REL | STATIC | ./search.schema
+  L18 | REL | STATIC | ./sport-trending.client
+  L19 | REL | STATIC | ../utils/app-schedule-visibility
+  L20 | REL | STATIC | ./search-football-ids
+  L30 | REL | STATIC | ./cricket-player-availability.client
+EXPORTS (6): line | kind | name
+  L35 | type | SearchResult
+  L62 | type | TrendingPlayer
+  L74 | type | TrendingTeam
+  L83 | type | TrendingResult
+  L172 | class | SearchService
+  L592 | const | searchService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | SearchResult | Public | - | 35-60 | 26 | - | -
+  TYPE | TrendingPlayer | Public | - | 62-72 | 11 | - | -
+  TYPE | TrendingTeam | Public | - | 74-81 | 8 | - | -
+  TYPE | TrendingResult | Public | - | 83-87 | 5 | - | -
+  TYPE | PlayerRow | Local | - | 89-104 | 16 | - | -
+  TYPE | TeamRow | Local | - | 106-115 | 10 | - | -
+  FUNCTION | teamLabel | Local | - | 117-119 | 3 | sync | -
+  FUNCTION | searchNameKey | Local | - | 121-129 | 9 | sync | -
+  FUNCTION | cricketSdapiPersonId | Local | - | 131-136 | 6 | sync | -
+  FUNCTION | scorePlayer | Local | - | 138-146 | 9 | sync | -
+  FUNCTION | scoreTeam | Local | - | 148-155 | 8 | sync | -
+  FUNCTION | dedupeByName | Local | - | 157-170 | 14 | sync | -
+  CLASS | SearchService | Public | - | 172-590 | 419 | - | -
+  METHOD | SearchService.withFootballMetricsIds | Private | - | 173-216 | 44 | async | -
+  METHOD | SearchService.searchAll | Public | - | 218-406 | 189 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | SearchService.getCmsTrending | Public | - | 411-516 | 106 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | SearchService.getTrending | Public | - | 521-589 | 69 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/search-analytics-service/src/search/search.service.ts (593 LOC)
+  FAT_FUNCTION_CANDIDATE: SearchService.searchAll (L218-406, 189 LOC)
+  FAT_FUNCTION_CANDIDATE: SearchService.getCmsTrending (L411-516, 106 LOC)
+  FAT_FUNCTION_CANDIDATE: SearchService.getTrending (L521-589, 69 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L466-486 | 21 | sync | rankedPlayers .map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (8 hits):
+    L7 | import { supabaseAdmin } from '../config/supabase.config';
+    L180 | const { data, error } = await supabaseAdmin
+    L195 | const extraResult = await supabaseAdmin
+    L225 | supabaseAdmin
+    L237 | supabaseAdmin
+    L258 | supabaseAdmin.from('tournaments').select('id,name,external_id,logo_url')
+    L415 | const playersQuery = supabaseAdmin.from('players')
+    L425 | supabaseAdmin
+  [VENDOR_OPTA_SDAPI] (3 hits):
+    L133 | .replace(/^urn:perform:opta:(?:person|player):/i, '')
+    L187 | logger.warn({ error }, 'Unable to map football search hits to Opta person ids');
+    L205 | 'Unable to map football search hits to Opta person ids by last name',
+  [PAYLOAD_BRANCH] (15 hits):
+    L298 | (playersResult.data ?? []).map((player) => String(player.full_name ?? '')),
+    L453 | (a.full_name ?? '').localeCompare(b.full_name ?? ''),
+    L467 | const team = (row.nationality || row.country_code || '').trim() || '—';
+    L468 | const teamCode = (row.country_code || row.nationality || '—').trim().toUpperCase();
+    L473 | : String(row.full_name ?? '').trim() || 'Unknown',
+    L476 | role: (row.role || 'Player').trim() || 'Player',
+    L493 | .sort((a, b) => scoreTeam(b) - scoreTeam(a) || (a.name ?? '').localeCompare(b.name ?? ''))
+    L496 | const name = String(row.name ?? '').trim() || 'Unknown';
+    L527 | 'CMS trending fallback failed'
+    L542 | id:String(row.id||row.providerId||''),externalId:String(row.providerId||row.id||''),
+    L543 | name:String(row.name||row.fullName||''),team:String(row.teamName||''),teamCode:'',
+    L544 | role:String(row.position||row.role||'Player'),rank:0,sport:'cricket',
+    L546 | name:row.name,logoUrl:row.photoUrl||row.imageUrl||row.logoUrl})),
+    L549 | id:String(row.id||''),name:String(row.name||''),category:String(row.name||''),
+    L550 | description:'Cricket Team',imageUrl:buildAssetUrl(row.logoUrl||row.logo_url||row.logo||row.imageUrl|
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/search/sport-trending.client.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 133
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../config/env.config
+  L2 | REL | STATIC | ../utils/logger
+  L3 | REL | STATIC | ./search.schema
+EXPORTS (4): line | kind | name
+  L5 | type | SportTrendingPlayer
+  L15 | type | SportTrendingTeam
+  L44 | function | fetchSportTrending
+  L117 | function | fillTrendingWithFallback
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | SportTrendingPlayer | Public | - | 5-13 | 9 | - | -
+  TYPE | SportTrendingTeam | Public | - | 15-22 | 8 | - | -
+  TYPE | SportTrendingPayload | Local | - | 24-28 | 5 | - | -
+  FUNCTION | normalizeCards | Local | - | 30-42 | 13 | sync | -
+  FUNCTION | fetchSportTrending | Public | - | 44-115 | 72 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | fillTrendingWithFallback | Public | - | 117-132 | 16 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: fetchSportTrending (L44-115, 72 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L56 | const timer = setTimeout(() => controller.abort(), 4000);
+  [PAYLOAD_BRANCH] (5 hits):
+    L80 | team: String(raw.team ?? '—').trim() || '—',
+    L81 | teamCode: String(raw.teamCode ?? raw.team ?? '—')
+    L85 | role: String(raw.role ?? 'Player').trim() || 'Player',
+    L119 | fallback: T[],
+    L124 | for (const item of fallback) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/utils/app-schedule-visibility.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 176
+IMPORTS: relative=0 | package=0
+EXPORTS (7): line | kind | name
+  L117 | function | filterSuppressedScheduleMatches
+  L121 | function | filterSuppressedTournaments
+  L125 | const | filterAppVisibleSchedule
+  L126 | const | filterAppVisibleLeagues
+  L128 | function | isAppVisibleScheduleItem
+  L132 | function | filterAppVisiblePlayerStats
+  L148 | function | filterAppVisibleLeagueScreenPayload
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | asRecord | Local | - | 17-20 | 4 | sync | -
+  FUNCTION | asString | Local | - | 22-24 | 3 | sync | -
+  FUNCTION | getCompetitionId | Local | - | 26-32 | 7 | sync | -
+  FUNCTION | collectText | Local | - | 34-64 | 31 | sync | -
+  FUNCTION | gameTypeId | Local | - | 66-76 | 11 | sync | -
+  FUNCTION | isWomenOrTestMatch | Local | - | 78-115 | 38 | sync | -
+  FUNCTION | filterSuppressedScheduleMatches | Public | - | 117-119 | 3 | sync | -
+  FUNCTION | filterSuppressedTournaments | Public | - | 121-123 | 3 | sync | -
+  FUNCTION | isAppVisibleScheduleItem | Public | - | 128-130 | 3 | sync | -
+  FUNCTION | filterAppVisiblePlayerStats | Public | - | 132-146 | 15 | sync | -
+  FUNCTION | filterAppVisibleLeagueScreenPayload | Public | - | 148-175 | 28 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L9 | new Set() | module-top-level | SUPPRESSED_OPTA_COMPETITION_IDS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (7 hits):
+    L18 | if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    L69 | const raw = row?.gameTypeId ?? row?.game_type_id ?? sportEvent?.game_type_id;
+    L138 | id: row.arena_tournament_id ?? row.tournamentId ?? row.competitionId,
+    L139 | name: row.competition_name ?? row.competitionName ?? row.tournamentName
+    L142 | matchType: row.matchType ?? row.match_type ?? row.format,
+    L167 | const fallback = asRecord(leagues[0]);
+    L171 | selectedLeagueId: fallback?.id ?? null,
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/utils/asset-url.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 42
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../config/env.config
+EXPORTS (1): line | kind | name
+  L19 | function | buildAssetUrl
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | usableCdnBase | Local | - | 9-17 | 9 | sync | -
+  FUNCTION | buildAssetUrl | Public | - | 19-41 | 23 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L4 | new Set() | module-top-level | DEAD_CDN_HOSTS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/utils/logger.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 10
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | pino
+EXPORTS (1): line | kind | name
+  L3 | const | logger
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/search-analytics-service/src/utils/player-portrait.ts | deploy_unit: services/search-analytics-service | unit_type: SERVICE_OR_UTIL | total lines: 25
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../data/verified-player-portraits.json
+EXPORTS (3): line | kind | name
+  L3 | function | portraitNameKey
+  L11 | function | resolvePlayerPortrait
+  L20 | function | verifiedPortraitMap
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | portraitNameKey | Public | - | 3-8 | 6 | sync | -
+  FUNCTION | resolvePlayerPortrait | Public | - | 11-18 | 8 | sync | -
+  FUNCTION | verifiedPortraitMap | Public | - | 20-24 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (2 hits):
+    L16 | return photos[String(row.id ?? '')] || photos[String(row.externalId ?? '')] ||
+    L17 | photos[`name:${portraitNameKey(String(row.name ?? ''))}`] || null;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

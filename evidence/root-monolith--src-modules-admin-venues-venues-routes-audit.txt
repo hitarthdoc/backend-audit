@@ -1,0 +1,546 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/modules/admin/venues/venues.routes.ts, src/config/env.ts, src/config/logger.ts, src/middlewares/validation.middleware.ts, src/modules/admin/venues/venues.controller.ts, src/modules/admin/venues/venues.service.ts, src/modules/admin/venues/venues.validators.ts, src/modules/sports/sports.ts, src/services/s3/client.ts, src/services/supabase/client.ts, src/utils/api-error.ts, src/utils/async-handler.ts, src/utils/response.ts, src/utils/s3.ts
+Code files scanned (excluding tests): 14
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  root-monolith | API_ROUTER | src/modules/admin/venues/venues.controller.ts
+  root-monolith | API_ROUTER | src/modules/admin/venues/venues.routes.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    src/config/logger.ts -> src/config/env.ts (L4, STATIC)
+    src/modules/admin/venues/venues.controller.ts -> src/utils/response.ts (L4, STATIC)
+    src/modules/admin/venues/venues.controller.ts -> src/modules/admin/venues/venues.service.ts (L5, STATIC)
+    src/modules/admin/venues/venues.controller.ts -> src/modules/admin/venues/venues.validators.ts (L6, STATIC)
+    src/modules/admin/venues/venues.routes.ts -> src/middlewares/validation.middleware.ts (L3, STATIC)
+    src/modules/admin/venues/venues.routes.ts -> src/utils/async-handler.ts (L4, STATIC)
+    src/modules/admin/venues/venues.routes.ts -> src/modules/admin/venues/venues.controller.ts (L5, STATIC)
+    src/modules/admin/venues/venues.routes.ts -> src/modules/admin/venues/venues.validators.ts (L6, STATIC)
+    src/modules/admin/venues/venues.service.ts -> src/config/env.ts (L4, STATIC)
+    src/modules/admin/venues/venues.service.ts -> src/modules/sports/sports.ts (L5, STATIC)
+    src/modules/admin/venues/venues.service.ts -> src/config/logger.ts (L6, STATIC)
+    src/modules/admin/venues/venues.service.ts -> src/services/s3/client.ts (L7, STATIC)
+    src/modules/admin/venues/venues.service.ts -> src/services/supabase/client.ts (L8, STATIC)
+    src/modules/admin/venues/venues.service.ts -> src/utils/api-error.ts (L9, STATIC)
+    src/modules/admin/venues/venues.service.ts -> src/utils/s3.ts (L10, STATIC)
+    src/modules/admin/venues/venues.service.ts -> src/modules/admin/venues/venues.validators.ts (L11, STATIC)
+    src/services/s3/client.ts -> src/config/env.ts (L5, STATIC)
+    src/services/s3/client.ts -> src/config/logger.ts (L6, STATIC)
+    src/services/s3/client.ts -> src/utils/api-error.ts (L7, STATIC)
+    src/services/supabase/client.ts -> src/config/env.ts (L3, STATIC)
+    src/utils/s3.ts -> src/config/env.ts (L1, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/modules/admin/venues/venues.routes.ts | API_ROUTER | 226 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/config/env.ts:L4 (STATIC) -> ./mail-from (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/config/env.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 98
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+  L4 | REL | STATIC | ./mail-from
+EXPORTS (2): line | kind | name
+  L96 | const | env
+  L97 | const | corsOrigins
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (1 hits):
+    L34 | OPTA_WEBHOOK_SECRET: z.string().optional(),
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L48 | DATA_PROVIDER: z.enum(['sportradar', 'opta']).default('sportradar'),
+    L59 | OPTA_RAW_ARCHIVE_PREFIX: z.string().default('opta-raw'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/config/logger.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 29
+IMPORTS: relative=1 | package=2
+  L1 | PKG | STATIC | pino
+  L2 | PKG | STATIC | pino
+  L4 | REL | STATIC | ./env
+EXPORTS (2): line | kind | name
+  L18 | const | logger
+  L24 | const | morganStream
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/middlewares/validation.middleware.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 10
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L4 | const | validate
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | validate | Public | - | 4-9 | 6 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/venues/venues.controller.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 54
+IMPORTS: relative=3 | package=2
+  L1 | PKG | STATIC | express
+  L2 | PKG | STATIC | zod
+  L4 | REL | STATIC | ../../../utils/response
+  L5 | REL | STATIC | ./venues.service
+  L6 | REL | STATIC | ./venues.validators
+EXPORTS (2): line | kind | name
+  L13 | class | AdminVenuesController
+  L53 | const | adminVenuesController
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | AdminVenuesController | Public | - | 13-51 | 39 | - | -
+  METHOD | AdminVenuesController.listVenues | Public | - | 14-18 | 5 | async | -
+  METHOD | AdminVenuesController.getVenue | Public | - | 20-24 | 5 | async | -
+  METHOD | AdminVenuesController.createVenue | Public | - | 26-30 | 5 | async | -
+  METHOD | AdminVenuesController.updateVenue | Public | - | 32-37 | 6 | async | -
+  METHOD | AdminVenuesController.deleteVenue | Public | - | 39-43 | 5 | async | -
+  METHOD | AdminVenuesController.generateUploadUrls | Public | - | 45-50 | 6 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (1): 15
+  NON_NULL_ASSERT (4): 22, 35, 41, 48
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/venues/venues.routes.ts | deploy_unit: root-monolith | unit_type: API_ROUTER | total lines: 226
+IMPORTS: relative=4 | package=1
+  L1 | PKG | STATIC | express
+  L3 | REL | STATIC | ../../../middlewares/validation.middleware
+  L4 | REL | STATIC | ../../../utils/async-handler
+  L5 | REL | STATIC | ./venues.controller
+  L6 | REL | STATIC | ./venues.validators
+EXPORTS (1): line | kind | name
+  L225 | const | adminVenuesRoutes
+EXTRACTED_HTTP_ROUTES (6): line | method | path | callee
+  L39 | GET | / | router.get
+  L60 | GET | /:venueId | router.get
+  L95 | POST | / | router.post
+  L150 | POST | /:venueId/images/upload-urls | router.post
+  L197 | PATCH | /:venueId | router.patch
+  L223 | DELETE | /:venueId | router.delete
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (6 hits):
+    L39 | router.get('/', validate(listVenuesQuerySchema, 'query'), asyncHandler(adminVenuesController.listVen
+    L60 | router.get('/:venueId', validate(venueIdParamSchema, 'params'), asyncHandler(adminVenuesController.g
+    L95 | router.post('/', validate(createVenueSchema), asyncHandler(adminVenuesController.createVenue));
+    L150 | router.post(
+    L197 | router.patch(
+    L223 | router.delete('/:venueId', validate(venueIdParamSchema, 'params'), asyncHandler(adminVenuesControlle
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/venues/venues.service.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 207
+IMPORTS: relative=8 | package=2
+  L1 | PKG | STATIC | crypto
+  L2 | PKG | STATIC | zod
+  L4 | REL | STATIC | ../../../config/env
+  L5 | REL | STATIC | ../../sports/sports
+  L6 | REL | STATIC | ../../../config/logger
+  L7 | REL | STATIC | ../../../services/s3/client
+  L8 | REL | STATIC | ../../../services/supabase/client
+  L9 | REL | STATIC | ../../../utils/api-error
+  L10 | REL | STATIC | ../../../utils/s3
+  L11 | REL | STATIC | ./venues.validators
+EXPORTS (2): line | kind | name
+  L82 | class | AdminVenuesService
+  L206 | const | adminVenuesService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | CreateVenueInput | Local | - | 18-18 | 1 | - | -
+  TYPE | UpdateVenueInput | Local | - | 19-19 | 1 | - | -
+  TYPE | ListVenuesInput | Local | - | 20-20 | 1 | - | -
+  TYPE | UploadUrlsInput | Local | - | 21-21 | 1 | - | -
+  FUNCTION | formatVenue | Local | - | 37-42 | 6 | sync | -
+  FUNCTION | resolveImageToKey | Local | - | 44-80 | 37 | async | -
+  CLASS | AdminVenuesService | Public | - | 82-204 | 123 | - | -
+  METHOD | AdminVenuesService.listVenues | Public | - | 83-107 | 25 | async | -
+  METHOD | AdminVenuesService.getVenue | Public | - | 109-122 | 14 | async | -
+  METHOD | AdminVenuesService.createVenue | Public | - | 124-149 | 26 | async | -
+  METHOD | AdminVenuesService.updateVenue | Public | - | 151-175 | 25 | async | -
+  METHOD | AdminVenuesService.deleteVenue | Public | - | 177-190 | 14 | async | -
+  METHOD | AdminVenuesService.generateUploadUrls | Public | - | 192-203 | 12 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 37
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L60 | response = await fetch(img, { signal: AbortSignal.timeout(15000) });
+  [PAYLOAD_BRANCH] (1 hits):
+    L106 | return { venues: (data ?? []).map(formatVenue), total: count ?? 0, page, perPage };
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/admin/venues/venues.validators.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 45
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (5): line | kind | name
+  L3 | const | venueIdParamSchema
+  L7 | const | listVenuesQuerySchema
+  L13 | const | createVenueSchema
+  L23 | const | updateVenueSchema
+  L34 | const | uploadUrlsRequestSchema
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/modules/sports/sports.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 29
+IMPORTS: relative=0 | package=0
+EXPORTS (6): line | kind | name
+  L1 | const | SPORT_SLUGS
+  L2 | type | SportSlug
+  L4 | const | SPORT_IDS
+  L9 | function | isSportSlug
+  L13 | function | sportIdFor
+  L17 | function | assertSportRecord
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | SportSlug | Public | - | 2-2 | 1 | - | -
+  FUNCTION | isSportSlug | Public | - | 9-11 | 3 | sync | -
+  FUNCTION | sportIdFor | Public | - | 13-15 | 3 | sync | -
+  FUNCTION | assertSportRecord | Public | - | 17-28 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/s3/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 104
+IMPORTS: relative=3 | package=3
+  L1 | PKG | STATIC | @aws-sdk/client-s3
+  L2 | PKG | STATIC | @aws-sdk/s3-request-presigner
+  L3 | PKG | STATIC | crypto
+  L5 | REL | STATIC | ../../config/env
+  L6 | REL | STATIC | ../../config/logger
+  L7 | REL | STATIC | ../../utils/api-error
+EXPORTS (5): line | kind | name
+  L13 | function | uploadFile
+  L48 | function | uploadBuffer
+  L66 | function | uploadContent
+  L82 | function | generatePresignedUploadUrl
+  L97 | function | deleteFile
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | uploadFile | Public | - | 13-46 | 34 | async | -
+  FUNCTION | uploadBuffer | Public | - | 48-64 | 17 | async | -
+  FUNCTION | uploadContent | Public | - | 66-80 | 15 | async | -
+  FUNCTION | generatePresignedUploadUrl | Public | - | 82-95 | 14 | async | -
+  FUNCTION | deleteFile | Public | - | 97-103 | 7 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (7 hits):
+    L1 | import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+    L9 | const s3 = new S3Client({
+    L22 | new PutObjectCommand({
+    L54 | new PutObjectCommand({
+    L72 | new PutObjectCommand({
+    L87 | const command = new PutObjectCommand({
+    L99 | await s3.send(new DeleteObjectCommand({ Bucket: env.S3_BUCKET, Key: key }));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/services/supabase/client.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 18
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | @supabase/supabase-js
+  L3 | REL | STATIC | ../../config/env
+EXPORTS (2): line | kind | name
+  L5 | const | supabaseAnonClient
+  L12 | const | supabaseAdminClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (3 hits):
+    L1 | import { createClient } from '@supabase/supabase-js';
+    L5 | export const supabaseAnonClient = createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY, {
+    L12 | export const supabaseAdminClient = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/api-error.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 33
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | class | ApiError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | ApiError | Public | extends Error | 1-13 | 13 | - | -
+  CONSTRUCTOR | ApiError.constructor | Public | - | 6-12 | 7 | sync | -
+  FUNCTION | statusCodeToErrorCode | Local | - | 15-32 | 18 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/async-handler.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 8
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (1): line | kind | name
+  L3 | const | asyncHandler
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | asyncHandler | Public | - | 3-7 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/response.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 33
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (2): line | kind | name
+  L14 | const | sendSuccess
+  L24 | const | sendError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | SuccessOptions | Local | - | 3-7 | 5 | - | -
+  INTERFACE | ErrorOptions | Local | - | 9-12 | 4 | - | -
+  ARROW_FN | sendSuccess | Public | - | 14-22 | 9 | sync | -
+  ARROW_FN | sendError | Public | - | 24-32 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE src/utils/s3.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 9
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../config/env
+EXPORTS (1): line | kind | name
+  L3 | function | s3Url
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | s3Url | Public | - | 3-8 | 6 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

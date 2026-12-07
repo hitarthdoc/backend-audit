@@ -1,0 +1,60 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/utils/schedule-scorecard-status.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/utils/schedule-scorecard-status.ts | DORMANT_OR_EXTERNAL_CALLER | 55 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/utils/schedule-scorecard-status.ts:L1 (STATIC) -> ../cache/match-feature.keys (outside scanned batch)
+    services/schedule-match-service/src/utils/schedule-scorecard-status.ts:L2 (STATIC) -> ./live-opta-scorecard (outside scanned batch)
+    services/schedule-match-service/src/utils/schedule-scorecard-status.ts:L3 (STATIC) -> ./match-status (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/utils/schedule-scorecard-status.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 55
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../cache/match-feature.keys
+  L2 | REL | STATIC | ./live-opta-scorecard
+  L3 | REL | STATIC | ./match-status
+EXPORTS (2): line | kind | name
+  L6 | function | scorecardConfirmsCompletion
+  L20 | function | reconcileScheduleCompletion
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | scorecardConfirmsCompletion | Public | - | 6-17 | 12 | sync | -
+  FUNCTION | reconcileScheduleCompletion | Public | - | 20-54 | 35 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (4): 6, 20, 22, 50
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L2 | import { detailsFromLiveOptaScorecard, limitedOversChaseFinished, applyScorecardScoresToMatch } from
+  [PAYLOAD_BRANCH] (2 hits):
+    L25 | const ids = candidates.map(row => String(row.matchId || row.id || ''));
+    L42 | const id = String(row.matchId || row.id || '');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

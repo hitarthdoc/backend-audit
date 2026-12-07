@@ -1,0 +1,106 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/football-players-to-watch.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/football-players-to-watch.ts | DORMANT_OR_EXTERNAL_CALLER | 698 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/football-players-to-watch.ts:L1 (STATIC) -> ./football-driver-last-five (outside scanned batch)
+    services/football-service/src/services/football-players-to-watch.ts:L2 (STATIC) -> ./football-driver-role (outside scanned batch)
+    services/football-service/src/services/football-players-to-watch.ts:L10 (STATIC) -> ./football-motm (outside scanned batch)
+    services/football-service/src/services/football-players-to-watch.ts:L14 (STATIC) -> ./football-season-metrics-format (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/football-players-to-watch.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 698 | FAT_FILE_CANDIDATE
+IMPORTS: relative=4 | package=0
+  L1 | REL | STATIC | ./football-driver-last-five
+  L2 | REL | STATIC | ./football-driver-role
+  L10 | REL | STATIC | ./football-motm
+  L14 | REL | STATIC | ./football-season-metrics-format
+EXPORTS (8): line | kind | name
+  L18 | type | FootballPlayerToWatch
+  L101 | function | chancesCreatedPerGameLabel
+  L114 | function | overlaySeasonChancesCreated
+  L279 | function | footballWatchImpact
+  L419 | function | topRatedFootballPlayers
+  L454 | function | topPerformingFootballPlayers
+  L507 | function | playersToWatchFromSeasonStats
+  L637 | function | playersToWatchFromSquad
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | UnknownRecord | Local | - | 16-16 | 1 | - | -
+  TYPE | FootballPlayerToWatch | Public | - | 18-53 | 36 | - | -
+  FUNCTION | record | Local | - | 74-76 | 3 | sync | -
+  FUNCTION | list | Local | - | 78-81 | 4 | sync | -
+  FUNCTION | text | Local | - | 83-89 | 7 | sync | -
+  FUNCTION | number | Local | - | 91-94 | 4 | sync | -
+  FUNCTION | compactPerGame | Local | - | 96-99 | 4 | sync | -
+  FUNCTION | chancesCreatedPerGameLabel | Public | - | 101-107 | 7 | sync | -
+  FUNCTION | personKey | Local | - | 109-111 | 3 | sync | -
+  FUNCTION | overlaySeasonChancesCreated | Public | - | 114-168 | 55 | sync | -
+  FUNCTION | yes | Local | - | 170-174 | 5 | sync | -
+  FUNCTION | personName | Local | - | 176-187 | 12 | sync | -
+  FUNCTION | statMap | Local | - | 189-198 | 10 | sync | -
+  FUNCTION | stat | Local | - | 200-206 | 7 | sync | -
+  FUNCTION | playerRating | Local | - | 208-219 | 12 | sync | -
+  FUNCTION | imageUrl | Local | - | 221-235 | 15 | sync | -
+  FUNCTION | ratingRows | Local | - | 237-260 | 24 | sync | -
+  FUNCTION | lineupPlayers | Local | - | 262-277 | 16 | sync | -
+  FUNCTION | footballWatchImpact | Public | - | 279-292 | 14 | sync | -
+  FUNCTION | buildWatchPlayer | Local | - | 294-397 | 104 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | compareWatchPlayers | Local | - | 399-408 | 10 | sync | -
+  FUNCTION | rankWatchPlayers | Local | - | 411-417 | 7 | sync | -
+  FUNCTION | topRatedFootballPlayers | Public | - | 419-451 | 33 | sync | -
+  FUNCTION | topPerformingFootballPlayers | Public | - | 454-500 | 47 | sync | -
+  FUNCTION | metric | Local | - | 502-504 | 3 | sync | -
+  FUNCTION | playersToWatchFromSeasonStats | Public | - | 507-602 | 96 | sync | FAT_FUNCTION_CANDIDATE
+  TYPE | SquadWatchPlayer | Local | - | 604-613 | 10 | - | -
+  TYPE | SquadWatchGroup | Local | - | 615-618 | 4 | - | -
+  FUNCTION | squadGroupPosition | Local | - | 627-634 | 8 | sync | -
+  FUNCTION | playersToWatchFromSquad | Public | - | 637-697 | 61 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/football-players-to-watch.ts (698 LOC)
+  FAT_FUNCTION_CANDIDATE: buildWatchPlayer (L294-397, 104 LOC)
+  FAT_FUNCTION_CANDIDATE: playersToWatchFromSeasonStats (L507-602, 96 LOC)
+  FAT_FUNCTION_CANDIDATE: playersToWatchFromSquad (L637-697, 61 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L518-598 | 81 | sync | listPlayerSeasonMetrics(input.seasonStatsPayl(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L110 | return id.replace(/^urn:perform:opta:person:/i, '').trim().toLowerCase();
+  [PAYLOAD_BRANCH] (9 hits):
+    L131 | const appearances = Number(player.usage.appearances) || Number(player.usage.starts) || 0;
+    L194 | stat.value ?? stat.rating ?? stat.index,
+    L243 | const ratings = record(root.playerRatings ?? nestedMatch.playerRatings ?? root);
+    L268 | for (const lineup of list(live.lineUp ?? live.lineup ?? live.lineups)) {
+    L320 | const notStarter = input.lineup.isStarter === false || input.lineup.starting === false ||
+    L403 | return (Number(right.rating)||0) - (Number(left.rating)||0)
+    L519 | if (!player.playerId || !player.playerName || injured.has(player.playerId)) {
+    L660 | if (!name || status === 'injured' || status === 'suspended') continue;
+    L661 | const featured = Boolean(person.captain || person.isFeatured || person.isGoalScorer);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

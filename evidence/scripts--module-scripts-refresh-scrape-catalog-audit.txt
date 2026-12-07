@@ -1,0 +1,65 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/refresh-scrape-catalog.cjs
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/refresh-scrape-catalog.cjs | DORMANT_OR_EXTERNAL_CALLER | 113 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/refresh-scrape-catalog.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 113
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | list | Local | - | 11-11 | 1 | sync | -
+  FUNCTION | read | Local | - | 12-24 | 13 | async | -
+  FUNCTION | parallel | Local | - | 25-30 | 6 | async | -
+  FUNCTION | main | Local | - | 31-111 | 81 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: main (L31-111, 81 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L10 | new Map() | module-top-level | objectVersions
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (4 hits):
+    L6 | const { S3Client, ListObjectsV2Command, GetObjectCommand } = require('../packages/s3-client/node_mod
+    L8 | const client = new S3Client({ region: process.env.AWS_REGION || 'ap-south-1', maxAttempts: 3 });
+    L17 | const result = await client.send(new GetObjectCommand({ Bucket: bucket, Key: key }), { abortSignal: 
+    L37 | const page = await client.send(new ListObjectsV2Command({ Bucket: bucket, Prefix: `${sport}/`, Conti
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L7 | const bucket = process.env.S3_SCRAPE_BUCKET || 'scrape-opta-data';
+  [SYNC_IO_OR_CPU_BLOCK] (1 hits):
+    L106 | const encoded = gzipSync(JSON.stringify(catalogs), { level: 9 }).toString('base64');
+  [JSON_PARSE_SITES] (2 hits):
+    L15 | if (await fs.readFile(file+'.version','utf8') === objectVersions.get(key)) return JSON.parse(await f
+    L19 | const data = JSON.parse(text);
+  [PAYLOAD_BRANCH] (1 hits):
+    L70 | if (!old || String(m.matchInfo.lastUpdated || '') >= String(old.matchInfo.lastUpdated || '')) fixtur
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

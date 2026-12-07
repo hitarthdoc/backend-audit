@@ -1,0 +1,62 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/prepared-replay-file.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/football-service | CRON_WORKER | services/football-service/src/services/prepared-replay-file.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/prepared-replay-file.ts | CRON_WORKER | 58 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/prepared-replay-file.ts | deploy_unit: services/football-service | unit_type: CRON_WORKER | total lines: 58
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | node:worker_threads
+EXPORTS (1): line | kind | name
+  L38 | function | readPreparedReplayFile
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | readPreparedReplayFile | Public | - | 38-57 | 20 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L36 | new Map() | module-top-level | inFlight
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L50 | const timeout=setTimeout(()=>finish(new Error('Prepared replay disk read timed out')),15000);
+  [REDIS_OR_QUEUE] (1 hits):
+    L43 | const worker=new Worker(reader,{eval:true,workerData:{path,id,planner}});
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L21 | // Prepared F24 playback reads only the final accumulated F50 roster.
+    L25 | for(const event of value.f24||[]){
+  [SYNC_IO_OR_CPU_BLOCK] (1 hits):
+    L20 | const value=JSON.parse(fs.readFileSync(workerData.path,'utf8'));
+  [JSON_PARSE_SITES] (3 hits):
+    L17 | if ((planner && JSON.parse(planner[1])!==workerData.planner)
+    L18 | || (identity && JSON.parse(identity[1])!==workerData.id)) parentPort.postMessage(null);
+    L20 | const value=JSON.parse(fs.readFileSync(workerData.path,'utf8'));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

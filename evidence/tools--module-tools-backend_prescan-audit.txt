@@ -1,0 +1,119 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: tools/backend_prescan.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  tools | INGESTION_WEBHOOK | tools/backend_prescan.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    tools/backend_prescan.ts | INGESTION_WEBHOOK | 1113 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE tools/backend_prescan.ts | deploy_unit: tools | unit_type: INGESTION_WEBHOOK | total lines: 1113 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=3
+  L19 | PKG | STATIC | node:fs
+  L20 | PKG | STATIC | node:path
+  L21 | PKG | STATIC | typescript
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | isEnvOrSecretFile | Local | - | 103-114 | 12 | sync | -
+  FUNCTION | toPosix | Local | - | 116-118 | 3 | sync | -
+  FUNCTION | stripCodeExt | Local | - | 120-122 | 3 | sync | -
+  FUNCTION | isTestPath | Local | - | 124-126 | 3 | sync | -
+  FUNCTION | detectDeployUnit | Local | - | 128-142 | 15 | sync | -
+  FUNCTION | inferUnitType | Local | - | 144-170 | 27 | sync | -
+  FUNCTION | lineOf | Local | - | 172-174 | 3 | sync | -
+  FUNCTION | hasModifier | Local | - | 176-179 | 4 | sync | -
+  FUNCTION | getScriptKind | Local | - | 181-187 | 7 | sync | -
+  FUNCTION | stripCommentsPreservingLines | Local | - | 193-237 | 45 | sync | -
+  INTERFACE | InlineClosureHit | Local | - | 239-245 | 7 | - | -
+  INTERFACE | ExtractedRoute | Local | - | 247-252 | 6 | - | -
+  INTERFACE | StatefulCacheHit | Local | - | 254-259 | 6 | - | -
+  INTERFACE | AstReport | Local | - | 261-289 | 29 | - | -
+  FUNCTION | describeClosureContext | Local | - | 291-315 | 25 | sync | -
+  FUNCTION | isFunctionLikeNode | Local | - | 317-327 | 11 | sync | -
+  FUNCTION | analyzeAst | Local | - | 329-680 | 352 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | collectFiles | Local | - | 682-762 | 81 | sync | FAT_FUNCTION_CANDIDATE
+  INTERFACE | ScannedFile | Local | - | 764-772 | 9 | - | -
+  FUNCTION | formatFileSection | Local | - | 774-955 | 182 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | parseCliArgs | Local | - | 957-983 | 27 | sync | -
+  FUNCTION | main | Local | - | 985-1111 | 127 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: tools/backend_prescan.ts (1113 LOC)
+  FAT_FUNCTION_CANDIDATE: analyzeAst (L329-680, 352 LOC)
+  FAT_FUNCTION_CANDIDATE: collectFiles (L682-762, 81 LOC)
+  FAT_FUNCTION_CANDIDATE: formatFileSection (L774-955, 182 LOC)
+  FAT_FUNCTION_CANDIDATE: main (L985-1111, 127 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L860-907 | 48 | sync | rawLines.forEach(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (5): line | kind | scope | owner
+  L28 | new Set() | module-top-level | IGNORE_DIRS
+  L42 | new Set() | module-top-level | CODE_EXTS
+  L43 | new Set() | module-top-level | TS_EXTS
+  L44 | new Set() | module-top-level | JS_EXTS
+  L49 | new Set() | module-top-level | EXPLICIT_CACHE_CLASSES
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (7): 419, 692, 701, 904, 965, 971, 975
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [WEBHOOKS] (7 hits):
+    L62 | WEBHOOKS:
+    L63 | /webhook|x-hub-signature|x-webhook-secret|opta.*hook|handleF24Push|archiveOptaRawFeed/i,
+    L88 | /\bs3OnlySource\s*\(|\bSDAPI_SOURCE_MODE\b|status\s*\(\s*(409|410|503)\s*\)|\b(?:FEATURE|INGESTION|W
+    L150 | /webhook/i.test(relPosix) ||
+    L151 | /handle\w*(?:Webhook|Push)/i.test(codeOnlyText) ||
+    L152 | /archiveOptaRawFeed/.test(codeOnlyText)
+    L154 | return 'INGESTION_WEBHOOK';
+  [S3_STORAGE] (1 hits):
+    L65 | /\b(S3Client|ArenaS3Client|AWS\.S3|GetObjectCommand|PutObjectCommand|ListObjects\w*|HeadObjectComman
+  [SUPABASE] (1 hits):
+    L67 | /\b(createClient|supabaseAdmin|supabaseAnon|supabaseUrl|supabaseKey|\.from\s*\(\s*['"][\w_]+['"]\s*\
+  [PRISMA] (1 hits):
+    L69 | /\b(PrismaClient|prisma\.\w+\.(findMany|findUnique|findFirst|create|update|upsert|delete|\$queryRaw)
+  [REDIS_OR_QUEUE] (1 hits):
+    L71 | /\b(ioredis|redisClient|new\s+Redis|new\s+Queue|new\s+Worker|bullmq|brpop|lpush|cacheRegistryService
+  [SSE_OR_PUSH_OR_CHAT] (1 hits):
+    L73 | /text\/event-stream|EventSource|firebase-admin|messaging\(\)|stream-chat|StreamChat/i,
+  [GATEWAY_PROXY] (1 hits):
+    L75 | /\b(http-proxy-middleware|createProxyMiddleware|LEGACY_BACKEND_BASE_URL|proxy_pass|OPTA_INGESTION_BA
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L77 | /\b(axios|fetch\s*\(|OpenAI|@sendgrid\/mail|SESv2Client|SendEmailCommand)\b/,
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L63 | /webhook|x-hub-signature|x-webhook-secret|opta.*hook|handleF24Push|archiveOptaRawFeed/i,
+    L79 | /\b(opta|sdapi|sportradar|pe6|tm2|tm4|ma1|ma2|f24|f40|c14|c30|c40|c50|urn:perform:opta)\b/i,
+  [UI_PRESENTATION_LEAK] (1 hits):
+    L81 | /\b(gradient|valueLabel|lastFiveLabel|stat[1-6]|statLabels|listMetric|listValue|backgroundColor|text
+  [SYNC_IO_OR_CPU_BLOCK] (7 hits):
+    L697 | for (const entry of fs.readdirSync(dir)) {
+    L712 | const entries = fs.readdirSync(target, { withFileTypes: true }).sort((a, b) =>
+    L742 | if (!fs.existsSync(resolved)) {
+    L995 | if (!fs.existsSync(path.join(repoRoot, 'package.json'))) {
+    L1005 | const raw = fs.readFileSync(absPath, 'utf8');
+    L1105 | fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    L1106 | fs.writeFileSync(outPath, finalText, 'utf8');
+  [PAYLOAD_BRANCH] (3 hits):
+    L86 | /(?:\?\?|\|\|)[^;\n]*(?:\?\?|\|\|)|\.replace\s*\([^)]*:v[1-9]\b|\b(legacy|deprecated|fallback)\b|['"
+    L185 | if (ext === '.js' || ext === '.mjs' || ext === '.cjs') return ts.ScriptKind.JS;
+    L467 | if (lhs === 'module.exports' || lhs.startsWith('module.exports.') || lhs.startsWith('exports.')) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

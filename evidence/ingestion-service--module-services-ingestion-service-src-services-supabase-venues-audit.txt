@@ -1,0 +1,77 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/services/supabase/venues.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/services/supabase/venues.ts | DORMANT_OR_EXTERNAL_CALLER | 251 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/services/supabase/venues.ts:L1 (STATIC) -> ../../config/env.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/services/supabase/venues.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 251
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../../config/env.js
+EXPORTS (9): line | kind | name
+  L3 | type | VenueProvider
+  L5 | type | VenueRow
+  L22 | type | VenueUpsertInput
+  L56 | function | upsertVenue
+  L94 | function | setAccuweatherKey
+  L134 | function | listVenuesWithoutAccuweatherKey
+  L168 | function | listVenuesWithAccuweatherKey
+  L197 | type | VenueDisplayData
+  L208 | function | fetchVenueDisplayDataByExternalIds
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | VenueProvider | Public | - | 3-3 | 1 | - | -
+  TYPE | VenueRow | Public | - | 5-20 | 16 | - | -
+  TYPE | VenueUpsertInput | Public | - | 22-33 | 12 | - | -
+  FUNCTION | authHeaders | Local | - | 37-43 | 7 | sync | -
+  FUNCTION | abortSignal | Local | - | 45-49 | 5 | sync | -
+  FUNCTION | upsertVenue | Public | - | 56-89 | 34 | async | -
+  FUNCTION | setAccuweatherKey | Public | - | 94-127 | 34 | async | -
+  FUNCTION | listVenuesWithoutAccuweatherKey | Public | - | 134-161 | 28 | async | -
+  FUNCTION | listVenuesWithAccuweatherKey | Public | - | 168-195 | 28 | async | -
+  TYPE | VenueDisplayData | Public | - | 197-201 | 5 | - | -
+  FUNCTION | fetchVenueDisplayDataByExternalIds | Public | - | 208-250 | 43 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L47 | const handle = setTimeout(() => controller.abort(), timeoutMs);
+  [EXTERNAL_HTTP_OR_SDK] (5 hits):
+    L67 | const response = await fetch(url.toString(), {
+    L110 | const response = await fetch(url.toString(), {
+    L143 | const response = await fetch(url.toString(), {
+    L177 | const response = await fetch(url.toString(), {
+    L220 | const response = await fetch(url.toString(), {
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L3 | export type VenueProvider = 'sportradar' | 'opta';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,67 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/scripts/replay-motion-report.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/scripts/replay-motion-report.ts | DORMANT_OR_EXTERNAL_CALLER | 224 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/scripts/replay-motion-report.ts:L57 (DYNAMIC) -> ../src/services/opta-archive-gev.service (outside scanned batch)
+    services/football-service/scripts/replay-motion-report.ts:L58 (DYNAMIC) -> ../src/services/opta-feed-catalog.service (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/scripts/replay-motion-report.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 224
+IMPORTS: relative=2 | package=3
+  L14 | PKG | STATIC | node:fs
+  L15 | PKG | STATIC | node:os
+  L16 | PKG | STATIC | node:path
+  L57 | REL | DYNAMIC | ../src/services/opta-archive-gev.service
+  L58 | REL | DYNAMIC | ../src/services/opta-feed-catalog.service
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Track | Local | - | 49-49 | 1 | - | -
+  FUNCTION | main | Local | - | 51-217 | 167 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: main (L51-217, 167 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (11): 183, 183, 184, 184, 185, 185, 197, 200, 200, 202, 202
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (23): 22, 22, 22, 84, 85, 86, 86, 124, 124, 125, 125, 126, 126, 126, 126, 129, 133, 143, 144, 177, 178, 179, 179
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (3 hits):
+    L57 | const { OptaArchiveGevService } = await import('../src/services/opta-archive-gev.service');
+    L58 | const { optaFeedCatalogService } = await import('../src/services/opta-feed-catalog.service');
+    L202 | console.log(`  f24 sides ${JSON.stringify(((prepared as any).f24 ?? []).map((x: any) => [x.homeTeamI
+  [SYNC_IO_OR_CPU_BLOCK] (2 hits):
+    L19 | if (fs.existsSync(repoRootEnv)) {
+    L20 | for (const line of fs.readFileSync(repoRootEnv, 'utf8').split(/\r?\n/)) {
+  [PAYLOAD_BRANCH] (4 hits):
+    L125 | if (dt <= 0 || dt > 0.15 || paused.has(track[i]!.t) || paused.has(track[i - 1]!.t)) { previous = nul
+    L187 | console.log(`    P ${s.startMs.toFixed(0)}-${s.endMs.toFixed(0)} ${s.phase} ${s.eventType ?? ''} car
+    L195 | console.log(`    @${t} frame (${((o?.position.x ?? 0) * 105).toFixed(1)},${((o?.position.y ?? 0) * 6
+    L207 | console.log(`    ${s.startMs}-${s.endMs} ${s.phase} ${s.eventType ?? ''} team=${s.possessionTeamId} 
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

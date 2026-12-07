@@ -1,0 +1,79 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/services/pitch-map.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/services/pitch-map.service.ts | DORMANT_OR_EXTERNAL_CALLER | 181 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/services/pitch-map.service.ts:L2 (STATIC) -> ../integrations/sdapi.client (outside scanned batch)
+    services/schedule-match-service/src/services/pitch-map.service.ts:L3 (STATIC) -> ../utils/sdapi-archive-balls (outside scanned batch)
+    services/schedule-match-service/src/services/pitch-map.service.ts:L4 (STATIC) -> ../cache/match-feature.keys (outside scanned batch)
+    services/schedule-match-service/src/services/pitch-map.service.ts:L5 (STATIC) -> ../cache/match-feature.reader (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/services/pitch-map.service.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 181
+IMPORTS: relative=4 | package=1
+  L1 | PKG | STATIC | @arena/s3-client
+  L2 | REL | STATIC | ../integrations/sdapi.client
+  L3 | REL | STATIC | ../utils/sdapi-archive-balls
+  L4 | REL | STATIC | ../cache/match-feature.keys
+  L5 | REL | STATIC | ../cache/match-feature.reader
+EXPORTS (4): line | kind | name
+  L10 | type | RawOptaDelivery
+  L30 | class | BowlerNotFoundError
+  L105 | class | PitchMapService
+  L180 | const | pitchMapService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | RawOptaDelivery | Public | - | 10-28 | 19 | - | -
+  CLASS | BowlerNotFoundError | Public | extends Error | 30-35 | 6 | - | -
+  CONSTRUCTOR | BowlerNotFoundError.constructor | Public | - | 31-34 | 4 | sync | -
+  FUNCTION | computeOutcome | Local | - | 49-55 | 7 | sync | -
+  FUNCTION | buildPitchDelivery | Local | - | 57-70 | 14 | sync | -
+  FUNCTION | pitchMapStats | Local | - | 72-80 | 9 | sync | -
+  FUNCTION | resolveBowlerHand | Local | - | 82-86 | 5 | sync | -
+  FUNCTION | computeOvers | Local | - | 88-91 | 4 | sync | -
+  FUNCTION | applyFilters | Local | - | 93-103 | 11 | sync | -
+  CLASS | PitchMapService | Public | - | 105-178 | 74 | - | -
+  METHOD | PitchMapService.loadDeliveries | Private | - | 106-116 | 11 | async | -
+  METHOD | PitchMapService.getMatchPitchMap | Public | - | 118-151 | 34 | async | -
+  METHOD | PitchMapService.getBowlerPitchMap | Public | - | 153-177 | 25 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (4): 129, 131, 169, 170
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (2 hits):
+    L1 | import { s3OnlySource } from '@arena/s3-client';
+    L107 | const all = s3OnlySource()
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L2 | import { SdapiClient } from '../integrations/sdapi.client';
+    L3 | import { sdapiArchivePitchDeliveries } from '../utils/sdapi-archive-balls';
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L107 | const all = s3OnlySource()
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,2065 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/football-read-view-warmup.service.ts, services/football-service/src/cache/football-schedule.keys.ts, services/football-service/src/config/env.config.ts, services/football-service/src/config/redis.config.ts, services/football-service/src/integrations/sdapi.client.ts, services/football-service/src/services/football-cache-readiness.ts, services/football-service/src/services/football-competition-priority.ts, services/football-service/src/services/football-driver-card-metrics.ts, services/football-service/src/services/football-home-schedule.service.ts, services/football-service/src/services/football-match-venue.ts, services/football-service/src/services/football-metrics.service.ts, services/football-service/src/services/football-motm.ts, services/football-service/src/services/football-player-card-value.ts, services/football-service/src/services/football-standings-format.ts, services/football-service/src/services/football-standings.service.ts, services/football-service/src/services/football-team-default-calendar.ts, services/football-service/src/services/football-team-valuation.ts, services/football-service/src/services/live-match.service.ts, services/football-service/src/services/match-calendar.service.ts, services/football-service/src/services/team-sheet-stats.service.ts, services/football-service/src/utils/football-competition-name.ts, services/football-service/src/utils/football-placeholder-team.ts, services/football-service/src/utils/logger.ts, services/football-service/src/utils/sdapi-contestant.ts
+Code files scanned (excluding tests): 24
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/football-service | CRON_WORKER | services/football-service/src/services/football-read-view-warmup.service.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/football-service/src/config/redis.config.ts -> services/football-service/src/config/env.config.ts (L3, STATIC)
+    services/football-service/src/config/redis.config.ts -> services/football-service/src/utils/logger.ts (L4, STATIC)
+    services/football-service/src/integrations/sdapi.client.ts -> services/football-service/src/config/env.config.ts (L6, STATIC)
+    services/football-service/src/integrations/sdapi.client.ts -> services/football-service/src/config/redis.config.ts (L7, STATIC)
+    services/football-service/src/integrations/sdapi.client.ts -> services/football-service/src/utils/logger.ts (L9, STATIC)
+    services/football-service/src/integrations/sdapi.client.ts -> services/football-service/src/utils/sdapi-contestant.ts (L10, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/services/football-player-card-value.ts (L2, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/services/football-match-venue.ts (L7, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/cache/football-schedule.keys.ts (L10, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/config/env.config.ts (L12, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/config/redis.config.ts (L13, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/integrations/sdapi.client.ts (L14, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/utils/sdapi-contestant.ts (L15, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/utils/football-placeholder-team.ts (L16, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/utils/logger.ts (L17, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/services/match-calendar.service.ts (L18, STATIC)
+    services/football-service/src/services/football-home-schedule.service.ts -> services/football-service/src/services/football-competition-priority.ts (L24, STATIC)
+    services/football-service/src/services/football-match-venue.ts -> services/football-service/src/services/match-calendar.service.ts (L1, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/services/football-driver-card-metrics.ts (L1, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/services/football-team-valuation.ts (L2, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/services/football-player-card-value.ts (L3, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/services/football-team-default-calendar.ts (L4, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/services/football-cache-readiness.ts (L7, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/integrations/sdapi.client.ts (L10, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/utils/logger.ts (L11, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/services/football-competition-priority.ts (L32, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/services/football-home-schedule.service.ts (L46, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/config/env.config.ts (L95, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/config/redis.config.ts (L96, STATIC)
+    services/football-service/src/services/football-metrics.service.ts -> services/football-service/src/utils/sdapi-contestant.ts (L108, STATIC)
+    services/football-service/src/services/football-read-view-warmup.service.ts -> services/football-service/src/config/redis.config.ts (L1, STATIC)
+    services/football-service/src/services/football-read-view-warmup.service.ts -> services/football-service/src/services/match-calendar.service.ts (L2, STATIC)
+    services/football-service/src/services/football-read-view-warmup.service.ts -> services/football-service/src/services/football-competition-priority.ts (L3, STATIC)
+    services/football-service/src/services/football-read-view-warmup.service.ts -> services/football-service/src/services/football-standings.service.ts (L4, STATIC)
+    services/football-service/src/services/football-read-view-warmup.service.ts -> services/football-service/src/services/football-metrics.service.ts (L5, STATIC)
+    services/football-service/src/services/football-read-view-warmup.service.ts -> services/football-service/src/services/team-sheet-stats.service.ts (L6, STATIC)
+    services/football-service/src/services/football-read-view-warmup.service.ts -> services/football-service/src/services/live-match.service.ts (L7, STATIC)
+    services/football-service/src/services/football-read-view-warmup.service.ts -> services/football-service/src/utils/logger.ts (L8, STATIC)
+    services/football-service/src/services/football-standings.service.ts -> services/football-service/src/services/football-cache-readiness.ts (L2, STATIC)
+    services/football-service/src/services/football-standings.service.ts -> services/football-service/src/config/env.config.ts (L3, STATIC)
+    services/football-service/src/services/football-standings.service.ts -> services/football-service/src/config/redis.config.ts (L4, STATIC)
+    services/football-service/src/services/football-standings.service.ts -> services/football-service/src/integrations/sdapi.client.ts (L5, STATIC)
+    services/football-service/src/services/football-standings.service.ts -> services/football-service/src/utils/football-competition-name.ts (L6, STATIC)
+    services/football-service/src/services/football-standings.service.ts -> services/football-service/src/services/football-competition-priority.ts (L7, STATIC)
+    services/football-service/src/services/football-standings.service.ts -> services/football-service/src/services/football-home-schedule.service.ts (L11, STATIC)
+    services/football-service/src/services/football-standings.service.ts -> services/football-service/src/services/football-standings-format.ts (L18, STATIC)
+    services/football-service/src/services/football-standings.service.ts -> services/football-service/src/services/match-calendar.service.ts (L24, STATIC)
+    services/football-service/src/services/live-match.service.ts -> services/football-service/src/services/team-sheet-stats.service.ts (L2, STATIC)
+    services/football-service/src/services/live-match.service.ts -> services/football-service/src/config/redis.config.ts (L4, STATIC)
+    services/football-service/src/services/live-match.service.ts -> services/football-service/src/utils/logger.ts (L5, STATIC)
+    services/football-service/src/services/live-match.service.ts -> services/football-service/src/integrations/sdapi.client.ts (L7, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/services/football-match-venue.ts (L1, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/cache/football-schedule.keys.ts (L3, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/config/env.config.ts (L4, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/integrations/sdapi.client.ts (L5, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/config/redis.config.ts (L8, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/utils/football-competition-name.ts (L9, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/utils/football-placeholder-team.ts (L10, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/utils/logger.ts (L15, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/services/football-competition-priority.ts (L16, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/utils/sdapi-contestant.ts (L22, STATIC)
+    services/football-service/src/services/match-calendar.service.ts -> services/football-service/src/services/football-motm.ts (L31, STATIC)
+    services/football-service/src/services/team-sheet-stats.service.ts -> services/football-service/src/utils/sdapi-contestant.ts (L1, STATIC)
+    services/football-service/src/services/team-sheet-stats.service.ts -> services/football-service/src/config/redis.config.ts (L4, STATIC)
+    services/football-service/src/services/team-sheet-stats.service.ts -> services/football-service/src/integrations/sdapi.client.ts (L21, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/football-read-view-warmup.service.ts | CRON_WORKER | 68 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/integrations/sdapi.client.ts:L1 (STATIC) -> ./sdapi-request-context (outside scanned batch)
+    services/football-service/src/integrations/sdapi.client.ts:L3 (STATIC) -> ./sdapi-archive-index.json (outside scanned batch)
+    services/football-service/src/integrations/sdapi.client.ts:L8 (STATIC) -> ../cache/compressed-json (outside scanned batch)
+    services/football-service/src/integrations/sdapi.client.ts:L11 (STATIC) -> ../utils/opta-xg (outside scanned batch)
+    services/football-service/src/services/football-cache-readiness.ts:L1 (STATIC) -> ./football-team-metrics-format (outside scanned batch)
+    services/football-service/src/services/football-driver-card-metrics.ts:L1 (STATIC) -> ./football-driver-pairs (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L1 (STATIC) -> ../utils/optional-feed (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L3 (STATIC) -> ./football-transfer-value (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L4 (STATIC) -> ./football-results-scraper (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L5 (STATIC) -> ./football-saved-venues (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L6 (STATIC) -> ./football-public-venue (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L9 (STATIC) -> ./captured-football-result-rows (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L11 (STATIC) -> ../cache/cache-registry.service (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L29 (STATIC) -> ./live-f24-event-store.service (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L30 (STATIC) -> ./football-team-names (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L31 (STATIC) -> ./opta-archive-fixtures (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L32 (STATIC) -> ./opta-schedule-fixture-map (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L33 (STATIC) -> ./football-motm.service (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L38 (STATIC) -> ./football-win-probability.service (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L43 (STATIC) -> ./football-home-players-watch (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L50 (STATIC) -> ./football-streaming-scrape.service (outside scanned batch)
+    services/football-service/src/services/football-home-schedule.service.ts:L55 (STATIC) -> ./opta-archive-gev.service (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L6 (STATIC) -> ./football-picker-match-form (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L9 (STATIC) -> ../utils/optional-feed (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L12 (STATIC) -> ../cache/compressed-json (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L13 (STATIC) -> ./football-player-metrics-format (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L23 (STATIC) -> ./football-team-metrics-format (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L33 (STATIC) -> ./football-player-list-format (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L41 (STATIC) -> ./football-app-players.service (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L53 (STATIC) -> ./football-player-match-aggregation (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L64 (STATIC) -> ../utils/football-opta-id (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L65 (STATIC) -> ./football-player-relevance (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L66 (STATIC) -> ./football-player-group-metrics (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L67 (STATIC) -> ./football-position-group (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L68 (STATIC) -> ./football-player-arena-metrics (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L78 (STATIC) -> ./football-season-metrics-format (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L79 (STATIC) -> ./football-player-enrichment.service (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L80 (STATIC) -> ./football-player-enrichment.repository (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L84 (STATIC) -> ./football-player-identity (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L97 (STATIC) -> ../utils/opta-xg (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L103 (STATIC) -> ./football-match-xg (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L104 (STATIC) -> ./football-player-form (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L105 (STATIC) -> ./football-match-xg (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L106 (STATIC) -> ./football-archive-match-events (outside scanned batch)
+    services/football-service/src/services/football-metrics.service.ts:L107 (STATIC) -> ./sdapi-opta-fixture.service (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L1 (STATIC) -> ./football-team-valuation-store (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L2 (STATIC) -> ../data/team-valuations/arsenal.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L3 (STATIC) -> ../data/team-valuations/aston_villa.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L4 (STATIC) -> ../data/team-valuations/afc_bournemouth.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L5 (STATIC) -> ../data/team-valuations/brentford.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L6 (STATIC) -> ../data/team-valuations/brighton_and_hove_albion.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L7 (STATIC) -> ../data/team-valuations/chelsea.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L8 (STATIC) -> ../data/team-valuations/crystal_palace.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L9 (STATIC) -> ../data/team-valuations/everton.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L10 (STATIC) -> ../data/team-valuations/fulham.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L11 (STATIC) -> ../data/team-valuations/ipswich_town.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L12 (STATIC) -> ../data/team-valuations/leicester_city.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L13 (STATIC) -> ../data/team-valuations/liverpool.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L14 (STATIC) -> ../data/team-valuations/manchester_city.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L15 (STATIC) -> ../data/team-valuations/manchester_united.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L16 (STATIC) -> ../data/team-valuations/newcastle_united.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L17 (STATIC) -> ../data/team-valuations/nottingham_forest.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L18 (STATIC) -> ../data/team-valuations/southampton.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L19 (STATIC) -> ../data/team-valuations/tottenham_hotspur.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L20 (STATIC) -> ../data/team-valuations/west_ham_united.json (outside scanned batch)
+    services/football-service/src/services/football-team-valuation.ts:L21 (STATIC) -> ../data/team-valuations/wolverhampton_wanderers.json (outside scanned batch)
+    services/football-service/src/services/live-match.service.ts:L1 (STATIC) -> ./football-archived-match-stats (outside scanned batch)
+    services/football-service/src/services/live-match.service.ts:L3 (STATIC) -> ../utils/optional-feed (outside scanned batch)
+    services/football-service/src/services/live-match.service.ts:L6 (STATIC) -> ../cache/match-feature.keys (outside scanned batch)
+    services/football-service/src/services/live-match.service.ts:L8 (STATIC) -> ../utils/opta-xg (outside scanned batch)
+    services/football-service/src/services/live-match.service.ts:L9 (STATIC) -> ../dtos/live-match.dto (outside scanned batch)
+    services/football-service/src/services/team-sheet-stats.service.ts:L2 (STATIC) -> ./football-goalkeeper-match-stats (outside scanned batch)
+    services/football-service/src/services/team-sheet-stats.service.ts:L3 (STATIC) -> ./football-archived-match-stats (outside scanned batch)
+    services/football-service/src/services/team-sheet-stats.service.ts:L5 (STATIC) -> ../cache/match-feature.keys (outside scanned batch)
+    services/football-service/src/services/team-sheet-stats.service.ts:L6 (STATIC) -> ../dtos/team-sheet-stats.dto (outside scanned batch)
+    services/football-service/src/services/team-sheet-stats.service.ts:L13 (STATIC) -> ./opta-archive-fixtures (outside scanned batch)
+    services/football-service/src/services/team-sheet-stats.service.ts:L14 (STATIC) -> ../utils/football-opta-id (outside scanned batch)
+    services/football-service/src/services/team-sheet-stats.service.ts:L15 (STATIC) -> ./football-driver-role (outside scanned batch)
+    services/football-service/src/services/team-sheet-stats.service.ts:L20 (STATIC) -> ./gev-player-metrics (outside scanned batch)
+    services/football-service/src/services/team-sheet-stats.service.ts:L22 (STATIC) -> ../utils/opta-xg (outside scanned batch)
+    services/football-service/src/services/team-sheet-stats.service.ts:L23 (STATIC) -> ../utils/optional-feed (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/cache/football-schedule.keys.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 6
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L1 | const | FOOTBALL_HOME_ENVELOPE_VERSION
+  L3 | function | footballHomeRecoveryKey
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | footballHomeRecoveryKey | Public | - | 3-5 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/config/env.config.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 130
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L129 | const | env
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (4 hits):
+    L35 | SDAPI_BASE_URL: httpUrl.default('https://api.statsperform.com/sdapi/v1/soccerdata'),
+    L78 | GEV_OPTA_ARCHIVE_LOCAL_DIR: z.string().default('./data/opta-archive'),
+    L80 | GEV_OPTA_ARCHIVE_PREFIX: z.string().default('opta-raw/football/8/2026/'),
+    L100 | GEV_LIVE_F24_S3_PREFIX: z.string().default('opta-raw/football/'),
+  [PAYLOAD_BRANCH] (1 hits):
+    L6 | const appEnv = process.env.APP_ENV || process.env.NODE_ENV || 'development';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/config/redis.config.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 44
+IMPORTS: relative=2 | package=2
+  L1 | PKG | STATIC | @arena/s3-client
+  L2 | PKG | STATIC | ioredis
+  L3 | REL | STATIC | ./env.config
+  L4 | REL | STATIC | ../utils/logger
+EXPORTS (2): line | kind | name
+  L8 | const | redisClient
+  L32 | function | awaitRedisReady
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | awaitRedisReady | Public | - | 32-43 | 12 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L35 | const timeout = setTimeout(() => {
+  [REDIS_OR_QUEUE] (7 hits):
+    L2 | import Redis from 'ioredis';
+    L8 | export const redisClient = new Redis(env.REDIS_URL, {
+    L20 | installS3CacheRetention(redisClient);
+    L22 | redisClient.on('error', (err) => {
+    L27 | redisClient.on('ready', () => {
+    L33 | if (redisClient.status === 'ready') return;
+    L38 | redisClient.once('ready', () => {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/integrations/sdapi.client.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 1598 | FAT_FILE_CANDIDATE
+IMPORTS: relative=8 | package=3
+  L1 | REL | STATIC | ./sdapi-request-context
+  L2 | PKG | STATIC | @arena/s3-client
+  L3 | REL | STATIC | ./sdapi-archive-index.json
+  L4 | PKG | STATIC | node:crypto
+  L5 | PKG | STATIC | node:stream
+  L6 | REL | STATIC | ../config/env.config
+  L7 | REL | STATIC | ../config/redis.config
+  L8 | REL | STATIC | ../cache/compressed-json
+  L9 | REL | STATIC | ../utils/logger
+  L10 | REL | STATIC | ../utils/sdapi-contestant
+  L11 | REL | STATIC | ../utils/opta-xg
+EXPORTS (33): line | kind | name
+  L13 | class | SdapiEntitlementError
+  L23 | const | MA21_LIVE_WIN_PROBABILITY_PATH
+  L25 | function | sdapiMa21Url
+  L29 | function | sdapiMa21FxUrl
+  L34 | const | TM1_TEAM_MATCHES_LOOKBACK_DAYS
+  L36 | const | TM1_H2H_LOOKBACK_DAYS
+  L37 | const | MATCH_CALENDAR_LOOKBACK_DAYS
+  L38 | const | MATCH_CALENDAR_LOOKAHEAD_DAYS
+  L42 | function | sdapiSoccerdataBase
+  L52 | function | sdapiInjuriesUrl
+  L65 | function | sdapiTeamMatchesUrl
+  L93 | function | sdapiMatchCalendarUrl
+  L106 | function | collectSdapiMatches
+  L112 | const | SDAPI_MATCHES_PAGE_SIZE
+  L113 | const | SDAPI_MATCHES_MAX_PAGES
+  L114 | const | SDAPI_UNFILTERED_MATCH_SCAN_MAX_PAGE
+  L117 | function | sdapiMatchesDateWindowUrl
+  L128 | function | sdapiMatchesPageUrl
+  L132 | function | sdapiMatchDay
+  L139 | function | sdapiMatchId
+  L144 | function | sdapiShiftUtcDay
+  L150 | function | sdapiMatchesInDateWindow
+  L166 | const | SDAPI_DATE_WINDOW_NEAR_DAYS
+  L168 | function | sdapiDateWindowMissedNearTerm
+  L228 | function | isSdapiRosterCacheKey
+  L233 | function | isSdapiPlayerCareerCacheKey
+  L267 | function | sdapiFinishedMatchCacheTtlSec
+  L278 | function | sdapiFeedCacheTtlSec
+  L285 | function | sdapiMatchesDateRange
+  L291 | function | sdapiDateRangesOverlap
+  L308 | type | SdapiFeedOutcome
+  L333 | class | SdapiClient
+  L1597 | const | sdapiClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | SdapiEntitlementError | Public | extends Error | 13-20 | 8 | - | -
+  CONSTRUCTOR | SdapiEntitlementError.constructor | Public | - | 16-19 | 4 | sync | -
+  FUNCTION | sdapiMa21Url | Public | - | 25-27 | 3 | sync | -
+  FUNCTION | sdapiMa21FxUrl | Public | - | 29-31 | 3 | sync | -
+  FUNCTION | sdapiSoccerdataBase | Public | - | 42-45 | 4 | sync | -
+  FUNCTION | stripOptaUrn | Local | - | 47-49 | 3 | sync | -
+  FUNCTION | sdapiInjuriesUrl | Public | - | 52-63 | 12 | sync | -
+  FUNCTION | sdapiTeamMatchesUrl | Public | - | 65-91 | 27 | sync | -
+  FUNCTION | sdapiMatchCalendarUrl | Public | - | 93-104 | 12 | sync | -
+  FUNCTION | collectSdapiMatches | Public | - | 106-110 | 5 | sync | -
+  FUNCTION | sdapiMatchesDateWindowUrl | Public | - | 117-126 | 10 | sync | -
+  FUNCTION | sdapiMatchesPageUrl | Public | - | 128-130 | 3 | sync | -
+  FUNCTION | sdapiMatchDay | Public | - | 132-137 | 6 | sync | -
+  FUNCTION | sdapiMatchId | Public | - | 139-142 | 4 | sync | -
+  FUNCTION | sdapiShiftUtcDay | Public | - | 144-148 | 5 | sync | -
+  FUNCTION | sdapiMatchesInDateWindow | Public | - | 150-159 | 10 | sync | -
+  FUNCTION | sdapiDateWindowMissedNearTerm | Public | - | 168-180 | 13 | sync | -
+  FUNCTION | uniqueSdapiMatches | Local | - | 182-192 | 11 | sync | -
+  FUNCTION | isSdapiRosterCacheKey | Public | - | 228-230 | 3 | sync | -
+  FUNCTION | isSdapiPlayerCareerCacheKey | Public | - | 233-236 | 4 | sync | -
+  FUNCTION | finishedMatchStatus | Local | - | 255-264 | 10 | sync | -
+  FUNCTION | sdapiFinishedMatchCacheTtlSec | Public | - | 267-276 | 10 | sync | -
+  FUNCTION | sdapiFeedCacheTtlSec | Public | - | 278-283 | 6 | sync | -
+  FUNCTION | sdapiMatchesDateRange | Public | - | 285-289 | 5 | sync | -
+  FUNCTION | sdapiDateRangesOverlap | Public | - | 291-297 | 7 | sync | -
+  FUNCTION | payloadHasMatchEvents | Local | - | 299-306 | 8 | sync | -
+  TYPE | SdapiFeedOutcome | Public | - | 308-311 | 4 | - | -
+  FUNCTION | trimSlash | Local | - | 313-315 | 3 | sync | -
+  FUNCTION | sdapiErrorCode | Local | - | 317-325 | 9 | sync | -
+  FUNCTION | isUnavailableFeed | Local | - | 327-331 | 5 | sync | -
+  CLASS | SdapiClient | Public | - | 333-1589 | 1257 | - | -
+  METHOD | SdapiClient.archiveDiagnostics | Public | - | 338-338 | 1 | sync | -
+  METHOD | SdapiClient.providerCooldownRemainingMs | Public | - | 339-339 | 1 | sync | -
+  METHOD | SdapiClient.#isCircuitOpen | Private | - | 353-355 | 3 | sync | -
+  METHOD | SdapiClient.#openCircuit | Private | - | 357-374 | 18 | sync | -
+  METHOD | SdapiClient.#markRequestFailure | Private | - | 376-381 | 6 | sync | -
+  METHOD | SdapiClient.#markRequestSuccess | Private | - | 383-385 | 3 | sync | -
+  METHOD | SdapiClient.#acquireRequestSlot | Private | - | 387-424 | 38 | async | -
+  METHOD | SdapiClient.fetchPlayerCareer | Public | - | 427-442 | 16 | async | -
+  METHOD | SdapiClient.getAccessToken | Public | - | 444-455 | 12 | async | -
+  METHOD | SdapiClient.#visionAuthConfigured | Private | - | 457-463 | 7 | sync | -
+  METHOD | SdapiClient.#fetchVisionToken | Private | - | 465-476 | 12 | async | -
+  METHOD | SdapiClient.#accessToken | Private | - | 479-482 | 4 | async | -
+  METHOD | SdapiClient.#fetchPackageToken | Private | - | 484-500 | 17 | async | -
+  METHOD | SdapiClient.#loadPackageToken | Private | - | 502-562 | 61 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | SdapiClient.#readCachedFeed | Private | - | 564-572 | 9 | async | -
+  METHOD | SdapiClient.#readStoredFeed | Private | - | 575-583 | 9 | async | -
+  METHOD | SdapiClient.#writeCachedFeed | Private | - | 585-605 | 21 | async | -
+  METHOD | SdapiClient.#executeGetOutcome | Private | - | 609-626 | 18 | sync | -
+  METHOD | SdapiClient.#loadGetOutcome | Private | - | 628-772 | 145 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | SdapiClient.#executeGetRequest | Private | - | 774-787 | 14 | async | -
+  METHOD | SdapiClient.fetchMatchCalendar | Public | - | 789-803 | 15 | async | -
+  METHOD | SdapiClient.fetchFixturesDetailed | Public | - | 806-808 | 3 | async | -
+  METHOD | SdapiClient.fetchMatchStats | Public | - | 811-823 | 13 | async | -
+  METHOD | SdapiClient.fetchPassMatrix | Public | - | 826-828 | 3 | async | -
+  METHOD | SdapiClient.fetchPossession | Public | - | 831-833 | 3 | async | -
+  METHOD | SdapiClient.fetchMatchPreview | Public | - | 836-838 | 3 | async | -
+  METHOD | SdapiClient.fetchExpectedGoals | Public | - | 841-849 | 9 | async | -
+  METHOD | SdapiClient.fetchPlayerRatings | Public | - | 852-855 | 4 | async | -
+  METHOD | SdapiClient.fetchLiveWinProbabilityOutcome | Public | - | 858-875 | 18 | async | -
+  METHOD | SdapiClient.fetchLiveWinProbability | Public | - | 877-880 | 4 | async | -
+  METHOD | SdapiClient.fetchNlgPreview | Public | - | 883-885 | 3 | async | -
+  METHOD | SdapiClient.fetchMatchFitness | Public | - | 888-890 | 3 | async | -
+  METHOD | SdapiClient.fetchMomentumOutcome | Public | - | 893-903 | 11 | async | -
+  METHOD | SdapiClient.fetchMomentum | Public | - | 905-908 | 4 | async | -
+  METHOD | SdapiClient.fetchRemoteShape | Public | - | 911-913 | 3 | async | -
+  METHOD | SdapiClient.fetchPlayerRuns | Public | - | 916-918 | 3 | async | -
+  METHOD | SdapiClient.fetchMatchEvents | Public | - | 921-933 | 13 | async | -
+  METHOD | SdapiClient.fetchInVenueEvents | Public | - | 935-946 | 12 | async | -
+  METHOD | SdapiClient.fetchInVenueShape | Public | - | 948-967 | 20 | async | -
+  METHOD | SdapiClient.fetchInVenuePlayerRuns | Public | - | 969-982 | 14 | async | -
+  METHOD | SdapiClient.fetchInVenueAggregatedEvents | Public | - | 985-996 | 12 | async | -
+  METHOD | SdapiClient.fetchInVenuePressureTimeline | Public | - | 999-1010 | 12 | async | -
+  METHOD | SdapiClient.fetchInVenuePlayerShape | Public | - | 1013-1024 | 12 | async | -
+  METHOD | SdapiClient.fetchInVenueAggregatedRuns | Public | - | 1027-1038 | 12 | async | -
+  METHOD | SdapiClient.fetchInVenueAggregatedPhases | Public | - | 1041-1052 | 12 | async | -
+  METHOD | SdapiClient.fetchInVenuePhasesOfPlay | Public | - | 1055-1066 | 12 | async | -
+  METHOD | SdapiClient.#fetchInVenueFeed | Private | - | 1068-1082 | 15 | async | -
+  METHOD | SdapiClient.fetchMatchEventsForLiveGev | Public | - | 1088-1107 | 20 | async | -
+  METHOD | SdapiClient.fetchTransfers | Public | - | 1111-1124 | 14 | async | -
+  METHOD | SdapiClient.fetchSeasonStats | Public | - | 1128-1148 | 21 | async | -
+  METHOD | SdapiClient.fetchTrophies | Public | - | 1151-1161 | 11 | async | -
+  METHOD | SdapiClient.fetchInjuries | Public | - | 1164-1181 | 18 | async | -
+  METHOD | SdapiClient.fetchSquad | Public | - | 1184-1206 | 23 | async | -
+  METHOD | SdapiClient.fetchTeamMatches | Public | - | 1210-1230 | 21 | async | -
+  METHOD | SdapiClient.fetchTeamMatchHistory | Public | - | 1233-1239 | 7 | async | -
+  METHOD | SdapiClient.#pageTeamMatchesWindow | Private | - | 1241-1265 | 25 | async | -
+  METHOD | SdapiClient.#pageTeamMatches | Private | - | 1267-1283 | 17 | async | -
+  METHOD | SdapiClient.fetchMatchesInDateWindow | Public | - | 1292-1360 | 69 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | SdapiClient.#pageMatchList | Private | - | 1362-1381 | 20 | async | -
+  METHOD | SdapiClient.#loadUnfilteredPage | Private | - | 1383-1391 | 9 | async | -
+  METHOD | SdapiClient.#scanUnfilteredMatches | Private | - | 1393-1497 | 105 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | SdapiClient.fetchTopPerformers | Public | - | 1500-1515 | 16 | async | -
+  METHOD | SdapiClient.fetchStandings | Public | - | 1518-1533 | 16 | async | -
+  METHOD | SdapiClient.fetchMatchInsights | Public | - | 1536-1538 | 3 | async | -
+  METHOD | SdapiClient.fetchMatchTrackingMetadata | Public | - | 1541-1548 | 8 | async | -
+  METHOD | SdapiClient.openAuthenticatedDownload | Public | - | 1554-1588 | 35 | async | -
+  FUNCTION | finiteHeader | Local | - | 1591-1595 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/integrations/sdapi.client.ts (1598 LOC)
+  FAT_FUNCTION_CANDIDATE: SdapiClient.#loadPackageToken (L502-562, 61 LOC)
+  FAT_FUNCTION_CANDIDATE: SdapiClient.#loadGetOutcome (L628-772, 145 LOC)
+  FAT_FUNCTION_CANDIDATE: SdapiClient.fetchMatchesInDateWindow (L1292-1360, 69 LOC)
+  FAT_FUNCTION_CANDIDATE: SdapiClient.#scanUnfilteredMatches (L1393-1497, 105 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (5): line | kind | scope | owner
+  L253 | new Set() | module-top-level | SDAPI_FINISHED_MATCH_STATUSES
+  L345 | new Set() | class-field | SdapiClient.forbiddenFeeds
+  L349 | new Map() | class-field | SdapiClient.tokenRequests
+  L350 | new Map() | class-field | SdapiClient.tokenRetryAfter
+  L607 | new Map() | class-field | SdapiClient.feedRequests
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 133, 140
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (10): 179, 288, 288, 659, 665, 665, 1095, 1105, 1314, 1315
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L404 | const timer = setTimeout(() => {
+  [S3_STORAGE] (11 hits):
+    L2 | import { getScrapeSdapiSource, ScrapeSdapiSource, s3OnlySource, SdapiArchiveReader, metricsArchiveEn
+    L445 | if (s3OnlySource()) return null;
+    L488 | if (s3OnlySource()) return null;
+    L511 | if (s3OnlySource()) return null;
+    L576 | if (s3OnlySource()) return this.archive.lookup(key);
+    L634 | if (s3OnlySource()) {
+    L790 | if (s3OnlySource()) return this.scrape.fixtures({ from: sdapiShiftUtcDay(now.toISOString().slice(0,1
+    L815 | if (options.onlyCached && !s3OnlySource()) return this.#readStoredFeed(`matchstats:${matchId}`);
+    L1140 | if (options.onlyCached && !s3OnlySource()) return this.#readStoredFeed(`seasonstats:${tmcl}:${ctst}`
+    L1296 | if (s3OnlySource()) return this.scrape.fixtures({ from: fromDay, to: toDay });
+    L1559 | if (s3OnlySource()) throw new Error('Tracking downloads are unavailable in the S3 snapshot');
+  [REDIS_OR_QUEUE] (10 hits):
+    L7 | import { redisClient } from '../config/redis.config';
+    L336 | private get scrape(): ScrapeSdapiSource { return this.scrapeSource ?? getScrapeSdapiSource('football
+    L337 | private readonly archive = new SdapiArchiveReader({ sport: 'football', index: archiveIndex as SdapiA
+    L517 | const cached = await redisClient.get(input.cacheKey);
+    L552 | await redisClient.set(input.cacheKey, data.access_token, 'EX', (data.expires_in || 3600) - 60);
+    L567 | const cachedBody = await redisClient.get(`body:${cacheEtagKey}`);
+    L600 | await redisClient.set(`body:${cacheEtagKey}`, encoded, 'EX', ttl);
+    L601 | if (etag) await redisClient.set(`etag:${cacheEtagKey}`, etag, 'EX', ttl);
+    L664 | if (encoded) await redisClient.set(`body:${cacheEtagKey}`, encoded, 'EX',
+    L681 | const storedEtag = await redisClient.get(`etag:${cacheEtagKey}`);
+  [EXTERNAL_HTTP_OR_SDK] (4 hits):
+    L533 | const res = await fetch(url, {
+    L705 | let res = await fetch(url, { headers, signal });
+    L710 | res = await fetch(url, { headers, signal });
+    L1567 | const request = async (): Promise<Response> => fetch(resolvedUrl, {
+  [VENDOR_OPTA_SDAPI] (39 hits):
+    L1 | import { isInteractiveSdapi } from './sdapi-request-context';
+    L3 | import archiveIndex from './sdapi-archive-index.json';
+    L10 | import { teamMatchList } from '../utils/sdapi-contestant';
+    L11 | import { isCompetitionXgEntitled, type CompetitionIdentifier } from '../utils/opta-xg';
+    L48 | return value.replace(new RegExp(`^urn:perform:opta:${kind}:`, 'i'), '').trim();
+    L224 | 'ma1:page:',
+    L343 | private readonly tokenCacheKey = 'football:sdapi:access_token';
+    L344 | private readonly visionTokenCacheKey = 'football:sdapi:vision:access_token';
+    L373 | logger.error({ reason, cooldownMs }, 'SDAPI circuit breaker opened');
+    L428 | const cleanId = personId.replace(/^urn:perform:opta:person:/i, '').trim();
+    L447 | label: 'SDAPI',
+    L468 | label: 'SDAPI Vision',
+    L525 | logger.info({ package: input.label }, 'Fetching new SDAPI access token');
+    L543 | 'SDAPI auth endpoint returned non-OK status',
+    L559 | logger.error({ error, package: input.label }, 'Failed to fetch SDAPI token');
+    ... (+24 more)
+  [PAYLOAD_BRANCH] (8 hits):
+    L135 | const value = String(info.date || info.localDate || record?.date || '').trim();
+    L141 | return String(record?.matchInfo?.id || record?.id || '').trim();
+    L304 | const events = live.event ?? live.events ?? data.event ?? data.events;
+    L323 | const code = record.errorCode ?? record.error_code ?? nested;
+    L397 | const deadline = Date.now() + ((interactive || calendarRequest || metricsRequest) ? 30_000 : 2000);
+    L1413 | if (page < 1 || page > SDAPI_UNFILTERED_MATCH_SCAN_MAX_PAGE || seenPages.has(page)) {
+    L1490 | if (result == null || result.empty || !result.overlap) break;
+    L1494 | if (result == null || result.empty || !result.overlap) break;
+  [DORMANT_OR_MODE_GATED] (10 hits):
+    L445 | if (s3OnlySource()) return null;
+    L488 | if (s3OnlySource()) return null;
+    L511 | if (s3OnlySource()) return null;
+    L576 | if (s3OnlySource()) return this.archive.lookup(key);
+    L634 | if (s3OnlySource()) {
+    L790 | if (s3OnlySource()) return this.scrape.fixtures({ from: sdapiShiftUtcDay(now.toISOString().slice(0,1
+    L815 | if (options.onlyCached && !s3OnlySource()) return this.#readStoredFeed(`matchstats:${matchId}`);
+    L1140 | if (options.onlyCached && !s3OnlySource()) return this.#readStoredFeed(`seasonstats:${tmcl}:${ctst}`
+    L1296 | if (s3OnlySource()) return this.scrape.fixtures({ from: fromDay, to: toDay });
+    L1559 | if (s3OnlySource()) throw new Error('Tracking downloads are unavailable in the S3 snapshot');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-cache-readiness.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 11
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./football-team-metrics-format
+EXPORTS (2): line | kind | name
+  L2 | function | hydratedFootballTeam
+  L8 | function | populatedFootballStandings
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | hydratedFootballTeam | Public | - | 2-7 | 6 | sync | -
+  FUNCTION | populatedFootballStandings | Public | - | 8-10 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L6 | && p.rawFeeds.TM2 != null && p.rawFeeds.TM3 != null && p.rawFeeds.TM4 != null;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-competition-priority.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 246
+IMPORTS: relative=0 | package=0
+EXPORTS (14): line | kind | name
+  L12 | const | FOOTBALL_EPL_PRIORITY
+  L13 | const | FOOTBALL_UCL_PRIORITY
+  L14 | const | FOOTBALL_EUROPA_PRIORITY
+  L15 | const | FOOTBALL_CHAMPIONSHIP_PRIORITY
+  L16 | const | FOOTBALL_DEFAULT_PRIORITY
+  L74 | type | FootballCompetitionInput
+  L96 | function | parsePriorityCompetitionIds
+  L123 | function | getFootballCompetitionPriority
+  L153 | function | isPremierLeagueCompetition
+  L158 | function | footballF24CompetitionLabel
+  L167 | function | isFootballPriorityCompetition
+  L176 | function | sameFootballCompetition
+  L202 | type | RankableFootballMatch
+  L218 | function | orderFootballMatchesByLivePriority
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | FootballCompetitionInput | Public | - | 74-78 | 5 | - | -
+  FUNCTION | normalize | Local | - | 80-87 | 8 | sync | -
+  FUNCTION | stripCompetitionId | Local | - | 89-94 | 6 | sync | -
+  FUNCTION | parsePriorityCompetitionIds | Public | - | 96-105 | 10 | sync | -
+  FUNCTION | nameBlob | Local | - | 107-109 | 3 | sync | -
+  FUNCTION | matchesAlias | Local | - | 111-117 | 7 | sync | -
+  FUNCTION | getFootballCompetitionPriority | Public | - | 123-151 | 29 | sync | -
+  FUNCTION | isPremierLeagueCompetition | Public | - | 153-155 | 3 | sync | -
+  FUNCTION | footballF24CompetitionLabel | Public | - | 158-165 | 8 | sync | -
+  FUNCTION | isFootballPriorityCompetition | Public | - | 167-173 | 7 | sync | -
+  FUNCTION | sameFootballCompetition | Public | - | 176-200 | 25 | sync | -
+  TYPE | RankableFootballMatch | Public | - | 202-213 | 12 | - | -
+  FUNCTION | orderFootballMatchesByLivePriority | Public | - | 218-245 | 28 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (4): line | kind | scope | owner
+  L21 | new Set() | module-top-level | EPL_COMPETITION_IDS
+  L28 | new Set() | module-top-level | UCL_COMPETITION_IDS
+  L36 | new Set() | module-top-level | EUROPA_COMPETITION_IDS
+  L44 | new Set() | module-top-level | CHAMPIONSHIP_COMPETITION_IDS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L91 | .replace(/^urn:perform:opta:(?:tournament|competition):/i, '')
+  [PAYLOAD_BRANCH] (2 hits):
+    L239 | const aKick = `${a.date || ''}${a.time || ''}`;
+    L240 | const bKick = `${b.date || ''}${b.time || ''}`;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-driver-card-metrics.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 50
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./football-driver-pairs
+EXPORTS (4): line | kind | name
+  L3 | const | DRIVER_METRIC_RANGES
+  L8 | function | driverMetricRanges
+  L16 | function | simulatedDriverMetric
+  L26 | function | footballDriverCardMetrics
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | driverMetricRanges | Public | - | 8-15 | 8 | sync | -
+  FUNCTION | simulatedDriverMetric | Public | - | 16-20 | 5 | sync | -
+  ARROW_FN | numeric | Local | - | 21-25 | 5 | sync | -
+  FUNCTION | footballDriverCardMetrics | Public | - | 26-49 | 24 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 26
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 30
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L27 | const root=profile?.data??profile??{};
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-home-schedule.service.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 1207 | FAT_FILE_CANDIDATE
+IMPORTS: relative=27 | package=1
+  L1 | REL | STATIC | ../utils/optional-feed
+  L2 | REL | STATIC | ./football-player-card-value
+  L3 | REL | STATIC | ./football-transfer-value
+  L4 | REL | STATIC | ./football-results-scraper
+  L5 | REL | STATIC | ./football-saved-venues
+  L6 | REL | STATIC | ./football-public-venue
+  L7 | REL | STATIC | ./football-match-venue
+  L8 | PKG | STATIC | @arena/s3-client
+  L9 | REL | STATIC | ./captured-football-result-rows
+  L10 | REL | STATIC | ../cache/football-schedule.keys
+  L11 | REL | STATIC | ../cache/cache-registry.service
+  L12 | REL | STATIC | ../config/env.config
+  L13 | REL | STATIC | ../config/redis.config
+  L14 | REL | STATIC | ../integrations/sdapi.client
+  L15 | REL | STATIC | ../utils/sdapi-contestant
+  L16 | REL | STATIC | ../utils/football-placeholder-team
+  L17 | REL | STATIC | ../utils/logger
+  L18 | REL | STATIC | ./match-calendar.service
+  L24 | REL | STATIC | ./football-competition-priority
+  L29 | REL | STATIC | ./live-f24-event-store.service
+  L30 | REL | STATIC | ./football-team-names
+  L31 | REL | STATIC | ./opta-archive-fixtures
+  L32 | REL | STATIC | ./opta-schedule-fixture-map
+  L33 | REL | STATIC | ./football-motm.service
+  L38 | REL | STATIC | ./football-win-probability.service
+  L43 | REL | STATIC | ./football-home-players-watch
+  L50 | REL | STATIC | ./football-streaming-scrape.service
+  L55 | REL | STATIC | ./opta-archive-gev.service
+EXPORTS (29): line | kind | name
+  L57 | type | FootballHomeSchedule
+  L71 | type | FootballScheduleMode
+  L73 | type | FootballHomeScheduleOptions
+  L77 | type | FootballCalendarReader
+  L85 | type | LiveF24ScheduleOverlay
+  L89 | type | LiveScoreReader
+  L94 | function | hasFootballScore
+  L101 | function | hydrateLiveFootballScores
+  L152 | function | footballMatchKickoffMs
+  L163 | function | footballScheduleRowIsLiveNow
+  L196 | function | footballScheduleDay
+  L213 | function | retainFootballDriverFees
+  L223 | const | DEFAULT_FOOTBALL_SCHEDULE_DAYS
+  L224 | const | MAX_FOOTBALL_SCHEDULE_DAYS
+  L225 | const | LIVE_SCORE_FETCH_CONCURRENCY
+  L234 | type | HomeScheduleCache
+  L239 | function | footballHomeEnvelopeKey
+  L251 | function | footballHomeLastGoodKey
+  L259 | function | homeScheduleHasMatches
+  L268 | function | homeScheduleLooksCurrent
+  L295 | const | FOOTBALL_LEAGUE_LOOKBACK_DAYS
+  L297 | function | footballLeagueScheduleAnchor
+  L301 | function | homeEnvelopeTtlSeconds
+  L313 | function | uniqueScheduleMatches
+  L329 | function | isValidScheduleDate
+  L335 | function | parseScheduleDays
+  L343 | function | parseScheduleMode
+  L421 | class | FootballHomeScheduleService
+  L1177 | const | footballHomeScheduleService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | FootballHomeSchedule | Public | - | 57-69 | 13 | - | -
+  TYPE | FootballScheduleMode | Public | - | 71-71 | 1 | - | -
+  INTERFACE | FootballHomeScheduleOptions | Public | - | 73-75 | 3 | - | -
+  INTERFACE | FootballCalendarReader | Public | - | 77-83 | 7 | - | -
+  INTERFACE | LiveF24ScheduleOverlay | Public | - | 85-87 | 3 | - | -
+  INTERFACE | LiveScoreReader | Public | - | 89-92 | 4 | - | -
+  FUNCTION | hasFootballScore | Public | - | 94-98 | 5 | sync | -
+  FUNCTION | hydrateLiveFootballScores | Public | - | 101-133 | 33 | async | -
+  FUNCTION | kickoff | Local | - | 146-148 | 3 | sync | -
+  FUNCTION | footballMatchKickoffMs | Public | - | 152-160 | 9 | sync | -
+  FUNCTION | footballScheduleRowIsLiveNow | Public | - | 163-172 | 10 | sync | -
+  FUNCTION | promoteLiveFootballRows | Local | - | 174-181 | 8 | sync | -
+  FUNCTION | promoteFinishedFootballRows | Local | - | 183-193 | 11 | sync | -
+  FUNCTION | footballScheduleDay | Public | - | 196-206 | 11 | sync | -
+  FUNCTION | matchDate | Local | - | 208-210 | 3 | sync | -
+  FUNCTION | retainFootballDriverFees | Public | - | 213-221 | 9 | sync | -
+  TYPE | HomeScheduleCache | Public | - | 234-236 | 3 | - | -
+  FUNCTION | footballHomeEnvelopeKey | Public | - | 239-249 | 11 | sync | -
+  FUNCTION | footballHomeLastGoodKey | Public | - | 251-257 | 7 | sync | -
+  FUNCTION | homeScheduleHasMatches | Public | - | 259-265 | 7 | sync | -
+  FUNCTION | homeScheduleLooksCurrent | Public | - | 268-292 | 25 | sync | -
+  FUNCTION | footballLeagueScheduleAnchor | Public | - | 297-299 | 3 | sync | -
+  FUNCTION | homeEnvelopeTtlSeconds | Public | - | 301-307 | 7 | sync | -
+  FUNCTION | sleep | Local | - | 309-311 | 3 | sync | -
+  FUNCTION | uniqueScheduleMatches | Public | - | 313-327 | 15 | sync | -
+  FUNCTION | isValidScheduleDate | Public | - | 329-333 | 5 | sync | -
+  FUNCTION | parseScheduleDays | Public | - | 335-341 | 7 | sync | -
+  FUNCTION | parseScheduleMode | Public | - | 343-350 | 8 | sync | -
+  FUNCTION | shiftUtcDate | Local | - | 352-356 | 5 | sync | -
+  FUNCTION | teamsAlign | Local | - | 358-361 | 4 | sync | -
+  FUNCTION | summaryFromLiveF24 | Local | - | 363-391 | 29 | sync | -
+  CLASS | FootballHomeScheduleService | Public | - | 421-1173 | 753 | - | -
+  METHOD | FootballHomeScheduleService.getCachedCompletedMatches | Public | - | 427-434 | 8 | sync | -
+  METHOD | FootballHomeScheduleService.eligibleMetricFixtures | Private | - | 436-441 | 6 | sync | -
+  METHOD | FootballHomeScheduleService.storeMetricFixtures | Private | - | 443-449 | 7 | sync | -
+  METHOD | FootballHomeScheduleService.mergeMetricFixtures | Private | - | 451-460 | 10 | async | -
+  METHOD | FootballHomeScheduleService.loadCachedCompletedMatches | Private | - | 462-502 | 41 | async | -
+  CONSTRUCTOR | FootballHomeScheduleService.constructor | Public | - | 504-516 | 13 | sync | -
+  METHOD | FootballHomeScheduleService.refreshCachedSchedule | Private | - | 522-544 | 23 | sync | -
+  METHOD | FootballHomeScheduleService.waitForCachedRefreshes | Public | - | 546-550 | 5 | async | -
+  METHOD | FootballHomeScheduleService.attachSavedDriverValues | Public | - | 552-575 | 24 | async | -
+  METHOD | FootballHomeScheduleService.getHomeSchedule | Public | - | 577-655 | 79 | sync | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballHomeScheduleService.loadHomeSchedule | Private | - | 657-706 | 50 | async | -
+  METHOD | FootballHomeScheduleService.cachedEnvelopeCoversHistory | Private | - | 709-726 | 18 | async | -
+  METHOD | FootballHomeScheduleService.buildHomeSchedule | Private | - | 728-825 | 98 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballHomeScheduleService.upcomingEnrichmentTargets | Private | - | 827-834 | 8 | sync | -
+  METHOD | FootballHomeScheduleService.warmMissingVenues | Private | - | 836-855 | 20 | async | -
+  METHOD | FootballHomeScheduleService.warmMissingResultAwards | Private | - | 860-887 | 28 | sync | -
+  METHOD | FootballHomeScheduleService.persistResultAwards | Private | - | 889-905 | 17 | async | -
+  METHOD | FootballHomeScheduleService.completedEnrichmentTargets | Private | - | 907-912 | 6 | sync | -
+  METHOD | FootballHomeScheduleService.watchTargets | Private | - | 914-925 | 12 | sync | -
+  METHOD | FootballHomeScheduleService.streamingTargets | Private | - | 927-934 | 8 | sync | -
+  METHOD | FootballHomeScheduleService.watchAttachRows | Private | - | 936-947 | 12 | sync | -
+  METHOD | FootballHomeScheduleService.attachWatchPlayers | Private | - | 951-971 | 21 | async | -
+  METHOD | FootballHomeScheduleService.attachStreamingChannels | Private | - | 973-989 | 17 | async | -
+  METHOD | FootballHomeScheduleService.withEnrichmentBudget | Private | - | 991-1003 | 13 | async | -
+  METHOD | FootballHomeScheduleService.hydrateWatchOnCached | Private | - | 1005-1047 | 43 | async | -
+  METHOD | FootballHomeScheduleService.refreshLiveBuckets | Private | - | 1049-1081 | 33 | async | -
+  METHOD | FootballHomeScheduleService.readEnvelope | Private | - | 1083-1093 | 11 | async | -
+  METHOD | FootballHomeScheduleService.writeEnvelope | Private | - | 1095-1115 | 21 | async | -
+  METHOD | FootballHomeScheduleService.acquireLock | Private | - | 1117-1125 | 9 | async | -
+  METHOD | FootballHomeScheduleService.releaseLock | Private | - | 1127-1134 | 8 | async | -
+  METHOD | FootballHomeScheduleService.mergeLiveF24 | Private | - | 1136-1172 | 37 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/football-home-schedule.service.ts (1207 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballHomeScheduleService.getHomeSchedule (L577-655, 79 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballHomeScheduleService.buildHomeSchedule (L728-825, 98 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L111-131 | 21 | async | batch.map(...)
+  L588-649 | 62 | async | loaded.then(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (10): line | kind | scope | owner
+  L422 | new Map() | class-field | FootballHomeScheduleService.inFlight
+  L423 | new Map() | class-field | FootballHomeScheduleService.fixtureCatalogWrites
+  L424 | new Map() | class-field | FootballHomeScheduleService.fixtureCatalogReads
+  L518 | new Map() | class-field | FootballHomeScheduleService.responseEnrichments
+  L519 | new Map() | class-field | FootballHomeScheduleService.cachedRefreshes
+  L520 | new Map() | class-field | FootballHomeScheduleService.cachedRefreshedAt
+  L857 | new Set() | class-field | FootballHomeScheduleService.pendingResultAwards
+  L858 | new Set() | class-field | FootballHomeScheduleService.pendingResultAwardWorkers
+  L859 | new Map() | class-field | FootballHomeScheduleService.recentResultAwardAttempts
+  L949 | new Map() | class-field | FootballHomeScheduleService.watchRefreshAt
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (8): 219, 526, 562, 608, 846, 877, 1039, 1110
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (3 hits):
+    L310 | return new Promise((resolve) => setTimeout(resolve, ms));
+    L646 | timer = setTimeout(() => resolve(original), 50);
+    L995 | timer = setTimeout(() => {
+  [S3_STORAGE] (8 hits):
+    L8 | import { s3OnlySource, scrapeCatalogStamp, sourceCacheKey } from '@arena/s3-client';
+    L175 | if (s3OnlySource()) return;
+    L184 | if (s3OnlySource()) return;
+    L237 | const METRICS_FIXTURE_CATALOG_PREFIX = sourceCacheKey('football:cache:metrics-fixtures:v1:');
+    L246 | const stamp = s3OnlySource() ? scrapeCatalogStamp('football') : '';
+    L248 | return sourceCacheKey(`football:cache:schedule:home:${HOME_ENVELOPE_VERSION}:${mode}:${date}:${days}
+    L480 | sourceCacheKey(`football:cache:schedule:home:${FOOTBALL_HOME_ENVELOPE_VERSION}:*:last-good`), 'COUNT
+    L1137 | if (s3OnlySource()) return;
+  [REDIS_OR_QUEUE] (4 hits):
+    L11 | import { cacheRegistryService } from '../cache/cache-registry.service';
+    L13 | import { redisClient } from '../config/redis.config';
+    L1183 | redisClient,
+    L1185 | (keys) => cacheRegistryService.mgetCached(keys),
+  [VENDOR_OPTA_SDAPI] (7 hits):
+    L14 | import { sdapiClient } from '../integrations/sdapi.client';
+    L15 | import { readOptaMatchScore } from '../utils/sdapi-contestant';
+    L29 | import { liveF24EventStore, isLiveF24State, isFullTimeEvents } from './live-f24-event-store.service'
+    L31 | import { OPTA_FIXTURE_ID_TO_SCHEDULE_UUID } from './opta-archive-fixtures';
+    L32 | import { knownOptaFixtureForScheduleId } from './opta-schedule-fixture-map';
+    L55 | import { scoreAtClock } from './opta-archive-gev.service';
+    L128 | 'Live MA2 score skipped',
+  [JSON_PARSE_SITES] (4 hits):
+    L455 | try { old = JSON.parse(await this.cache.get(key) || '[]'); } catch {                                
+    L469 | const rows = JSON.parse(saved);
+    L563 | const facts = raw ? footballPlayerCardValueFacts(JSON.parse(raw)) : null;
+    L1088 | const parsed = JSON.parse(raw) as FootballHomeSchedule;
+  [PAYLOAD_BRANCH] (12 hits):
+    L147 | return `${match.localDate || match.date || ''}${match.localTime || match.time || ''}`;
+    L154 | const rawTime = String(match.time || match.localTime || '').trim();
+    L264 | return rows > 0 || (value.counts?.total ?? 0) > 0;
+    L387 | home: { id: homeTeamId || 'h', name: homeTeamName || 'Home', code: '', crestUrl: '' },
+    L388 | away: { id: awayTeamId || 'a', name: awayTeamName || 'Away', code: '', crestUrl: '' },
+    L525 | if (this.cachedRefreshes.has(key) || Date.now() - (this.cachedRefreshedAt.get(key) ?? 0) < interval)
+    L566 | const label = fee?.fee === 0 ? 'Free' : formatFootballTransferValue(fee?.fee ?? market?.value, fee?.
+    L588 | const response = this.venues || this.savedVenues || this.savedResults || mode === 'schedule' ? loade
+    L620 | ?? schedule.completed[0]?.id ?? null;
+    L1016 | || (match.playersToWatch ?? []).length === 0
+    L1017 | || (match.playersToWatch ?? []).some((player) =>
+    L1019 | || (!player.chancesCreated && !(player.goals || player.assists)))
+  [DORMANT_OR_MODE_GATED] (4 hits):
+    L175 | if (s3OnlySource()) return;
+    L184 | if (s3OnlySource()) return;
+    L246 | const stamp = s3OnlySource() ? scrapeCatalogStamp('football') : '';
+    L1137 | if (s3OnlySource()) return;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-match-venue.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 44
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./match-calendar.service
+EXPORTS (2): line | kind | name
+  L3 | function | footballMatchVenue
+  L14 | class | FootballMatchVenueReader
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | footballMatchVenue | Public | - | 3-12 | 10 | sync | -
+  CLASS | FootballMatchVenueReader | Public | - | 14-43 | 30 | - | -
+  CONSTRUCTOR | FootballMatchVenueReader.constructor | Public | - | 17-18 | 2 | sync | -
+  METHOD | FootballMatchVenueReader.venueFor | Public | - | 20-42 | 23 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L15 | new Map() | class-field | FootballMatchVenueReader.entries
+  L16 | new Map() | class-field | FootballMatchVenueReader.pending
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 5, 29
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 36
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (4 hits):
+    L6 | const info = root.matchInfo ?? root.match?.matchInfo ?? root;
+    L18 | private readonly fallback?: (match: MatchSummaryItem) => Promise<string | undefined>) {}
+    L33 | if (!value && match && this.fallback) {
+    L34 | try { value = await this.fallback(match); } catch {                                                 
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-metrics.service.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 4113 | FAT_FILE_CANDIDATE
+IMPORTS: relative=35 | package=2
+  L1 | REL | STATIC | ./football-driver-card-metrics
+  L2 | REL | STATIC | ./football-team-valuation
+  L3 | REL | STATIC | ./football-player-card-value
+  L4 | REL | STATIC | ./football-team-default-calendar
+  L5 | PKG | STATIC | @arena/s3-client
+  L6 | REL | STATIC | ./football-picker-match-form
+  L7 | REL | STATIC | ./football-cache-readiness
+  L8 | PKG | STATIC | @arena/s3-client
+  L9 | REL | STATIC | ../utils/optional-feed
+  L10 | REL | STATIC | ../integrations/sdapi.client
+  L11 | REL | STATIC | ../utils/logger
+  L12 | REL | STATIC | ../cache/compressed-json
+  L13 | REL | STATIC | ./football-player-metrics-format
+  L23 | REL | STATIC | ./football-team-metrics-format
+  L32 | REL | STATIC | ./football-competition-priority
+  L33 | REL | STATIC | ./football-player-list-format
+  L41 | REL | STATIC | ./football-app-players.service
+  L46 | REL | STATIC | ./football-home-schedule.service
+  L53 | REL | STATIC | ./football-player-match-aggregation
+  L64 | REL | STATIC | ../utils/football-opta-id
+  L65 | REL | STATIC | ./football-player-relevance
+  L66 | REL | STATIC | ./football-player-group-metrics
+  L67 | REL | STATIC | ./football-position-group
+  L68 | REL | STATIC | ./football-player-arena-metrics
+  L78 | REL | STATIC | ./football-season-metrics-format
+  L79 | REL | STATIC | ./football-player-enrichment.service
+  L80 | REL | STATIC | ./football-player-enrichment.repository
+  L84 | REL | STATIC | ./football-player-identity
+  L95 | REL | STATIC | ../config/env.config
+  L96 | REL | STATIC | ../config/redis.config
+  L97 | REL | STATIC | ../utils/opta-xg
+  L103 | REL | STATIC | ./football-match-xg
+  L104 | REL | STATIC | ./football-player-form
+  L105 | REL | STATIC | ./football-match-xg
+  L106 | REL | STATIC | ./football-archive-match-events
+  L107 | REL | STATIC | ./sdapi-opta-fixture.service
+  L108 | REL | STATIC | ../utils/sdapi-contestant
+EXPORTS (13): line | kind | name
+  L260 | type | FootballPlayerMetricsQuery
+  L276 | type | FootballTeamMetricsQuery
+  L312 | function | awaitExistingPlayerFeed
+  L343 | function | completePlayerSnapshot
+  L357 | function | footballPlayerDataCoverageTier
+  L385 | function | preservePlayerMetricsSections
+  L454 | function | playerMetricsHasMatchFeeds
+  L488 | function | preserveTeamSpatialSections
+  L516 | function | footballPlayerMetricsCacheKey
+  L525 | function | footballPlayerMetricsPersistKey
+  L538 | function | footballTeamMetricsRetainedKey
+  L712 | class | FootballMetricsService
+  L3990 | const | footballMetricsService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | PlayerCareerReader | Local | - | 110-136 | 27 | - | -
+  TYPE | TeamMetricsReader | Local | - | 138-169 | 32 | - | -
+  TYPE | MatchEventReader | Local | - | 171-171 | 1 | - | -
+  TYPE | RedisCache | Local | - | 173-176 | 4 | - | -
+  TYPE | LeaguePlayersReader | Local | - | 178-189 | 12 | - | -
+  TYPE | ScheduleReader | Local | - | 191-194 | 4 | - | -
+  TYPE | HomeRosterReader | Local | - | 196-207 | 12 | - | -
+  FUNCTION | teamMetricsTtl | Local | - | 248-250 | 3 | sync | -
+  TYPE | FootballPlayerMetricsQuery | Public | - | 260-274 | 15 | - | -
+  TYPE | FootballTeamMetricsQuery | Public | - | 276-286 | 11 | - | -
+  FUNCTION | wantsPlayerMatchFeeds | Local | - | 288-290 | 3 | sync | -
+  FUNCTION | playerMetricsCollapseKey | Local | - | 292-307 | 16 | sync | -
+  FUNCTION | awaitExistingPlayerFeed | Public | - | 312-333 | 22 | async | -
+  FUNCTION | wantsPlayerLeagueCohortFetch | Local | - | 335-337 | 3 | sync | -
+  FUNCTION | wantsTeamMatchFeeds | Local | - | 339-341 | 3 | sync | -
+  FUNCTION | completePlayerSnapshot | Public | - | 343-347 | 5 | sync | -
+  FUNCTION | samePlayerSnapshotScope | Local | - | 349-354 | 6 | sync | -
+  FUNCTION | footballPlayerDataCoverageTier | Public | - | 357-383 | 27 | sync | -
+  FUNCTION | preservePlayerMetricsSections | Public | - | 385-452 | 68 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | playerMetricsHasMatchFeeds | Public | - | 454-469 | 16 | sync | -
+  FUNCTION | playerMetricsNeedsEnrichment | Local | - | 475-478 | 4 | sync | -
+  FUNCTION | teamMetricsHasMatchFeeds | Local | - | 480-486 | 7 | sync | -
+  FUNCTION | preserveTeamSpatialSections | Public | - | 488-508 | 21 | sync | -
+  FUNCTION | footballPlayerMetricsCacheKey | Public | - | 516-523 | 8 | sync | -
+  FUNCTION | footballPlayerMetricsPersistKey | Public | - | 525-532 | 8 | sync | -
+  FUNCTION | teamMetricsPersistKey | Local | - | 534-536 | 3 | sync | -
+  FUNCTION | footballTeamMetricsRetainedKey | Public | - | 538-540 | 3 | sync | -
+  FUNCTION | parseCachedPlayerPayload | Local | - | 543-554 | 12 | sync | -
+  FUNCTION | foldHint | Local | - | 556-558 | 3 | sync | -
+  FUNCTION | optaPersonIdAlternates | Local | - | 560-562 | 3 | sync | -
+  FUNCTION | mapInBatches | Local | - | 564-575 | 12 | async | -
+  FUNCTION | isEmptyPlayerMetrics | Local | - | 577-581 | 5 | sync | -
+  FUNCTION | isUnresolvedPlayerShell | Local | - | 583-600 | 18 | sync | -
+  FUNCTION | usablePlayerDisplayName | Local | - | 602-610 | 9 | sync | -
+  FUNCTION | parseLeaguePlayersCache | Local | - | 612-617 | 6 | sync | -
+  FUNCTION | readLeaguePlayersCache | Local | - | 619-637 | 19 | async | -
+  FUNCTION | writeLeaguePlayersCache | Local | - | 639-665 | 27 | async | -
+  FUNCTION | parseLeagueTm4CohortCache | Local | - | 667-672 | 6 | sync | -
+  FUNCTION | readLeagueTm4CohortCache | Local | - | 674-689 | 16 | async | -
+  FUNCTION | writeLeagueTm4CohortCache | Local | - | 691-710 | 20 | async | -
+  CLASS | FootballMetricsService | Public | - | 712-3988 | 3277 | - | -
+  METHOD | FootballMetricsService.sourcePlayerCardValue | Private | - | 768-800 | 33 | sync | -
+  METHOD | FootballMetricsService.storePlayerMetricsMemory | Private | - | 806-823 | 18 | sync | -
+  METHOD | FootballMetricsService.getDriverCardMetrics | Public | - | 826-862 | 37 | async | -
+  METHOD | FootballMetricsService.getPlayerCardValues | Public | - | 865-878 | 14 | async | -
+  METHOD | FootballMetricsService.warmPlayerCardValues | Private | - | 880-923 | 44 | async | -
+  CONSTRUCTOR | FootballMetricsService.constructor | Public | - | 925-939 | 15 | sync | -
+  METHOD | FootballMetricsService.attachCurrentPlayerClub | Public | - | 944-957 | 14 | async | -
+  METHOD | FootballMetricsService.loadPlayerCompetitionStats | Private | - | 959-1018 | 60 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.loadPlayerCompetitionMatches | Private | - | 1020-1085 | 66 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.loadPlayerSquad | Private | - | 1087-1102 | 16 | async | -
+  METHOD | FootballMetricsService.getPerformanceOrderedLeaguePlayers | Public | - | 1104-1150 | 47 | async | -
+  METHOD | FootballMetricsService.buildPerformanceOrderedPlayers | Private | - | 1152-1195 | 44 | async | -
+  METHOD | FootballMetricsService.getLeaguePlayers | Public | - | 1197-1228 | 32 | async | -
+  METHOD | FootballMetricsService.searchAvailablePlayers | Public | - | 1230-1319 | 90 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.loadLeaguePlayers | Private | - | 1321-1385 | 65 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.enrichCachedLeaguePositions | Private | - | 1387-1414 | 28 | sync | -
+  METHOD | FootballMetricsService.enrichLeaguePlayerPositions | Private | - | 1416-1429 | 14 | async | -
+  METHOD | FootballMetricsService.getCachedPlayerMetrics | Public | - | 1432-1457 | 26 | async | -
+  METHOD | FootballMetricsService.getPlayerMetrics | Public | - | 1459-1486 | 28 | async | -
+  METHOD | FootballMetricsService.loadPlayerMetrics | Private | - | 1488-1647 | 160 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.cacheAssembledPlayerMetrics | Private | - | 1649-1672 | 24 | sync | -
+  METHOD | FootballMetricsService.writePlayerSeasonAlias | Private | - | 1679-1694 | 16 | async | -
+  METHOD | FootballMetricsService.namedPlayerShell | Private | - | 1696-1714 | 19 | sync | -
+  METHOD | FootballMetricsService.joinRunningPlayerFeeds | Private | - | 1716-1735 | 20 | async | -
+  METHOD | FootballMetricsService.awaitPlayerEnrichment | Private | - | 1742-1785 | 44 | async | -
+  METHOD | FootballMetricsService.schedulePlayerMetricsEnrichment | Private | - | 1787-1820 | 34 | sync | -
+  METHOD | FootballMetricsService.careerHasSeasons | Private | - | 1822-1824 | 3 | sync | -
+  METHOD | FootballMetricsService.feedPersonRank | Private | - | 1826-1832 | 7 | sync | -
+  METHOD | FootballMetricsService.pickRosterFeedPersonId | Private | - | 1834-1874 | 41 | sync | -
+  METHOD | FootballMetricsService.resolveSoccerdataPersonId | Private | - | 1876-1952 | 77 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.loadCompletedMatchEvents | Private | - | 1954-1982 | 29 | sync | -
+  METHOD | FootballMetricsService.fetchCompletedMatchEvents | Private | - | 1984-2016 | 33 | async | -
+  METHOD | FootballMetricsService.assemblePlayerMetrics | Private | - | 2018-2484 | 467 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.getPlayerLeagueCohort | Private | - | 2486-2566 | 81 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.metricsFromSeasonFallback | Private | - | 2568-2688 | 121 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.matchSeasonMetricRow | Private | - | 2690-2706 | 17 | sync | -
+  METHOD | FootballMetricsService.findRosterPlayer | Private | - | 2708-2768 | 61 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.loadPlayerTm4FromRoster | Private | - | 2770-2806 | 37 | async | -
+  METHOD | FootballMetricsService.resolveTournamentCalendarId | Private | - | 2808-2823 | 16 | async | -
+  METHOD | FootballMetricsService.remapCompetitionToCalendar | Private | - | 2825-2842 | 18 | async | -
+  METHOD | FootballMetricsService.loadLeagueRoster | Private | - | 2844-2879 | 36 | async | -
+  METHOD | FootballMetricsService.listSeasonRoster | Private | - | 2881-2921 | 41 | async | -
+  METHOD | FootballMetricsService.teamsFromSchedule | Private | - | 2923-2943 | 21 | async | -
+  METHOD | FootballMetricsService.teamsForCalendar | Private | - | 2945-2962 | 18 | async | -
+  METHOD | FootballMetricsService.loadSquadFeeds | Private | - | 2964-2999 | 36 | async | -
+  METHOD | FootballMetricsService.listSquadIdentities | Private | - | 3001-3032 | 32 | async | -
+  METHOD | FootballMetricsService.listSquadRoster | Private | - | 3034-3051 | 18 | async | -
+  METHOD | FootballMetricsService.getTeamMetrics | Public | - | 3053-3087 | 35 | async | -
+  METHOD | FootballMetricsService.loadTeamMetrics | Private | - | 3089-3268 | 180 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.scheduleTeamMetricsEnrichment | Private | - | 3270-3290 | 21 | sync | -
+  METHOD | FootballMetricsService.cachedTeamFixturePayload | Private | - | 3292-3303 | 12 | async | -
+  METHOD | FootballMetricsService.recoverTeamFormFromCatalogue | Private | - | 3305-3316 | 12 | async | -
+  METHOD | FootballMetricsService.loadTeamMetricsMatches | Private | - | 3318-3329 | 12 | async | -
+  METHOD | FootballMetricsService.storeTeamMetricsSnapshot | Private | - | 3331-3342 | 12 | async | -
+  METHOD | FootballMetricsService.resolveTeamTournamentCalendar | Public | - | 3344-3460 | 117 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.readCachedTeamPayload | Private | - | 3462-3485 | 24 | async | -
+  METHOD | FootballMetricsService.readCachedPlayerPayload | Private | - | 3487-3511 | 25 | async | -
+  METHOD | FootballMetricsService.writePlayerMetricsCache | Private | - | 3513-3555 | 43 | async | -
+  METHOD | FootballMetricsService.readTeamFeed | Private | - | 3557-3572 | 16 | async | -
+  METHOD | FootballMetricsService.loadTeamFeed | Private | - | 3574-3609 | 36 | async | -
+  METHOD | FootballMetricsService.writeTeamCache | Private | - | 3611-3624 | 14 | async | -
+  METHOD | FootballMetricsService.loadTeamMatchFeeds | Private | - | 3626-3678 | 53 | async | -
+  METHOD | FootballMetricsService.repairTeamPassing | Public | - | 3681-3695 | 15 | async | -
+  METHOD | FootballMetricsService.applyTeamSpatialVisualisations | Private | - | 3697-3734 | 38 | async | -
+  METHOD | FootballMetricsService.loadTeamMatchEvents | Private | - | 3736-3756 | 21 | async | -
+  METHOD | FootballMetricsService.applyTeamLandscape | Private | - | 3758-3781 | 24 | async | -
+  METHOD | FootballMetricsService.loadTeamLandscapePlayers | Private | - | 3783-3846 | 64 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.applyPlayerExpectedGoals | Private | - | 3848-3861 | 14 | sync | -
+  METHOD | FootballMetricsService.enrichTeamFormXg | Private | - | 3863-3926 | 64 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | FootballMetricsService.applySquadPlayerXg | Private | - | 3928-3952 | 25 | sync | -
+  METHOD | FootballMetricsService.applyTeamExpectedGoals | Private | - | 3954-3987 | 34 | sync | -
+  FUNCTION | markFeedUsed | Local | - | 3992-3998 | 7 | sync | -
+  FUNCTION | utcDate | Local | - | 4000-4002 | 3 | sync | -
+  FUNCTION | flattenSchedule | Local | - | 4004-4006 | 3 | sync | -
+  FUNCTION | foldCompetitionName | Local | - | 4008-4015 | 8 | sync | -
+  FUNCTION | foldTeamName | Local | - | 4017-4022 | 6 | sync | -
+  FUNCTION | collectContestants | Local | - | 4024-4056 | 33 | sync | -
+  FUNCTION | collectContestantIds | Local | - | 4058-4085 | 28 | sync | -
+  FUNCTION | errorMessage | Local | - | 4087-4089 | 3 | sync | -
+  FUNCTION | parseJson | Local | - | 4091-4098 | 8 | sync | -
+  FUNCTION | payloadHasData | Local | - | 4100-4105 | 6 | sync | -
+  FUNCTION | stripProviderId | Local | - | 4107-4112 | 6 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/football-metrics.service.ts (4113 LOC)
+  FAT_FUNCTION_CANDIDATE: preservePlayerMetricsSections (L385-452, 68 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.loadPlayerCompetitionStats (L959-1018, 60 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.loadPlayerCompetitionMatches (L1020-1085, 66 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.searchAvailablePlayers (L1230-1319, 90 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.loadLeaguePlayers (L1321-1385, 65 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.loadPlayerMetrics (L1488-1647, 160 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.resolveSoccerdataPersonId (L1876-1952, 77 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.assemblePlayerMetrics (L2018-2484, 467 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.getPlayerLeagueCohort (L2486-2566, 81 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.metricsFromSeasonFallback (L2568-2688, 121 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.findRosterPlayer (L2708-2768, 61 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.loadTeamMetrics (L3089-3268, 180 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.resolveTeamTournamentCalendar (L3344-3460, 117 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.loadTeamLandscapePlayers (L3783-3846, 64 LOC)
+  FAT_FUNCTION_CANDIDATE: FootballMetricsService.enrichTeamFormXg (L3863-3926, 64 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L896-921 | 26 | async | mapInBatches(...)
+  L980-1005 | 26 | async | unique.map(...)
+  L2292-2312 | 21 | async | mapInBatches(...)
+  L3632-3675 | 44 | async | form.slice(offset, offset + MATCH_FEED_CONCUR(...)
+  L3877-3922 | 46 | sync | form.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (19): line | kind | scope | owner
+  L713 | new Map() | class-field | FootballMetricsService.playerCohortCache
+  L720 | new Map() | class-field | FootballMetricsService.teamLandscapeCohortCache
+  L727 | new Map() | class-field | FootballMetricsService.leagueCatalogSnapshots
+  L731 | new Map() | class-field | FootballMetricsService.pickerOrderRequests
+  L732 | new Map() | class-field | FootballMetricsService.pickerOrderRetryAfter
+  L733 | new Map() | class-field | FootballMetricsService.positionEnrichment
+  L734 | new Map() | class-field | FootballMetricsService.inFlightLeaguePlayers
+  L738 | new Map() | class-field | FootballMetricsService.inFlightPlayerMetrics
+  L742 | new Map() | class-field | FootballMetricsService.inFlightTeamMetrics
+  L746 | new Map() | class-field | FootballMetricsService.inFlightTeamFeeds
+  L750 | new Map() | class-field | FootballMetricsService.teamFeedMemoryCache
+  L754 | new Map() | class-field | FootballMetricsService.teamMetricsMemoryCache
+  L758 | new Map() | class-field | FootballMetricsService.playerMetricsMemoryCache
+  L763 | new Map() | class-field | FootballMetricsService.playerCardValuesMemory
+  L765 | new Map() | class-field | FootballMetricsService.cardValueSources
+  L802 | new Map() | class-field | FootballMetricsService.playerRevalidationAfter
+  L803 | new Map() | class-field | FootballMetricsService.playerEventRequests
+  L804 | new Map() | class-field | FootballMetricsService.playerEventMemory
+  L941 | new Map() | class-field | FootballMetricsService.currentClubs
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 1172
+  TS_IGNORE (0): -
+  DOUBLE_CAST (2): 3690, 3694
+  NON_NULL_ASSERT (23): 798, 808, 821, 844, 952, 1036, 1055, 1076, 1176, 1182, 1216, 1805, 1976, 2901, 2982, 3145, 3498, 3502, 3523, 3644, 3651, 3658, 3665
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (4 hits):
+    L323 | timer = setTimeout(() => resolve(null), waitMs);
+    L1146 | timer = setTimeout(() => resolve(pendingCatalog), 500);
+    L1764 | snapshotTimer = setInterval(() => {
+    L1771 | timer = setTimeout(() => resolve(null), waitMs);
+  [S3_STORAGE] (15 hits):
+    L5 | import { sourceCacheKey, scrapeCatalog, s3OnlySource } from '@arena/s3-client';
+    L232 | const LEAGUE_PLAYERS_CACHE_PREFIX = sourceCacheKey('football:cache:league-players:v5:');
+    L233 | const LEAGUE_PLAYERS_PERSIST_PREFIX = sourceCacheKey('football:persist:league-players:v5:');
+    L234 | const LEAGUE_TM4_COHORT_CACHE_PREFIX = sourceCacheKey('football:cache:league-tm4-cohort:v1:');
+    L236 | const TEAM_METRICS_CACHE_PREFIX = sourceCacheKey('football:cache:team-metrics:v13:');
+    L237 | const TEAM_METRICS_PERSIST_PREFIX = sourceCacheKey('football:persist:team-metrics:v13:');
+    L239 | const PLAYER_METRICS_CACHE_PREFIX = metricsArchiveEnabled() ? sourceCacheKey('football:cache:player-
+    L240 | const PLAYER_METRICS_PERSIST_PREFIX = metricsArchiveEnabled() ? sourceCacheKey('football:persist:pla
+    L244 | const PLAYER_ID_ALIAS_PREFIX = sourceCacheKey('football:cache:player-id-alias:v3:');
+    L245 | const TEAM_FEED_CACHE_PREFIX = sourceCacheKey('football:cache:team-feed:v1:');
+    L246 | const TEAM_MATCH_FEED_CACHE_PREFIX = sourceCacheKey('football:cache:team-match-feed:v1:');
+    L1033 | sourceCacheKey(`football:shared:player-calendar:v1:${row.teamId}:${row.seasonId || '_'}`),
+    L1111 | const cacheKey = sourceCacheKey(`football:cache:picker-rating-form-coverage:v5:${catalog.tournamentC
+    L1166 | if (players.some(player => player.performanceRating == null) && s3OnlySource() && this.playerSdapi.f
+    L1963 | const key = sourceCacheKey(`football:shared:completed-events:v4:${matchId}`);
+  [REDIS_OR_QUEUE] (6 hits):
+    L96 | import { redisClient } from '../config/redis.config';
+    L621 | cache: RedisCache = redisClient,
+    L642 | cache: RedisCache = redisClient,
+    L676 | cache: RedisCache = redisClient,
+    L694 | cache: RedisCache = redisClient,
+    L936 | private readonly teamCache: RedisCache = redisClient,
+  [VENDOR_OPTA_SDAPI] (37 hits):
+    L10 | import { sdapiClient } from '../integrations/sdapi.client';
+    L64 | import { footballPersonIdAlternates, foldFootballIdentity } from '../utils/football-opta-id';
+    L102 | } from '../utils/opta-xg';
+    L107 | import { sdapiOptaFixtureService, type SdapiMatchDescriptor } from './sdapi-opta-fixture.service';
+    L108 | import { teamMatchList } from '../utils/sdapi-contestant';
+    L234 | const LEAGUE_TM4_COHORT_CACHE_PREFIX = sourceCacheKey('football:cache:league-tm4-cohort:v1:');
+    L468 | return (payload.dataQuality?.entitledFeeds ?? []).includes('MA2');
+    L685 | 'Unable to read football TM4 league cohort cache',
+    L707 | 'Unable to cache football TM4 league cohort',
+    L986 | 'Unable to load TM4 football season stats for competition year');
+    L1507 | logger.warn({ playerId: requested, error }, 'Unable to resolve football Opta person id');
+    L2397 | metrics.dataQuality.entitledFeeds.push('TM1', 'MA2', 'MA3');
+    L2538 | 'Unable to load TM4 season stats for Arena player cohort',
+    L2587 | const wanted = playerId.replace(/^urn:perform:opta:person:/i, '').toLowerCase();
+    L2590 | const id = player.playerId.replace(/^urn:perform:opta:person:/i, '').toLowerCase();
+    ... (+22 more)
+  [JSON_PARSE_SITES] (2 hits):
+    L614 | const parsed = JSON.parse(raw) as { players?: FootballLeaguePlayer[] };
+    L669 | const parsed = JSON.parse(raw) as { players?: ReturnType<typeof listPlayerSeasonMetrics> };
+  [PAYLOAD_BRANCH] (64 hits):
+    L298 | String(query.competitionId || '').trim() || '_',
+    L299 | String(query.seasonId || '').trim() || '_',
+    L344 | if (!payload || payload.dataQuality?.matchFeedsResolved === false || payload.dataQuality?.matchFeeds
+    L367 | if (!detailedStats || expected <= 0 || matches.length < expected || rated < expected
+    L376 | Boolean(spatial?.touches?.points.length || spatial?.passes?.points.length ||
+    L389 | if (!previous || !samePlayerSnapshotScope(previous, incoming) || completePlayerSnapshot(incoming)) r
+    L394 | && Number(previous.dataQuality.detailedMetricCount || 0) > Number(incoming.dataQuality.detailedMetri
+    L404 | || ((oldGroup.ranking?.rows?.length ?? 0) > 0 && !(newGroup.ranking?.rows?.length))) {
+    L412 | const playedCount = (rows: FootballPlayerMetricsPayload['recentMatches']) => rows.filter(row => row.
+    L435 | (!newNetwork?.nodes.length || oldNetwork.matches > newNetwork.matches ||
+    L457 | if (payload.dataQuality?.matchEventsPending || payload.dataQuality?.matchXgPending || payload.dataQu
+    L520 | const season = String(query.seasonId || '').trim() || '_';
+    L521 | const competition = String(query.competitionId || '').trim() || '_';
+    L529 | const season = String(query.seasonId || '').trim() || '_';
+    L530 | const competition = String(query.competitionId || '').trim() || '_';
+    ... (+49 more)
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L1166 | if (players.some(player => player.performanceRating == null) && s3OnlySource() && this.playerSdapi.f
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-motm.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 479 | FAT_FILE_CANDIDATE
+IMPORTS: relative=0 | package=0
+EXPORTS (5): line | kind | name
+  L2 | type | FootballManOfTheMatch
+  L105 | function | calculateFootballPlayerRating
+  L140 | function | normalizeFootballRating
+  L148 | function | formatFootballRating
+  L467 | function | pickFootballManOfTheMatch
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | FootballManOfTheMatch | Public | - | 2-9 | 8 | - | -
+  TYPE | CollectedPlayer | Local | - | 11-30 | 20 | - | -
+  FUNCTION | asList | Local | - | 32-36 | 5 | sync | -
+  FUNCTION | asRecord | Local | - | 38-40 | 3 | sync | -
+  FUNCTION | firstHttpUrl | Local | - | 42-47 | 6 | sync | -
+  FUNCTION | num | Local | - | 49-56 | 8 | sync | -
+  FUNCTION | isYes | Local | - | 58-62 | 5 | sync | -
+  FUNCTION | clamp | Local | - | 64-66 | 3 | sync | -
+  FUNCTION | roundTenths | Local | - | 68-70 | 3 | sync | -
+  FUNCTION | playerName | Local | - | 72-78 | 7 | sync | -
+  FUNCTION | statsMap | Local | - | 80-91 | 12 | sync | -
+  FUNCTION | lookupStat | Local | - | 93-100 | 8 | sync | -
+  FUNCTION | calculateFootballPlayerRating | Public | - | 105-137 | 33 | sync | -
+  FUNCTION | normalizeFootballRating | Public | - | 140-146 | 7 | sync | -
+  FUNCTION | formatFootballRating | Public | - | 148-151 | 4 | sync | -
+  FUNCTION | playerImageUrl | Local | - | 153-165 | 13 | sync | -
+  FUNCTION | collectFromPlayer | Local | - | 167-267 | 101 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | emptyPlayer | Local | - | 269-290 | 22 | sync | -
+  FUNCTION | personRef | Local | - | 292-311 | 20 | sync | -
+  FUNCTION | collectFromGoalEvents | Local | - | 313-366 | 54 | sync | -
+  FUNCTION | contestantPlayers | Local | - | 368-371 | 4 | sync | -
+  FUNCTION | collectFromFeed | Local | - | 373-398 | 26 | sync | -
+  FUNCTION | effectiveRating | Local | - | 400-403 | 4 | sync | -
+  FUNCTION | score | Local | - | 405-408 | 4 | sync | -
+  FUNCTION | toMotm | Local | - | 410-422 | 13 | sync | -
+  FUNCTION | foldPlayersByIdentity | Local | - | 424-452 | 29 | sync | -
+  FUNCTION | sameFootballPlayer | Local | - | 454-461 | 8 | sync | -
+  FUNCTION | pickFootballManOfTheMatch | Public | - | 467-478 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/football-motm.ts (479 LOC)
+  FAT_FUNCTION_CANDIDATE: collectFromPlayer (L167-267, 101 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (38 hits):
+    L61 | return raw === 'yes' || raw === 'true' || raw === '1';
+    L73 | const matchName = String(player.matchName || player.knownName || player.playerName || player.name ||
+    L75 | const short = `${player.shortFirstName || ''} ${player.shortLastName || player.lastName || ''}`.trim
+    L77 | return `${player.firstName || ''} ${player.lastName || ''}`.trim();
+    L84 | const type = String(row.type ?? row.name ?? '').trim();
+    L86 | const value = row.value ?? row.rating ?? row.index;
+    L169 | const playerId = String(player.playerId || player.id || '').trim();
+    L219 | || String(player.award ?? '').toUpperCase() === 'MOTM';
+    L221 | String(player.position || player.positionSide || '').trim().toLowerCase(),
+    L227 | playerId: playerId || existing?.playerId || '',
+    L228 | name: name || existing?.name || '',
+    L229 | imageUrl: playerImageUrl(player, playerId) || existing?.imageUrl || '',
+    L230 | goals: goals || existing?.goals || 0,
+    L231 | assists: assists || existing?.assists || 0,
+    L232 | shots: shots || existing?.shots || 0,
+    ... (+23 more)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-player-card-value.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 31
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | @arena/s3-client
+EXPORTS (3): line | kind | name
+  L12 | type | FootballPlayerCardValueFacts
+  L16 | const | footballPlayerCardValueKey
+  L18 | function | footballPlayerCardValueFacts
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Row | Local | - | 3-3 | 1 | - | -
+  ARROW_FN | row | Local | - | 4-4 | 1 | sync | -
+  FUNCTION | fee | Local | - | 5-11 | 7 | sync | -
+  TYPE | FootballPlayerCardValueFacts | Public | - | 12-15 | 4 | - | -
+  ARROW_FN | footballPlayerCardValueKey | Public | - | 16-16 | 1 | sync | -
+  FUNCTION | footballPlayerCardValueFacts | Public | - | 18-30 | 13 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 3
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (2 hits):
+    L1 | import { sourceCacheKey } from '@arena/s3-client';
+    L16 | export const footballPlayerCardValueKey = (id: string) => sourceCacheKey(`football:cache:player-card
+  [PAYLOAD_BRANCH] (3 hits):
+    L7 | if (typeof value === 'object') { const v = row(value); return fee(v.amount ?? v.value ?? v.fee); }
+    L21 | transfers.sort((a: Row, b: Row) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
+    L24 | if (amount !== null) return {transferHistory:[{date:String(transfer.date ?? ''),fee:amount,currency:
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-read-view-warmup.service.ts | deploy_unit: services/football-service | unit_type: CRON_WORKER | total lines: 68
+IMPORTS: relative=8 | package=0
+  L1 | REL | STATIC | ../config/redis.config
+  L2 | REL | STATIC | ./match-calendar.service
+  L3 | REL | STATIC | ./football-competition-priority
+  L4 | REL | STATIC | ./football-standings.service
+  L5 | REL | STATIC | ./football-metrics.service
+  L6 | REL | STATIC | ./team-sheet-stats.service
+  L7 | REL | STATIC | ./live-match.service
+  L8 | REL | STATIC | ../utils/logger
+EXPORTS (3): line | kind | name
+  L11 | function | recentFootballStatsTargets
+  L33 | function | warmFootballReadViewsOnce
+  L55 | function | startFootballReadViewWarmup
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | recentFootballStatsTargets | Public | - | 11-24 | 14 | sync | -
+  TYPE | ReadViewSources | Local | - | 26-32 | 7 | - | -
+  FUNCTION | warmFootballReadViewsOnce | Public | - | 33-53 | 21 | async | -
+  FUNCTION | startFootballReadViewWarmup | Public | - | 55-67 | 13 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (2 hits):
+    L65 | const first = setTimeout(() => void tick(), 10_000); first.unref();
+    L66 | const timer = setInterval(() => void tick(), 5 * 60_000); timer.unref();
+  [PAYLOAD_BRANCH] (1 hits):
+    L19 | if ((counts.get(group) ?? 0) >= 6 || ids.has(match.id)) continue;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-standings-format.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 188
+IMPORTS: relative=0 | package=0
+EXPORTS (6): line | kind | name
+  L1 | type | FootballStandingRow
+  L66 | function | collectStandingsDivisions
+  L107 | function | formatFootballStandings
+  L112 | function | formatFootballStandingsByType
+  L144 | function | footballStandingsHasRenderableData
+  L149 | function | standingsFromScheduleMatches
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | FootballStandingRow | Public | - | 1-15 | 15 | - | -
+  FUNCTION | asList | Local | - | 17-20 | 4 | sync | -
+  FUNCTION | num | Local | - | 22-25 | 4 | sync | -
+  FUNCTION | lastFive | Local | - | 27-33 | 7 | sync | -
+  FUNCTION | teamCrest | Local | - | 35-39 | 5 | sync | -
+  FUNCTION | parseRanking | Local | - | 41-64 | 24 | sync | -
+  FUNCTION | collectStandingsDivisions | Public | - | 66-105 | 40 | sync | -
+  FUNCTION | formatFootballStandings | Public | - | 107-109 | 3 | sync | -
+  FUNCTION | formatFootballStandingsByType | Public | - | 112-142 | 31 | sync | -
+  FUNCTION | footballStandingsHasRenderableData | Public | - | 144-146 | 3 | sync | -
+  FUNCTION | standingsFromScheduleMatches | Public | - | 149-187 | 39 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (13 hits):
+    L42 | const teamId = String(row.contestantId || row.teamId || row.id || '');
+    L44 | row.contestantName || row.contestantClubName || row.teamName || row.name || 'Team',
+    L47 | row.contestantCode || row.contestantOptaSymId || row.abbreviation || name.slice(0, 3),
+    L50 | position: num(row.rank || row.position) || index + 1,
+    L59 | netRunRate: num(row.goaldifference || row.goalDifference || row.gd),
+    L76 | (root.division ?? root.divisions ?? root.group ?? root.groups) as
+    L84 | } else if (root.ranking || root.rankings || root.standing || root.standings || root.table) {
+    L91 | (stage.division ?? stage.divisions ?? stage.group ?? stage.groups) as
+    L99 | } else if (stage.ranking || stage.rankings || stage.standing || stage.standings || stage.table) {
+    L122 | if (wanted === 'total') return type === 'total' || type === '' || !division.type;
+    L128 | const divName = String(division.name || division.groupName || division.stageName || '').trim();
+    L134 | (division.ranking || division.rankings || division.standing || division.standings || division.table)
+    L165 | if (!side.id || side.id === 'home' || side.id === 'away') continue;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-standings.service.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 430 | FAT_FILE_CANDIDATE
+IMPORTS: relative=9 | package=1
+  L1 | PKG | STATIC | @arena/s3-client
+  L2 | REL | STATIC | ./football-cache-readiness
+  L3 | REL | STATIC | ../config/env.config
+  L4 | REL | STATIC | ../config/redis.config
+  L5 | REL | STATIC | ../integrations/sdapi.client
+  L6 | REL | STATIC | ../utils/football-competition-name
+  L7 | REL | STATIC | ./football-competition-priority
+  L11 | REL | STATIC | ./football-home-schedule.service
+  L18 | REL | STATIC | ./football-standings-format
+  L24 | REL | STATIC | ./match-calendar.service
+EXPORTS (6): line | kind | name
+  L26 | type | FootballStandingsLeague
+  L34 | type | FootballStandingsScreen
+  L57 | function | footballStandingsCacheKey
+  L66 | function | footballStandingsLeaguesCacheKey
+  L95 | class | FootballStandingsService
+  L424 | const | footballStandingsService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | FootballStandingsLeague | Public | - | 26-32 | 7 | - | -
+  TYPE | FootballStandingsScreen | Public | - | 34-42 | 9 | - | -
+  TYPE | ScheduleReader | Local | - | 44-46 | 3 | - | -
+  TYPE | RedisCache | Local | - | 48-51 | 4 | - | -
+  FUNCTION | footballStandingsCacheKey | Public | - | 57-64 | 8 | sync | -
+  FUNCTION | footballStandingsLeaguesCacheKey | Public | - | 66-68 | 3 | sync | -
+  TYPE | StandingsReader | Local | - | 70-72 | 3 | - | -
+  FUNCTION | flattenSchedule | Local | - | 74-76 | 3 | sync | -
+  FUNCTION | foldName | Local | - | 78-85 | 8 | sync | -
+  FUNCTION | utcDate | Local | - | 87-89 | 3 | sync | -
+  FUNCTION | matchDay | Local | - | 91-93 | 3 | sync | -
+  CLASS | FootballStandingsService | Public | - | 95-315 | 221 | - | -
+  CONSTRUCTOR | FootballStandingsService.constructor | Public | - | 98-103 | 6 | sync | -
+  METHOD | FootballStandingsService.getActiveLeagues | Public | - | 105-116 | 12 | async | -
+  METHOD | FootballStandingsService.getStandings | Public | - | 118-164 | 47 | async | -
+  METHOD | FootballStandingsService.#buildStandings | Private | - | 166-212 | 47 | async | -
+  METHOD | FootballStandingsService.#discover | Private | - | 214-239 | 26 | async | -
+  METHOD | FootballStandingsService.#scheduleForLeagues | Private | - | 241-246 | 6 | async | -
+  METHOD | FootballStandingsService.#readEnvelope | Private | - | 248-260 | 13 | async | -
+  METHOD | FootballStandingsService.#writeEnvelope | Private | - | 262-275 | 14 | async | -
+  METHOD | FootballStandingsService.#readLeagues | Private | - | 277-288 | 12 | async | -
+  METHOD | FootballStandingsService.#writeLeagues | Private | - | 290-297 | 8 | async | -
+  METHOD | FootballStandingsService.#matchesLeague | Private | - | 299-314 | 16 | sync | -
+  FUNCTION | leaguesFromMatches | Local | - | 317-379 | 63 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | nearestDistance | Local | - | 381-399 | 19 | sync | -
+  FUNCTION | toGroups | Local | - | 401-410 | 10 | sync | -
+  FUNCTION | emptyScreen | Local | - | 412-422 | 11 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/football-standings.service.ts (430 LOC)
+  FAT_FUNCTION_CANDIDATE: leaguesFromMatches (L317-379, 63 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L96 | new Map() | class-field | FootballStandingsService.#retainedRefresh
+  L97 | new Map() | class-field | FootballStandingsService.#retainedRefreshAt
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (3): 150, 178, 188
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (6 hits):
+    L1 | import { sourceCacheKey } from '@arena/s3-client';
+    L63 | return sourceCacheKey(`football:cache:schedule:standings:v1:${date}:${competitionId || '_'}:${page}:
+    L67 | return sourceCacheKey(`football:cache:schedule:leagues:points_table:v1:${date}`);
+    L142 | const retained = await this.#readEnvelope(sourceCacheKey(`football:retained:standings:v1:${requested
+    L160 | const retained = await this.#readEnvelope(sourceCacheKey(`football:retained:standings:v1:${query.com
+    L270 | await this.cache.set(sourceCacheKey(`football:retained:standings:v1:${id}:${value.pagination.page}:$
+  [REDIS_OR_QUEUE] (2 hits):
+    L4 | import { redisClient } from '../config/redis.config';
+    L428 | redisClient,
+  [VENDOR_OPTA_SDAPI] (3 hits):
+    L5 | import { sdapiClient } from '../integrations/sdapi.client';
+    L100 | private readonly sdapi: StandingsReader = sdapiClient,
+    L234 | payloads.set(league.id, await this.sdapi.fetchStandings(league.id).catch(() => null));
+  [JSON_PARSE_SITES] (2 hits):
+    L253 | const parsed = JSON.parse(raw) as FootballStandingsScreen;
+    L282 | const parsed = JSON.parse(raw) as FootballStandingsLeague[];
+  [PAYLOAD_BRANCH] (4 hits):
+    L92 | return String(match.localDate || match.date || '').replace(/Z$/i, '').slice(0, 10);
+    L204 | footballStandingsHasRenderableData(payloads.get(league.id) ?? null) ||
+    L255 | if ((parsed.data?.length ?? 0) === 0 && (parsed.groups?.length ?? 0) === 0) return null;
+    L313 | return competition.id === requested || foldName(String(competition.name || '')) === foldName(request
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-team-default-calendar.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 46
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L1 | type | ScheduleCalendarMatch
+  L21 | function | pickDefaultTeamCalendar
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | ScheduleCalendarMatch | Public | - | 1-4 | 4 | - | -
+  FUNCTION | pickDefaultTeamCalendar | Public | - | 21-45 | 25 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/football-team-valuation.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 56
+IMPORTS: relative=21 | package=0
+  L1 | REL | STATIC | ./football-team-valuation-store
+  L2 | REL | STATIC | ../data/team-valuations/arsenal.json
+  L3 | REL | STATIC | ../data/team-valuations/aston_villa.json
+  L4 | REL | STATIC | ../data/team-valuations/afc_bournemouth.json
+  L5 | REL | STATIC | ../data/team-valuations/brentford.json
+  L6 | REL | STATIC | ../data/team-valuations/brighton_and_hove_albion.json
+  L7 | REL | STATIC | ../data/team-valuations/chelsea.json
+  L8 | REL | STATIC | ../data/team-valuations/crystal_palace.json
+  L9 | REL | STATIC | ../data/team-valuations/everton.json
+  L10 | REL | STATIC | ../data/team-valuations/fulham.json
+  L11 | REL | STATIC | ../data/team-valuations/ipswich_town.json
+  L12 | REL | STATIC | ../data/team-valuations/leicester_city.json
+  L13 | REL | STATIC | ../data/team-valuations/liverpool.json
+  L14 | REL | STATIC | ../data/team-valuations/manchester_city.json
+  L15 | REL | STATIC | ../data/team-valuations/manchester_united.json
+  L16 | REL | STATIC | ../data/team-valuations/newcastle_united.json
+  L17 | REL | STATIC | ../data/team-valuations/nottingham_forest.json
+  L18 | REL | STATIC | ../data/team-valuations/southampton.json
+  L19 | REL | STATIC | ../data/team-valuations/tottenham_hotspur.json
+  L20 | REL | STATIC | ../data/team-valuations/west_ham_united.json
+  L21 | REL | STATIC | ../data/team-valuations/wolverhampton_wanderers.json
+EXPORTS (2): line | kind | name
+  L36 | function | footballTeamValuation
+  L50 | function | attachFootballTeamValuation
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | key | Local | - | 26-27 | 2 | sync | -
+  FUNCTION | makeIndex | Local | - | 28-34 | 7 | sync | -
+  ARROW_FN | label | Local | - | 35-35 | 1 | sync | -
+  FUNCTION | footballTeamValuation | Public | - | 36-49 | 14 | sync | -
+  FUNCTION | attachFootballTeamValuation | Public | - | 50-55 | 6 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 44, 46
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L52 | const saved=await Promise.race([load(),new Promise<undefined>(resolve=>{timer=setTimeout(()=>resolve
+  [PAYLOAD_BRANCH] (3 hits):
+    L47 | source:row.sourceUrl||row.source||'user-supplied team_data.zip',sourceTeamName:row.team_name,
+    L48 | valuationType:row.valueType||'unspecified',observedAt:row.observedAt||null};
+    L53 | const value=footballTeamValuation([payload.team.teamName,payload.team.officialName||'',payload.team.
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/live-match.service.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 789 | FAT_FILE_CANDIDATE
+IMPORTS: relative=9 | package=0
+  L1 | REL | STATIC | ./football-archived-match-stats
+  L2 | REL | STATIC | ./team-sheet-stats.service
+  L3 | REL | STATIC | ../utils/optional-feed
+  L4 | REL | STATIC | ../config/redis.config
+  L5 | REL | STATIC | ../utils/logger
+  L6 | REL | STATIC | ../cache/match-feature.keys
+  L7 | REL | STATIC | ../integrations/sdapi.client
+  L8 | REL | STATIC | ../utils/opta-xg
+  L9 | REL | STATIC | ../dtos/live-match.dto
+EXPORTS (2): line | kind | name
+  L24 | class | LiveMatchService
+  L787 | const | liveMatchService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | LiveMatchService | Public | - | 24-785 | 762 | - | -
+  METHOD | LiveMatchService.getLiveOverview | Public | - | 28-153 | 126 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | LiveMatchService.getStoryInMotion | Public | - | 158-272 | 115 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | LiveMatchService.getDrivingPlayers | Public | - | 277-421 | 145 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | LiveMatchService.getLiveStats | Public | - | 426-596 | 171 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | LiveMatchService.getLiveBallTracking | Public | - | 601-784 | 184 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/live-match.service.ts (789 LOC)
+  FAT_FUNCTION_CANDIDATE: LiveMatchService.getLiveOverview (L28-153, 126 LOC)
+  FAT_FUNCTION_CANDIDATE: LiveMatchService.getStoryInMotion (L158-272, 115 LOC)
+  FAT_FUNCTION_CANDIDATE: LiveMatchService.getDrivingPlayers (L277-421, 145 LOC)
+  FAT_FUNCTION_CANDIDATE: LiveMatchService.getLiveStats (L426-596, 171 LOC)
+  FAT_FUNCTION_CANDIDATE: LiveMatchService.getLiveBallTracking (L601-784, 184 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L382-409 | 28 | sync | sortedPlayers.slice(0, 3).map(...)
+  L636-661 | 26 | sync | starters.forEach(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (49): 42, 43, 44, 45, 47, 53, 61, 62, 77, 78, 84, 85, 172, 173, 174, 175, 177, 177, 185, 189, 294, 295, 296, 297, 299, 299, 302, 309, 310, 440, 441, 442, 443, 445, 448, 452, 618, 619, 620, 621, 625, 632, 634, 636, 637, 665, 676, 677, 678
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (11 hits):
+    L4 | import { redisClient } from '../config/redis.config';
+    L30 | const cached = await redisClient.get(cacheKey);
+    L151 | await redisClient.set(cacheKey, JSON.stringify(overview), 'EX', 10);
+    L160 | const cached = await redisClient.get(cacheKey);
+    L270 | await redisClient.set(cacheKey, JSON.stringify(storyInMotion), 'EX', 30);
+    L279 | const cached = await redisClient.get(cacheKey);
+    L419 | await redisClient.set(cacheKey, JSON.stringify(result), 'EX', 45);
+    L428 | const cached = await redisClient.get(cacheKey);
+    L594 | await redisClient.set(cacheKey, JSON.stringify(liveStats), 'EX', completed ? 86400 : 30);
+    L603 | const cached = await redisClient.get(cacheKey);
+    L782 | await redisClient.set(cacheKey, JSON.stringify(ballTrackingDTO), 'EX', 30);
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L7 | import { sdapiClient } from '../integrations/sdapi.client';
+    L8 | import { parseOptaExpectedGoals, calculateEstimatedMatchXg, competitionFromMatchInfo } from '../util
+  [JSON_PARSE_SITES] (5 hits):
+    L32 | return JSON.parse(cached) as LiveMatchOverviewDTO;
+    L162 | return JSON.parse(cached) as StoryInMotionDTO;
+    L281 | return JSON.parse(cached) as DrivingPlayersDTO;
+    L430 | return JSON.parse(cached) as LiveStatsDTO;
+    L605 | const parsed = JSON.parse(cached) as LiveBallTrackingDTO;
+  [PAYLOAD_BRANCH] (18 hits):
+    L47 | const homeContestant = (matchInfo?.contestant || []).find((c: any) => c.position === 'home') || {
+    L53 | const awayContestant = (matchInfo?.contestant || []).find((c: any) => c.position === 'away') || {
+    L61 | const homeLineup = (liveData?.lineUp || []).find((l: any) => l.contestantId === homeContestant.id) |
+    L62 | const awayLineup = (liveData?.lineUp || []).find((l: any) => l.contestantId === awayContestant.id) |
+    L174 | const homeContestant = (matchInfo?.contestant || []).find((c: any) => c.position === 'home') || { id
+    L175 | const awayContestant = (matchInfo?.contestant || []).find((c: any) => c.position === 'away') || { id
+    L214 | const minute = parseInt(g.timeMin || g.minute || '0', 10);
+    L221 | primaryPlayerName: g.scorerName || g.playerName || 'Scorer',
+    L235 | const minute = parseInt(c.timeMin || c.minute || '0', 10);
+    L301 | const teamName = isHome ? homeContestant?.name || 'Home' : awayContestant?.name || 'Away';
+    L338 | const topPlayerId = String(topPlayer.playerId || topPlayer.id || '');
+    L350 | name: (topPlayer.matchName || `${topPlayer.shortFirstName || ''} ${topPlayer.lastName || ''}`).toUpp
+    L385 | name: (p.matchName || `${p.shortFirstName || ''} ${p.lastName || ''}`).toUpperCase().trim(),
+    L395 | xg: parsedXg.playerXgMap.get(String(p.playerId || p.id || ''))
+    L620 | const homeContestant = (matchInfo?.contestant || []).find((c: any) => c.position === 'home') || { id
+    ... (+3 more)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/match-calendar.service.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 659 | FAT_FILE_CANDIDATE
+IMPORTS: relative=11 | package=1
+  L1 | REL | STATIC | ./football-match-venue
+  L2 | PKG | STATIC | @arena/s3-client
+  L3 | REL | STATIC | ../cache/football-schedule.keys
+  L4 | REL | STATIC | ../config/env.config
+  L5 | REL | STATIC | ../integrations/sdapi.client
+  L8 | REL | STATIC | ../config/redis.config
+  L9 | REL | STATIC | ../utils/football-competition-name
+  L10 | REL | STATIC | ../utils/football-placeholder-team
+  L15 | REL | STATIC | ../utils/logger
+  L16 | REL | STATIC | ./football-competition-priority
+  L22 | REL | STATIC | ../utils/sdapi-contestant
+  L31 | REL | STATIC | ./football-motm
+EXPORTS (14): line | kind | name
+  L33 | type | MatchSummaryItem
+  L119 | type | FootballCalendarResult
+  L127 | const | FOOTBALL_CALENDAR_LOOKBACK_DAYS
+  L128 | const | FOOTBALL_CALENDAR_FORWARD_DAYS
+  L138 | type | CalendarMatchFetcher
+  L143 | type | CalendarRedis
+  L161 | function | calendarSlateMissedNearTerm
+  L174 | function | footballCalendarWindow
+  L185 | function | footballRawCalendarKey
+  L196 | function | parseCalendarMatchList
+  L236 | function | optaMatchIsInPlay
+  L247 | function | formatMatchSummary
+  L391 | class | MatchCalendarService
+  L658 | const | matchCalendarService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | MatchSummaryItem | Public | - | 33-117 | 85 | - | -
+  TYPE | FootballCalendarResult | Public | - | 119-125 | 7 | - | -
+  TYPE | CalendarMatchFetcher | Public | - | 138-141 | 4 | - | -
+  TYPE | CalendarRedis | Public | - | 143-148 | 6 | - | -
+  FUNCTION | shiftUtcDate | Local | - | 150-154 | 5 | sync | -
+  FUNCTION | utcDay | Local | - | 156-158 | 3 | sync | -
+  FUNCTION | calendarSlateMissedNearTerm | Public | - | 161-172 | 12 | sync | -
+  FUNCTION | footballCalendarWindow | Public | - | 174-183 | 10 | sync | -
+  FUNCTION | footballRawCalendarKey | Public | - | 185-190 | 6 | sync | -
+  FUNCTION | sleep | Local | - | 192-194 | 3 | sync | -
+  FUNCTION | parseCalendarMatchList | Public | - | 196-209 | 14 | sync | -
+  FUNCTION | contestantList | Local | - | 211-218 | 8 | sync | -
+  FUNCTION | optaMatchIsInPlay | Public | - | 236-245 | 10 | sync | -
+  FUNCTION | formatMatchSummary | Public | - | 247-337 | 91 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | emptyCalendar | Local | - | 339-347 | 9 | sync | -
+  FUNCTION | paginateCalendar | Local | - | 349-386 | 38 | sync | -
+  ARROW_FN | defaultFetcher | Local | - | 388-389 | 2 | sync | -
+  CLASS | MatchCalendarService | Public | - | 391-656 | 266 | - | -
+  CONSTRUCTOR | MatchCalendarService.constructor | Public | - | 394-398 | 5 | sync | -
+  METHOD | MatchCalendarService.getMatches | Public | - | 405-443 | 39 | async | -
+  METHOD | MatchCalendarService.fillCalendar | Private | - | 445-516 | 72 | async | FAT_FUNCTION_CANDIDATE
+  METHOD | MatchCalendarService.peekMatchById | Public | - | 519-527 | 9 | async | -
+  METHOD | MatchCalendarService.readMatchList | Private | - | 529-536 | 8 | async | -
+  METHOD | MatchCalendarService.lastGoodOrEmpty | Private | - | 538-567 | 30 | async | -
+  METHOD | MatchCalendarService.recoverRecentHomeCalendar | Private | - | 570-596 | 27 | async | -
+  METHOD | MatchCalendarService.cacheGet | Private | - | 598-604 | 7 | async | -
+  METHOD | MatchCalendarService.cacheSet | Private | - | 606-618 | 13 | async | -
+  METHOD | MatchCalendarService.acquireLock | Private | - | 620-627 | 8 | async | -
+  METHOD | MatchCalendarService.releaseLock | Private | - | 629-635 | 7 | async | -
+  METHOD | MatchCalendarService.getSoonestUpcomingMatch | Public | - | 640-655 | 16 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/match-calendar.service.ts (659 LOC)
+  FAT_FUNCTION_CANDIDATE: formatMatchSummary (L247-337, 91 LOC)
+  FAT_FUNCTION_CANDIDATE: MatchCalendarService.fillCalendar (L445-516, 72 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L392 | new Map() | class-field | MatchCalendarService.inFlight
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 212, 248
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 171, 335
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L193 | return new Promise((resolve) => setTimeout(resolve, ms));
+  [S3_STORAGE] (6 hits):
+    L2 | import { scrapeCatalogStamp, sourceCacheKey, s3OnlySource, tieredCacheEnabled } from '@arena/s3-clie
+    L131 | const STABLE_LAST_GOOD_KEY = sourceCacheKey('football:cache:matches:calendar:last-good:v1');
+    L187 | const stamp = s3OnlySource() ? scrapeCatalogStamp('football') : '';
+    L189 | return sourceCacheKey(`football:cache:matches:calendar:${CALENDAR_CACHE_VERSION}:raw:${fromDay}:${to
+    L435 | const matches = s3OnlySource() && tieredCacheEnabled() ? await fill : await Promise.race([
+    L505 | if (s3OnlySource() && tieredCacheEnabled()) {
+  [REDIS_OR_QUEUE] (2 hits):
+    L8 | import { redisClient } from '../config/redis.config';
+    L395 | private readonly redis: CalendarRedis = redisClient,
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L7 | } from '../integrations/sdapi.client';
+    L30 | } from '../utils/sdapi-contestant';
+  [JSON_PARSE_SITES] (2 hits):
+    L198 | const parsed = JSON.parse(raw) as unknown;
+    L579 | const envelope = JSON.parse(raw);
+  [PAYLOAD_BRANCH] (19 hits):
+    L167 | .map((match) => String(match.date || match.localDate || '').slice(0, 10))
+    L238 | if (status === 'played' || status === 'postponed' || status === 'cancelled'
+    L239 | || status === 'canceled' || status === 'awarded') {
+    L250 | const id = String(matchInfo.id || record?.id || '').trim();
+    L255 | const rawStatus = String(details.matchStatus || matchInfo.matchStatus || 'Fixture');
+    L256 | const period = String(details.period || details.matchPeriod || details.periodName || '');
+    L273 | const homeName = sides.homeName || contestantName(homeContestant, '') || fromDescription.home;
+    L274 | const awayName = sides.awayName || contestantName(awayContestant, '') || fromDescription.away;
+    L373 | filtered.sort((a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || 
+    L375 | filtered.sort((a, b) => ((b.date || '') + (b.time || '')).localeCompare((a.date || '') + (a.time || 
+    L493 | const ttl = incomplete || hasLive || unresolved > 0 ? 300 : 3600;
+    L548 | && String(match.date || match.localDate || '').slice(0, 10) >= utcDay(this.now()));
+    L583 | if (!match || typeof match.id !== 'string' || !match.id.trim()
+    L584 | || !match.teams?.home?.name || !match.teams?.away?.name) return false;
+    L585 | const day = String(match.date || match.localDate || '').slice(0, 10);
+    ... (+4 more)
+  [DORMANT_OR_MODE_GATED] (3 hits):
+    L187 | const stamp = s3OnlySource() ? scrapeCatalogStamp('football') : '';
+    L435 | const matches = s3OnlySource() && tieredCacheEnabled() ? await fill : await Promise.race([
+    L505 | if (s3OnlySource() && tieredCacheEnabled()) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/services/team-sheet-stats.service.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 669 | FAT_FILE_CANDIDATE
+IMPORTS: relative=13 | package=0
+  L1 | REL | STATIC | ../utils/sdapi-contestant
+  L2 | REL | STATIC | ./football-goalkeeper-match-stats
+  L3 | REL | STATIC | ./football-archived-match-stats
+  L4 | REL | STATIC | ../config/redis.config
+  L5 | REL | STATIC | ../cache/match-feature.keys
+  L6 | REL | STATIC | ../dtos/team-sheet-stats.dto
+  L13 | REL | STATIC | ./opta-archive-fixtures
+  L14 | REL | STATIC | ../utils/football-opta-id
+  L15 | REL | STATIC | ./football-driver-role
+  L20 | REL | STATIC | ./gev-player-metrics
+  L21 | REL | STATIC | ../integrations/sdapi.client
+  L22 | REL | STATIC | ../utils/opta-xg
+  L23 | REL | STATIC | ../utils/optional-feed
+EXPORTS (10): line | kind | name
+  L98 | function | statsToMap
+  L113 | function | pickStat
+  L193 | function | buildSections
+  L482 | function | applyPlayerExpectedGoals
+  L523 | function | estimatePlayerExpectedGoals
+  L544 | class | MatchStatsUnavailableError
+  L546 | function | teamSheetFromMatchStats
+  L603 | function | matchStatsFeedId
+  L608 | class | TeamSheetStatsService
+  L668 | const | teamSheetStatsService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | StatMap | Local | - | 25-25 | 1 | - | -
+  FUNCTION | normKey | Local | - | 94-96 | 3 | sync | -
+  FUNCTION | statsToMap | Public | - | 98-111 | 14 | sync | -
+  FUNCTION | pickStat | Public | - | 113-119 | 7 | sync | -
+  FUNCTION | pct | Local | - | 121-124 | 4 | sync | -
+  FUNCTION | derivedValue | Local | - | 126-191 | 66 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | buildSections | Public | - | 193-227 | 35 | sync | -
+  FUNCTION | asList | Local | - | 229-233 | 5 | sync | -
+  FUNCTION | contestant | Local | - | 235-241 | 7 | sync | -
+  FUNCTION | lineupFor | Local | - | 243-250 | 8 | sync | -
+  FUNCTION | codeOf | Local | - | 252-254 | 3 | sync | -
+  FUNCTION | scoreAfter | Local | - | 256-260 | 5 | sync | -
+  FUNCTION | scorersFrom | Local | - | 262-304 | 43 | sync | -
+  FUNCTION | playersFrom | Local | - | 306-474 | 169 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | applyPlayerExpectedGoals | Public | - | 482-514 | 33 | sync | -
+  FUNCTION | estimatePlayerExpectedGoals | Public | - | 523-542 | 20 | sync | -
+  CLASS | MatchStatsUnavailableError | Public | extends Error | 544-544 | 1 | - | -
+  FUNCTION | teamSheetFromMatchStats | Public | - | 546-601 | 56 | sync | -
+  FUNCTION | matchStatsFeedId | Public | - | 603-606 | 4 | sync | -
+  CLASS | TeamSheetStatsService | Public | - | 608-666 | 59 | - | -
+  CONSTRUCTOR | TeamSheetStatsService.constructor | Public | - | 610-618 | 9 | sync | -
+  METHOD | TeamSheetStatsService.getTeamSheet | Public | - | 619-626 | 8 | async | -
+  METHOD | TeamSheetStatsService.loadTeamSheet | Private | - | 627-665 | 39 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/team-sheet-stats.service.ts (669 LOC)
+  FAT_FUNCTION_CANDIDATE: derivedValue (L126-191, 66 LOC)
+  FAT_FUNCTION_CANDIDATE: playersFrom (L306-474, 169 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L274-303 | 30 | sync | goals.map(...)
+  L313-473 | 161 | sync | asList(lineup.player ?? lineup.players).map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L609 | new Map() | class-field | TeamSheetStatsService.pending
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (17): 196, 197, 229, 231, 236, 238, 244, 247, 252, 263, 307, 310, 483, 547, 548, 554, 555
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (5 hits):
+    L4 | import { redisClient } from '../config/redis.config';
+    L630 | if (redisClient.status === 'ready') {
+    L632 | const cached = await redisClient.get(cacheKey);
+    L660 | if (redisClient.status === 'ready') {
+    L661 | await redisClient.set(cacheKey, JSON.stringify(sheet), 'EX',
+  [VENDOR_OPTA_SDAPI] (5 hits):
+    L1 | import { isCompletedFootballStatus, readOptaMatchScore } from '../utils/sdapi-contestant';
+    L13 | import { OPTA_FIXTURE_ID_TO_SCHEDULE_UUID } from './opta-archive-fixtures';
+    L14 | import { sameFootballIdentity } from '../utils/football-opta-id';
+    L21 | import { sdapiClient } from '../integrations/sdapi.client';
+    L22 | import { calculateEstimatedMatchXg, competitionFromMatchInfo, type CompetitionIdentifier } from '../
+  [JSON_PARSE_SITES] (1 hits):
+    L633 | if (cached) return JSON.parse(cached) as TeamSheetStatsDTO;
+  [PAYLOAD_BRANCH] (34 hits):
+    L104 | const rawType = String(record.type ?? record.name ?? '').trim();
+    L129 | fallback: number,
+    L156 | return fallback > 0 && fallback <= 100 && !map.has('accuratePass')
+    L157 | ? fallback
+    L162 | return oppTotal > 0 ? pct(oppAccurate, oppTotal) : fallback > 0 && fallback <= 100 ? fallback : 0;
+    L164 | return ownTotal > 0 ? pct(ownAccurate, ownTotal) : fallback > 0 && fallback <= 100 ? fallback : 0;
+    L174 | if (fallback > 0) return Math.round(fallback * 100) / 100;
+    L189 | return fallback;
+    L249 | return lineups.find((item) => String(item.contestantId) === teamId) ?? lineups[fallbackIndex] ?? {};
+    L253 | return String(team.code || team.shortName || name.replace(/[^A-Za-z]/g, '').slice(0, 3) || 'SID').to
+    L270 | const minuteA = Number.parseInt(String(a.timeMin ?? a.minute ?? 0), 10) || 0;
+    L271 | const minuteB = Number.parseInt(String(b.timeMin ?? b.minute ?? 0), 10) || 0;
+    L275 | const teamId = String(goal.contestantId ?? goal.teamId ?? '');
+    L280 | const rawType = String(goal.type ?? goal.goalType ?? '').toUpperCase();
+    L293 | playerId: String(goal.scorerId ?? goal.playerId ?? ''),
+    ... (+19 more)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/utils/football-competition-name.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 89
+IMPORTS: relative=0 | package=0
+EXPORTS (2): line | kind | name
+  L44 | function | normalizeFootballCompetitionName
+  L77 | function | foldFootballCompetitionKey
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | stripCompetitionId | Local | - | 6-11 | 6 | sync | -
+  FUNCTION | fold | Local | - | 13-22 | 10 | sync | -
+  FUNCTION | normalizeFootballCompetitionName | Public | - | 44-75 | 32 | sync | -
+  FUNCTION | foldFootballCompetitionKey | Public | - | 77-88 | 12 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L25 | new Set() | module-top-level | LA_LIGA_COMPETITION_IDS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L8 | .replace(/^urn:perform:opta:(?:tournament|competition):/i, '')
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/utils/football-placeholder-team.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 50
+IMPORTS: relative=0 | package=0
+EXPORTS (4): line | kind | name
+  L9 | function | foldFootballTeamLabel
+  L18 | function | isFootballPlaceholderTeamName
+  L23 | function | footballNamesFromDescription
+  L35 | function | isUnresolvedFootballMatch
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | foldFootballTeamLabel | Public | - | 9-16 | 8 | sync | -
+  FUNCTION | isFootballPlaceholderTeamName | Public | - | 18-21 | 4 | sync | -
+  FUNCTION | footballNamesFromDescription | Public | - | 23-33 | 11 | sync | -
+  FUNCTION | isUnresolvedFootballMatch | Public | - | 35-49 | 15 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L1 | new Set() | module-top-level | PLACEHOLDER_NAMES
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 30
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/utils/logger.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 15
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | pino
+EXPORTS (1): line | kind | name
+  L3 | const | logger
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/football-service/src/utils/sdapi-contestant.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 183
+IMPORTS: relative=0 | package=0
+EXPORTS (13): line | kind | name
+  L3 | function | contestantSide
+  L14 | function | contestantList
+  L26 | function | findContestant
+  L41 | function | contestantId
+  L47 | function | contestantName
+  L55 | function | contestantCode
+  L67 | function | teamMatchList
+  L93 | function | isCompletedFootballStatus
+  L99 | function | readOptaMatchScore
+  L125 | function | matchContestantSides
+  L150 | function | contestantKey
+  L156 | function | teamPlayedSide
+  L175 | function | previousMeetingList
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | contestantSide | Public | - | 3-12 | 10 | sync | -
+  FUNCTION | contestantList | Public | - | 14-24 | 11 | sync | -
+  FUNCTION | findContestant | Public | - | 26-39 | 14 | sync | -
+  FUNCTION | contestantId | Public | - | 41-45 | 5 | sync | -
+  FUNCTION | contestantName | Public | - | 47-53 | 7 | sync | -
+  FUNCTION | contestantCode | Public | - | 55-65 | 11 | sync | -
+  FUNCTION | teamMatchList | Public | - | 67-89 | 23 | sync | -
+  FUNCTION | isCompletedFootballStatus | Public | - | 93-97 | 5 | sync | -
+  FUNCTION | readOptaMatchScore | Public | - | 99-123 | 25 | sync | -
+  FUNCTION | matchContestantSides | Public | - | 125-148 | 24 | sync | -
+  FUNCTION | contestantKey | Public | - | 150-154 | 5 | sync | -
+  FUNCTION | teamPlayedSide | Public | - | 156-173 | 18 | sync | -
+  FUNCTION | previousMeetingList | Public | - | 175-182 | 8 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (3): 67, 100, 131
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L152 | .replace(/^urn:perform:opta:contestant:/i, '')
+  [PAYLOAD_BRANCH] (18 hits):
+    L5 | const raw = String(item?.position ?? item?.side ?? '').trim().toLowerCase();
+    L19 | if (record.id || record.name || record.shortName || record.position || record.side) {
+    L35 | const fallback = items[side === 'home' ? 0 : 1];
+    L36 | return fallback && typeof fallback === 'object'
+    L37 | ? (fallback as Record<string, unknown>)
+    L47 | export function contestantName(contestant: unknown, fallback: string): string {
+    L50 | item?.name || item?.shortName || item?.officialName || item?.clubName || '',
+    L52 | return name || fallback;
+    L55 | export function contestantCode(contestant: unknown, fallback: string): string {
+    L57 | const code = String(item?.code || item?.shortCode || '').trim();
+    L64 | return fallback;
+    L117 | if (rawHome == null || rawHome === '' || rawAway == null || rawAway === '') continue;
+    L143 | homeId: String(home?.id || contestants.homeContestantId || ''),
+    L144 | awayId: String(away?.id || contestants.awayContestantId || ''),
+    L145 | homeName: contestantName(home, '') || String(contestants.homeContestantName || ''),
+    ... (+3 more)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,63 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/scripts/retire-s3-cache.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/scripts/retire-s3-cache.ts | DORMANT_OR_EXTERNAL_CALLER | 29 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/scripts/retire-s3-cache.ts:L3 (STATIC) -> ../config/redis.config (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/scripts/retire-s3-cache.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 29
+IMPORTS: relative=1 | package=1
+  L2 | PKG | STATIC | @arena/s3-client
+  L3 | REL | STATIC | ../config/redis.config
+EXPORTS (2): line | kind | name
+  L4 | function | obsoleteS3CacheKey
+  L8 | function | retireS3Cache
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | obsoleteS3CacheKey | Public | - | 4-7 | 4 | sync | -
+  FUNCTION | retireS3Cache | Public | - | 8-27 | 20 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (3 hits):
+    L2 | import { sourceCacheKey, s3OnlySource } from '@arena/s3-client';
+    L9 | if (!s3OnlySource()) throw new Error('Run cache retirement in S3 source mode');
+    L11 | const current = new Map(['football','cricket'].map(sport=>[sport,sourceCacheKey(`${sport}:revision`)
+  [REDIS_OR_QUEUE] (4 hits):
+    L3 | import { redisClient, awaitRedisReady } from '../config/redis.config';
+    L16 | const [next,keys]=await redisClient.scan(cursor,'MATCH',pattern,'COUNT',200);
+    L22 | if (execute && obsolete.length) await redisClient.unlink(...obsolete);
+    L28 | if (require.main===module) retireS3Cache().catch(error=>{console.error((error as Error).message);pro
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L9 | if (!s3OnlySource()) throw new Error('Run cache retirement in S3 source mode');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

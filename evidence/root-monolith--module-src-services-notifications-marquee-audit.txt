@@ -1,0 +1,98 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: src/services/notifications/marquee.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    src/services/notifications/marquee.ts | DORMANT_OR_EXTERNAL_CALLER | 279 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    src/services/notifications/marquee.ts:L1 (STATIC) -> ./types (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE src/services/notifications/marquee.ts | deploy_unit: root-monolith | unit_type: SERVICE_OR_UTIL | total lines: 279
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./types
+EXPORTS (12): line | kind | name
+  L3 | type | MarqueeCandidate
+  L15 | type | DailyMarqueePick
+  L58 | function | isHighSignalEvent
+  L66 | function | isCricketMarqueeEligible
+  L74 | function | isFootballMarqueeEligible
+  L84 | function | isMarqueeEligible
+  L119 | function | pickDailyMarqueeMatches
+  L128 | function | eventSport
+  L134 | function | candidateFromEvent
+  L169 | type | MarqueeCache
+  L184 | function | isEventDailyMarquee
+  L228 | function | parseScheduleMarqueeCandidates
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | MarqueeCandidate | Public | - | 3-13 | 11 | - | -
+  TYPE | DailyMarqueePick | Public | - | 15-18 | 4 | - | -
+  FUNCTION | normalize | Local | - | 35-42 | 8 | sync | -
+  FUNCTION | stripCompetitionId | Local | - | 44-49 | 6 | sync | -
+  FUNCTION | isIndiaTeam | Local | - | 51-56 | 6 | sync | -
+  FUNCTION | isHighSignalEvent | Public | - | 58-64 | 7 | sync | -
+  FUNCTION | isCricketMarqueeEligible | Public | - | 66-72 | 7 | sync | -
+  FUNCTION | isFootballMarqueeEligible | Public | - | 74-82 | 9 | sync | -
+  FUNCTION | isMarqueeEligible | Public | - | 84-88 | 5 | sync | -
+  FUNCTION | statusRank | Local | - | 90-105 | 16 | sync | -
+  FUNCTION | pickBest | Local | - | 107-117 | 11 | sync | -
+  FUNCTION | pickDailyMarqueeMatches | Public | - | 119-126 | 8 | sync | -
+  FUNCTION | eventSport | Public | - | 128-132 | 5 | sync | -
+  FUNCTION | candidateFromEvent | Public | - | 134-152 | 19 | sync | -
+  FUNCTION | asRecord | Local | - | 154-157 | 4 | sync | -
+  FUNCTION | asString | Local | - | 159-163 | 5 | sync | -
+  FUNCTION | nested | Local | - | 165-167 | 3 | sync | -
+  TYPE | MarqueeCache | Public | - | 169-175 | 7 | - | -
+  FUNCTION | todayUtc | Local | - | 180-182 | 3 | sync | -
+  FUNCTION | isEventDailyMarquee | Public | - | 184-226 | 43 | async | -
+  FUNCTION | parseScheduleMarqueeCandidates | Public | - | 228-278 | 51 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L20 | new Set() | module-top-level | EPL_COMPETITION_IDS
+  L27 | new Set() | module-top-level | UCL_COMPETITION_IDS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 233, 235
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L46 | .replace(/^urn:perform:opta:(?:tournament|competition):/i, '')
+  [JSON_PARSE_SITES] (1 hits):
+    L218 | return [JSON.parse(raw) as MarqueeCandidate];
+  [PAYLOAD_BRANCH] (12 hits):
+    L55 | return normalized.startsWith('india ') || normalized.endsWith(' india') || normalized.split(' ').inc
+    L68 | `${candidate.tournamentName ?? ''} ${candidate.competitionName ?? ''} ${candidate.competitionId ?? '
+    L77 | const blob = normalize(`${candidate.competitionName ?? ''} ${candidate.tournamentName ?? ''}`);
+    L92 | if (value === 'live' || value === 'inprogress' || value === 'in progress' || value === '1st half' ||
+    L130 | if (event.type === 'goal' || event.type === 'red_card' || event.type === 'yellow_card') return 'foot
+    L155 | if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    L244 | const home = nested(row, 'homeTeam') ?? nested(row, 'home_team') ?? nested(teams, 'home');
+    L245 | const away = nested(row, 'awayTeam') ?? nested(row, 'away_team') ?? nested(teams, 'away');
+    L255 | const sportRaw = asString(row.sport) ?? asString(row.sportId) ?? fallbackSport;
+    L261 | status: asString(row.status) ?? asString(row.rawStatus) ?? asString(sportEvent?.status),
+    L271 | asString(competition?.id) ?? asString(tournament?.id) ?? asString(row.competitionId) ?? asString(row
+    L273 | asString(competition?.name) ?? asString(row.competitionName) ?? asString(tournament?.name) ?? asStri
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

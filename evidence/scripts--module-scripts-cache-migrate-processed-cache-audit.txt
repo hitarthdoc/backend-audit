@@ -1,0 +1,55 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: scripts/cache/migrate-processed-cache.cjs
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    scripts/cache/migrate-processed-cache.cjs | DORMANT_OR_EXTERNAL_CALLER | 35 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE scripts/cache/migrate-processed-cache.cjs | deploy_unit: scripts | unit_type: SERVICE_OR_UTIL | total lines: 35
+IMPORTS: relative=0 | package=0
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L10 | new TieredCache() | module-top-level | cache
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (2 hits):
+    L6 | const { S3SnapshotArchive, TieredCache, retainS3CacheValue, selectiveRedisTtl } = load('@arena/s3-cl
+    L9 | const archive = new S3SnapshotArchive(process.env.S3_PROCESSED_CACHE_BUCKET, process.env.S3_PROCESSE
+  [REDIS_OR_QUEUE] (2 hits):
+    L5 | const Redis = load('ioredis');
+    L11 | const redis = new Redis(process.env.REDIS_URL, { maxRetriesPerRequest: 1 });
+  [PAYLOAD_BRANCH] (1 hits):
+    L19 | if (!/^s3:[a-f0-9]{16}:(football|cricket):/.test(key) || /:(hydration|lock|lease|dedupe|pending|warm
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,77 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-engine/brain-state.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-engine/brain-state.ts | DORMANT_OR_EXTERNAL_CALLER | 270 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/gev-engine/brain-state.ts:L6 (STATIC) -> ./vector (outside scanned batch)
+    services/football-service/src/services/gev-engine/brain-state.ts:L7 (STATIC) -> ./kinematics (outside scanned batch)
+    services/football-service/src/services/gev-engine/brain-state.ts:L8 (STATIC) -> ./tactics (outside scanned batch)
+    services/football-service/src/services/gev-engine/brain-state.ts:L12 (STATIC) -> ./agent (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-engine/brain-state.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 270
+IMPORTS: relative=4 | package=0
+  L6 | REL | STATIC | ./vector
+  L7 | REL | STATIC | ./kinematics
+  L8 | REL | STATIC | ./tactics
+  L12 | REL | STATIC | ./agent
+EXPORTS (9): line | kind | name
+  L15 | const | RAY_COUNT
+  L17 | type | TacticalIntent
+  L28 | class | TacticalBrain
+  L210 | function | jogSpeed
+  L216 | function | zoneRadius
+  L226 | function | clampToZone
+  L243 | function | secondLastProgress
+  L255 | function | offsideLimitWorld
+  L261 | function | nearestOpponent
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | TacticalIntent | Public | - | 17-24 | 8 | - | -
+  CLASS | TacticalBrain | Public | - | 28-197 | 170 | - | -
+  METHOD | TacticalBrain.evaluateIntent | Public | - | 36-95 | 60 | sync | FAT_FUNCTION_CANDIDATE
+  METHOD | TacticalBrain.chooseIntent | Private | - | 97-130 | 34 | sync | -
+  METHOD | TacticalBrain.planIntent | Private | - | 132-196 | 65 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | findSupportPocket | Local | - | 200-207 | 8 | sync | -
+  FUNCTION | jogSpeed | Public | - | 210-213 | 4 | sync | -
+  FUNCTION | zoneRadius | Public | - | 216-224 | 9 | sync | -
+  FUNCTION | clampToZone | Public | - | 226-231 | 6 | sync | -
+  FUNCTION | runTarget | Local | - | 234-240 | 7 | sync | -
+  FUNCTION | secondLastProgress | Public | - | 243-252 | 10 | sync | -
+  FUNCTION | offsideLimitWorld | Public | - | 255-259 | 5 | sync | -
+  FUNCTION | nearestOpponent | Public | - | 261-269 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: TacticalBrain.evaluateIntent (L36-95, 60 LOC)
+  FAT_FUNCTION_CANDIDATE: TacticalBrain.planIntent (L132-196, 65 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

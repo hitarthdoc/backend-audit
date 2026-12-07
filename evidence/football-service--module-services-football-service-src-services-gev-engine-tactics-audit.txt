@@ -1,0 +1,77 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-engine/tactics.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-engine/tactics.ts | DORMANT_OR_EXTERNAL_CALLER | 114 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/gev-engine/tactics.ts:L5 (STATIC) -> ./vector (outside scanned batch)
+    services/football-service/src/services/gev-engine/tactics.ts:L6 (STATIC) -> ./parser (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-engine/tactics.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 114
+IMPORTS: relative=2 | package=0
+  L5 | REL | STATIC | ./vector
+  L6 | REL | STATIC | ./parser
+EXPORTS (13): line | kind | name
+  L8 | type | PlayerRole
+  L10 | function | roleFromCategory
+  L20 | type | Line
+  L22 | function | lineFromRole
+  L32 | function | shapeWeight
+  L42 | type | TeamStyle
+  L67 | function | styleFromFormation
+  L72 | type | TeamContext
+  L88 | function | ownGoal
+  L92 | function | targetGoal
+  L97 | function | attackProgress
+  L102 | type | TeamPlan
+  L110 | function | supportRank
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | PlayerRole | Public | - | 8-8 | 1 | - | -
+  FUNCTION | roleFromCategory | Public | - | 10-18 | 9 | sync | -
+  TYPE | Line | Public | - | 20-20 | 1 | - | -
+  FUNCTION | lineFromRole | Public | - | 22-29 | 8 | sync | -
+  FUNCTION | shapeWeight | Public | - | 32-39 | 8 | sync | -
+  INTERFACE | TeamStyle | Public | - | 42-50 | 9 | - | -
+  ARROW_FN | style | Local | - | 52-56 | 5 | sync | -
+  FUNCTION | styleFromFormation | Public | - | 67-69 | 3 | sync | -
+  INTERFACE | TeamContext | Public | - | 72-86 | 15 | - | -
+  FUNCTION | ownGoal | Public | - | 88-90 | 3 | sync | -
+  FUNCTION | targetGoal | Public | - | 92-94 | 3 | sync | -
+  FUNCTION | attackProgress | Public | - | 97-99 | 3 | sync | -
+  INTERFACE | TeamPlan | Public | - | 102-108 | 7 | - | -
+  FUNCTION | supportRank | Public | - | 110-113 | 4 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

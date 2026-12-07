@@ -1,0 +1,77 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts | DORMANT_OR_EXTERNAL_CALLER | 186 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts:L1 (STATIC) -> ../../cache/match-feature.cache (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts:L2 (STATIC) -> ../../cache/match-feature.keys (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts:L7 (STATIC) -> ../../config/redis.config (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts:L8 (STATIC) -> ../../utils/logger (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts:L9 (STATIC) -> ./charts/compute-charts-from-balls (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts:L14 (STATIC) -> ./charts/match-charts.types (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts:L20 (STATIC) -> ./parsers/c50-ball.parser (outside scanned batch)
+    services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts:L21 (STATIC) -> ./parsers/c6-manhattan.parser (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service-legacy/src/sports/cricket/charts-persist.service.ts | deploy_unit: services/ingestion-service-legacy | unit_type: SERVICE_OR_UTIL | total lines: 186
+IMPORTS: relative=8 | package=0
+  L1 | REL | STATIC | ../../cache/match-feature.cache
+  L2 | REL | STATIC | ../../cache/match-feature.keys
+  L7 | REL | STATIC | ../../config/redis.config
+  L8 | REL | STATIC | ../../utils/logger
+  L9 | REL | STATIC | ./charts/compute-charts-from-balls
+  L14 | REL | STATIC | ./charts/match-charts.types
+  L20 | REL | STATIC | ./parsers/c50-ball.parser
+  L21 | REL | STATIC | ./parsers/c6-manhattan.parser
+EXPORTS (2): line | kind | name
+  L64 | function | appendBallAndDeriveCharts
+  L122 | function | persistManhattanWormFromC6
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | decodeJsonArray | Local | - | 23-31 | 9 | sync | -
+  FUNCTION | ballLabel | Local | - | 33-41 | 9 | sync | -
+  FUNCTION | toBallByBallEntry | Local | - | 43-56 | 14 | sync | -
+  FUNCTION | appendBallAndDeriveCharts | Public | - | 64-116 | 53 | async | -
+  FUNCTION | persistManhattanWormFromC6 | Public | - | 122-185 | 64 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: persistManhattanWormFromC6 (L122-185, 64 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (3 hits):
+    L7 | import { redisClient } from '../../config/redis.config';
+    L73 | const transactionClient = redisClient.duplicate({ lazyConnect: true });
+    L131 | const transactionClient = redisClient.duplicate({ lazyConnect: true });
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L20 | import type { ParsedBallEvent } from './parsers/c50-ball.parser';
+    L101 | 'Persisted C50-derived charts'
+  [JSON_PARSE_SITES] (1 hits):
+    L26 | const parsed = JSON.parse(raw) as T[];
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

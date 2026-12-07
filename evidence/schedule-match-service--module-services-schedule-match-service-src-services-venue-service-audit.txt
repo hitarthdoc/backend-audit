@@ -1,0 +1,70 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/services/venue.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/services/venue.service.ts | DORMANT_OR_EXTERNAL_CALLER | 112 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/services/venue.service.ts:L2 (STATIC) -> ../config/env.config (outside scanned batch)
+    services/schedule-match-service/src/services/venue.service.ts:L3 (STATIC) -> ../utils/logger (outside scanned batch)
+    services/schedule-match-service/src/services/venue.service.ts:L4 (STATIC) -> ../utils/s3-url (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/services/venue.service.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 112
+IMPORTS: relative=3 | package=1
+  L1 | PKG | STATIC | @supabase/supabase-js
+  L2 | REL | STATIC | ../config/env.config
+  L3 | REL | STATIC | ../utils/logger
+  L4 | REL | STATIC | ../utils/s3-url
+EXPORTS (4): line | kind | name
+  L6 | class | VenueNotFoundError
+  L13 | class | VenueQueryError
+  L25 | class | VenueService
+  L111 | const | venueService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | VenueNotFoundError | Public | extends Error | 6-11 | 6 | - | -
+  CONSTRUCTOR | VenueNotFoundError.constructor | Public | - | 7-10 | 4 | sync | -
+  CLASS | VenueQueryError | Public | extends Error | 13-18 | 6 | - | -
+  CONSTRUCTOR | VenueQueryError.constructor | Public | - | 14-17 | 4 | sync | -
+  INTERFACE | VenueSearch | Local | - | 20-23 | 4 | - | -
+  CLASS | VenueService | Public | - | 25-109 | 85 | - | -
+  CONSTRUCTOR | VenueService.constructor | Public | - | 28-32 | 5 | sync | -
+  METHOD | VenueService.findVenue | Public | - | 34-64 | 31 | async | -
+  METHOD | VenueService.#resolveVenueImages | Private | - | 67-77 | 11 | sync | -
+  METHOD | VenueService.#resolveSearch | Private | - | 79-103 | 25 | sync | -
+  METHOD | VenueService.#cleanVenueName | Private | - | 105-108 | 4 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (2 hits):
+    L1 | import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+    L29 | this.#supabase = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

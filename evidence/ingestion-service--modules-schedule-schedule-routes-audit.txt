@@ -1,0 +1,1164 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/modules/schedule/schedule.routes.ts, services/ingestion-service/src/config/env.js, services/ingestion-service/src/config/logger.js, services/ingestion-service/src/data/identity/identity.ts, services/ingestion-service/src/middlewares/auth.middleware.ts, services/ingestion-service/src/models/dailySchedule.ts, services/ingestion-service/src/services/cache/redis.client.js, services/ingestion-service/src/services/ingestion/team-metadata-sync.service.ts, services/ingestion-service/src/services/opta/cricket-fixtures.transformer.ts, services/ingestion-service/src/services/opta/opta-status-map.ts, services/ingestion-service/src/services/opta/parsers/c1-fixtures-parser.ts, services/ingestion-service/src/services/opta/parsers/ma2-scorecard-parser.ts, services/ingestion-service/src/services/opta/sdapi.client.js, services/ingestion-service/src/services/opta/xml-parser.ts, services/ingestion-service/src/services/schedule/competition-priority.ts, services/ingestion-service/src/services/schedule/enrich.ts, services/ingestion-service/src/services/schedule/opta-daily.ts, services/ingestion-service/src/services/schedule/schedule-range.ts, services/ingestion-service/src/services/schedule/types.ts, services/ingestion-service/src/services/supabase/client.ts, services/ingestion-service/src/services/supabase/key-players.ts, services/ingestion-service/src/services/supabase/match-details.ts, services/ingestion-service/src/types/auth.ts, services/ingestion-service/src/utils/tournamentName.ts
+Code files scanned (excluding tests): 24
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/ingestion-service | API_ROUTER | services/ingestion-service/src/modules/schedule/schedule.routes.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/ingestion-service/src/config/logger.js -> services/ingestion-service/src/config/env.js (L2, STATIC)
+    services/ingestion-service/src/middlewares/auth.middleware.ts -> services/ingestion-service/src/config/env.js (L3, STATIC)
+    services/ingestion-service/src/middlewares/auth.middleware.ts -> services/ingestion-service/src/services/supabase/client.ts (L4, STATIC)
+    services/ingestion-service/src/middlewares/auth.middleware.ts -> services/ingestion-service/src/types/auth.ts (L5, STATIC)
+    services/ingestion-service/src/modules/schedule/schedule.routes.ts -> services/ingestion-service/src/middlewares/auth.middleware.ts (L2, STATIC)
+    services/ingestion-service/src/modules/schedule/schedule.routes.ts -> services/ingestion-service/src/config/env.js (L3, STATIC)
+    services/ingestion-service/src/modules/schedule/schedule.routes.ts -> services/ingestion-service/src/services/schedule/opta-daily.ts (L4, STATIC)
+    services/ingestion-service/src/modules/schedule/schedule.routes.ts -> services/ingestion-service/src/services/schedule/types.ts (L5, STATIC)
+    services/ingestion-service/src/modules/schedule/schedule.routes.ts -> services/ingestion-service/src/services/schedule/opta-daily.ts (L57, DYNAMIC)
+    services/ingestion-service/src/modules/schedule/schedule.routes.ts -> services/ingestion-service/src/services/schedule/opta-daily.ts (L86, DYNAMIC)
+    services/ingestion-service/src/modules/schedule/schedule.routes.ts -> services/ingestion-service/src/services/schedule/opta-daily.ts (L103, DYNAMIC)
+    services/ingestion-service/src/modules/schedule/schedule.routes.ts -> services/ingestion-service/src/services/schedule/opta-daily.ts (L121, DYNAMIC)
+    services/ingestion-service/src/services/cache/redis.client.js -> services/ingestion-service/src/config/env.js (L2, STATIC)
+    services/ingestion-service/src/services/cache/redis.client.js -> services/ingestion-service/src/config/logger.js (L3, STATIC)
+    services/ingestion-service/src/services/ingestion/team-metadata-sync.service.ts -> services/ingestion-service/src/services/cache/redis.client.js (L1, STATIC)
+    services/ingestion-service/src/services/ingestion/team-metadata-sync.service.ts -> services/ingestion-service/src/models/dailySchedule.ts (L3, STATIC)
+    services/ingestion-service/src/services/ingestion/team-metadata-sync.service.ts -> services/ingestion-service/src/config/logger.js (L4, STATIC)
+    services/ingestion-service/src/services/opta/cricket-fixtures.transformer.ts -> services/ingestion-service/src/services/opta/parsers/c1-fixtures-parser.ts (L1, STATIC)
+    services/ingestion-service/src/services/opta/cricket-fixtures.transformer.ts -> services/ingestion-service/src/models/dailySchedule.ts (L2, STATIC)
+    services/ingestion-service/src/services/opta/cricket-fixtures.transformer.ts -> services/ingestion-service/src/services/ingestion/team-metadata-sync.service.ts (L6, STATIC)
+    services/ingestion-service/src/services/opta/cricket-fixtures.transformer.ts -> services/ingestion-service/src/utils/tournamentName.ts (L7, STATIC)
+    services/ingestion-service/src/services/opta/parsers/c1-fixtures-parser.ts -> services/ingestion-service/src/services/opta/xml-parser.ts (L1, STATIC)
+    services/ingestion-service/src/services/opta/parsers/c1-fixtures-parser.ts -> services/ingestion-service/src/services/opta/opta-status-map.ts (L2, STATIC)
+    services/ingestion-service/src/services/opta/sdapi.client.js -> services/ingestion-service/src/config/env.js (L1, STATIC)
+    services/ingestion-service/src/services/opta/sdapi.client.js -> services/ingestion-service/src/config/logger.js (L2, STATIC)
+    services/ingestion-service/src/services/opta/sdapi.client.js -> services/ingestion-service/src/services/cache/redis.client.js (L3, STATIC)
+    services/ingestion-service/src/services/schedule/competition-priority.ts -> services/ingestion-service/src/services/schedule/types.ts (L1, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/services/cache/redis.client.js (L1, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/config/env.js (L2, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/config/logger.js (L3, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/services/supabase/key-players.ts (L4, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/services/supabase/match-details.ts (L5, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/services/ingestion/team-metadata-sync.service.ts (L11, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/models/dailySchedule.ts (L13, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/services/schedule/opta-daily.ts (L23, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/services/schedule/types.ts (L35, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/utils/tournamentName.ts (L41, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/data/identity/identity.ts (L46, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/data/identity/identity.ts (L47, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/services/schedule/competition-priority.ts (L48, STATIC)
+    services/ingestion-service/src/services/schedule/enrich.ts -> services/ingestion-service/src/services/schedule/opta-daily.ts (L373, DYNAMIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/cache/redis.client.js (L1, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/opta/parsers/c1-fixtures-parser.ts (L2, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/opta/cricket-fixtures.transformer.ts (L3, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/models/dailySchedule.ts (L4, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/schedule/types.ts (L8, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/config/logger.js (L9, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/schedule/enrich.ts (L10, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/opta/sdapi.client.js (L14, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/opta/parsers/ma2-scorecard-parser.ts (L15, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/data/identity/identity.ts (L16, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/schedule/competition-priority.ts (L17, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/schedule/schedule-range.ts (L21, STATIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/ingestion/team-metadata-sync.service.ts (L400, DYNAMIC)
+    services/ingestion-service/src/services/schedule/opta-daily.ts -> services/ingestion-service/src/services/supabase/key-players.ts (L402, DYNAMIC)
+    services/ingestion-service/src/services/schedule/schedule-range.ts -> services/ingestion-service/src/services/schedule/competition-priority.ts (L1, STATIC)
+    services/ingestion-service/src/services/schedule/schedule-range.ts -> services/ingestion-service/src/services/schedule/types.ts (L2, STATIC)
+    services/ingestion-service/src/services/supabase/client.ts -> services/ingestion-service/src/config/env.js (L1, STATIC)
+    services/ingestion-service/src/services/supabase/key-players.ts -> services/ingestion-service/src/config/env.js (L1, STATIC)
+    services/ingestion-service/src/services/supabase/key-players.ts -> services/ingestion-service/src/services/schedule/types.ts (L4, STATIC)
+    services/ingestion-service/src/services/supabase/match-details.ts -> services/ingestion-service/src/config/env.js (L1, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/modules/schedule/schedule.routes.ts | API_ROUTER | 131 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/services/ingestion/team-metadata-sync.service.ts:L2 (STATIC) -> ../supabase/teams.js (outside scanned batch)
+    services/ingestion-service/src/services/ingestion/team-metadata-sync.service.ts:L5 (STATIC) -> ../../utils/s3.js (outside scanned batch)
+    services/ingestion-service/src/services/opta/parsers/ma2-scorecard-parser.ts:L1 (STATIC) -> ../scorecard.types.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L6 (STATIC) -> ../supabase/venues.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L10 (STATIC) -> ../../utils/s3.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L12 (STATIC) -> ../supabase/squads.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L14 (STATIC) -> ../../models/matchTimeline.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L15 (STATIC) -> ../../models/teamResults.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L16 (STATIC) -> ./match-summary.transformer.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L21 (STATIC) -> ./match-status-text/opta.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L22 (STATIC) -> ./team-results.transformer.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L24 (STATIC) -> ../chat/chat.service.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L25 (STATIC) -> ../opta/opta-timeline.transformer.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L30 (STATIC) -> ./schedule-internal.types.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/enrich.ts:L42 (STATIC) -> ../../data/dao/entities.js (outside scanned batch)
+    services/ingestion-service/src/services/schedule/opta-daily.ts:L401 (DYNAMIC) -> ../supabase/players.js (outside scanned batch)
+    services/ingestion-service/src/services/supabase/key-players.ts:L2 (STATIC) -> ../../utils/s3.js (outside scanned batch)
+    services/ingestion-service/src/services/supabase/key-players.ts:L3 (STATIC) -> ../opta/specialist.mapper.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  services/ingestion-service/src/config/env (.js, .ts)
+  services/ingestion-service/src/config/logger (.js, .ts)
+  services/ingestion-service/src/services/cache/redis.client (.js, .ts)
+  services/ingestion-service/src/services/opta/sdapi.client (.js, .ts)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/config/env.js | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 88
+IMPORTS: relative=0 | package=3
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | node:path
+  L3 | PKG | STATIC | zod
+EXPORTS (1): line | kind | name
+  L76 | const | env
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L28 | SPORTRADAR_BASE_URL: z.string().url().default('https://api.sportradar.com'),
+    L46 | DATA_PROVIDER: z.enum(['sportradar', 'opta']).default('sportradar'),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/config/logger.js | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 10
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | pino
+  L2 | REL | STATIC | ./env.js
+EXPORTS (1): line | kind | name
+  L3 | const | logger
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/data/identity/identity.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 96
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (14): line | kind | name
+  L4 | const | arenaIdSchema
+  L7 | const | providerSchema
+  L8 | type | Provider
+  L10 | const | entityKindSchema
+  L18 | type | EntityKind
+  L20 | const | providerEntityRefSchema
+  L25 | type | ProviderEntityRef
+  L27 | type | ArenaEntityRef
+  L32 | type | EntityIdentifier
+  L34 | type | ProviderMapping
+  L44 | function | resolveCanonicalArenaId
+  L62 | function | parseEntityIdentifier
+  L78 | function | sameProviderEntityId
+  L89 | function | normalizeOptaFixtureId
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Provider | Public | - | 8-8 | 1 | - | -
+  TYPE | EntityKind | Public | - | 18-18 | 1 | - | -
+  TYPE | ProviderEntityRef | Public | - | 25-25 | 1 | - | -
+  TYPE | ArenaEntityRef | Public | - | 27-30 | 4 | - | -
+  TYPE | EntityIdentifier | Public | - | 32-32 | 1 | - | -
+  TYPE | ProviderMapping | Public | - | 34-38 | 5 | - | -
+  FUNCTION | resolveCanonicalArenaId | Public | - | 44-55 | 12 | sync | -
+  FUNCTION | parseEntityIdentifier | Public | - | 62-75 | 14 | sync | -
+  FUNCTION | sameProviderEntityId | Public | - | 78-83 | 6 | sync | -
+  FUNCTION | normalizeOptaFixtureId | Public | - | 89-95 | 7 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 54
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L7 | export const providerSchema = z.enum(['opta', 'sportradar', 'sdapi', 'mock']);
+    L91 | const prefix = 'urn:perform:opta:fixture:';
+  [PAYLOAD_BRANCH] (1 hits):
+    L71 | throw new Error(`A provider scope is required to resolve legacy ${entity} identifiers`);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/middlewares/auth.middleware.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 91
+IMPORTS: relative=3 | package=2
+  L1 | PKG | STATIC | jose
+  L2 | PKG | STATIC | express
+  L3 | REL | STATIC | ../config/env.js
+  L4 | REL | STATIC | ../services/supabase/client.js
+  L5 | REL | STATIC | ../types/auth.js
+EXPORTS (4): line | kind | name
+  L40 | function | verifyAccessToken
+  L52 | function | verifyBearerHeader
+  L57 | function | requireApiKey
+  L69 | function | requireAuth
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | readScopesFromJwtClaims | Local | - | 7-19 | 13 | sync | -
+  FUNCTION | readRoles | Local | - | 21-31 | 11 | sync | -
+  FUNCTION | getBearerToken | Local | - | 33-38 | 6 | sync | -
+  FUNCTION | verifyAccessToken | Public | - | 40-50 | 11 | async | -
+  FUNCTION | verifyBearerHeader | Public | - | 52-55 | 4 | async | -
+  FUNCTION | requireApiKey | Public | - | 57-67 | 11 | sync | -
+  FUNCTION | requireAuth | Public | - | 69-90 | 22 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L45 | sub: String(user.id ?? payload.sub ?? ''),
+  [DORMANT_OR_MODE_GATED] (1 hits):
+    L60 | return res.status(503).json({ error: 'Internal API key not configured' });
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/models/dailySchedule.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 67
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | zod
+EXPORTS (3): line | kind | name
+  L58 | const | dailyScheduleSchema
+  L65 | type | DailyScheduleResponse
+  L66 | type | ScheduledSportEvent
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | DailyScheduleResponse | Public | - | 65-65 | 1 | - | -
+  TYPE | ScheduledSportEvent | Public | - | 66-66 | 1 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/modules/schedule/schedule.routes.ts | deploy_unit: services/ingestion-service | unit_type: API_ROUTER | total lines: 131
+IMPORTS: relative=8 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ../../middlewares/auth.middleware.js
+  L3 | REL | STATIC | ../../config/env.js
+  L4 | REL | STATIC | ../../services/schedule/opta-daily.js
+  L5 | REL | STATIC | ../../services/schedule/types.js
+  L57 | REL | DYNAMIC | ../../services/schedule/opta-daily.js
+  L86 | REL | DYNAMIC | ../../services/schedule/opta-daily.js
+  L103 | REL | DYNAMIC | ../../services/schedule/opta-daily.js
+  L121 | REL | DYNAMIC | ../../services/schedule/opta-daily.js
+EXPORTS (1): line | kind | name
+  L7 | const | scheduleRouter
+EXTRACTED_HTTP_ROUTES (5): line | method | path | callee
+  L20 | GET | /schedule/daily | scheduleRouter.get
+  L52 | GET | /schedule/results | scheduleRouter.get
+  L71 | GET | /schedule/range | scheduleRouter.get
+  L97 | GET | /schedule/home | scheduleRouter.get
+  L118 | GET | /schedule/matches/:matchId/scorecard | scheduleRouter.get
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L20-50 | 31 | async | scheduleRouter.get('/schedule/daily')
+  L71-95 | 25 | async | scheduleRouter.get('/schedule/range')
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (6 hits):
+    L9 | scheduleRouter.use(requireAuth);
+    L20 | scheduleRouter.get('/schedule/daily', async (req, res, next) => {
+    L52 | scheduleRouter.get('/schedule/results', async (req, res, next) => {
+    L71 | scheduleRouter.get('/schedule/range', async (req, res, next) => {
+    L97 | scheduleRouter.get('/schedule/home', async (req, res, next) => {
+    L118 | scheduleRouter.get('/schedule/matches/:matchId/scorecard', async (req, res, next) => {
+  [VENDOR_OPTA_SDAPI] (12 hits):
+    L4 | import { getOptaDailySchedule } from '../../services/schedule/opta-daily.js';
+    L29 | case 'opta':
+    L54 | if (env.DATA_PROVIDER !== 'opta') {
+    L55 | return res.status(400).json({ error: 'Results feed is currently only supported for Opta' });
+    L57 | const { getOptaRecentResults } = await import('../../services/schedule/opta-daily.js');
+    L73 | if (env.DATA_PROVIDER !== 'opta') {
+    L74 | return res.status(400).json({ error: 'Range feed is currently only supported for Opta' });
+    L86 | const { getOptaScheduleRange } = await import('../../services/schedule/opta-daily.js');
+    L99 | if (env.DATA_PROVIDER !== 'opta') {
+    L100 | return res.status(400).json({ error: 'Home feed is currently only supported for Opta' });
+    L103 | const { getOptaHomeSchedule } = await import('../../services/schedule/opta-daily.js');
+    L121 | const { getOptaSDAPIScorecard } = await import('../../services/schedule/opta-daily.js');
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/cache/redis.client.js | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 134
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | ioredis
+  L2 | REL | STATIC | ../../config/env.js
+  L3 | REL | STATIC | ../../config/logger.js
+EXPORTS (6): line | kind | name
+  L4 | const | redis
+  L15 | function | bullMQConnectionOpts
+  L27 | const | pubRedis
+  L33 | const | cacheKey
+  L127 | function | setJson
+  L130 | function | getJson
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | bullMQConnectionOpts | Public | - | 15-25 | 11 | sync | -
+  FUNCTION | setJson | Public | - | 127-129 | 3 | async | -
+  FUNCTION | getJson | Public | - | 130-133 | 4 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (3 hits):
+    L1 | import { Redis } from 'ioredis';
+    L4 | export const redis = new Redis(env.REDIS_URL, {
+    L27 | export const pubRedis = new Redis(env.REDIS_PUBSUB_URL, {
+  [JSON_PARSE_SITES] (1 hits):
+    L132 | return raw ? JSON.parse(raw) : null;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/ingestion/team-metadata-sync.service.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 68
+IMPORTS: relative=5 | package=0
+  L1 | REL | STATIC | ../cache/redis.client.js
+  L2 | REL | STATIC | ../supabase/teams.js
+  L3 | REL | STATIC | ../../models/dailySchedule.js
+  L4 | REL | STATIC | ../../config/logger.js
+  L5 | REL | STATIC | ../../utils/s3.js
+EXPORTS (3): line | kind | name
+  L7 | const | TEAM_META_TTL
+  L14 | function | getOrFetchTeamMetadata
+  L59 | function | syncTeamMetadataFromSchedule
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | getOrFetchTeamMetadata | Public | - | 14-52 | 39 | async | -
+  FUNCTION | syncTeamMetadataFromSchedule | Public | - | 59-67 | 9 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 26, 28
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/opta/cricket-fixtures.transformer.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 114
+IMPORTS: relative=4 | package=0
+  L1 | REL | STATIC | ./parsers/c1-fixtures-parser.js
+  L2 | REL | STATIC | ../../models/dailySchedule.js
+  L6 | REL | STATIC | ../ingestion/team-metadata-sync.service.js
+  L7 | REL | STATIC | ../../utils/tournamentName.js
+EXPORTS (1): line | kind | name
+  L20 | function | transformOptaFixturesToDailySchedule
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | transformOptaFixturesToDailySchedule | Public | - | 20-53 | 34 | async | -
+  FUNCTION | toScheduledSportEvent | Local | - | 55-105 | 51 | sync | -
+  FUNCTION | buildAbbreviationMap | Local | - | 107-113 | 7 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (2 hits):
+    L35 | (a, b) => Number(a.synthetic ?? false) - Number(b.synthetic ?? false)
+    L102 | name: normalizeTournamentName(fixture.competition?.name || feed.competition.name || feed.tour.name)
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/opta/opta-status-map.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 128
+IMPORTS: relative=0 | package=0
+EXPORTS (3): line | kind | name
+  L7 | type | SportradarLikeStatus
+  L29 | function | mapOptaStatus
+  L80 | function | mapOptaGameType
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | SportradarLikeStatus | Public | - | 7-27 | 21 | - | -
+  FUNCTION | mapOptaStatus | Public | - | 29-77 | 49 | sync | -
+  FUNCTION | mapOptaGameType | Public | - | 80-84 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/opta/parsers/c1-fixtures-parser.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 260
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../xml-parser.js
+  L2 | REL | STATIC | ../opta-status-map.js
+EXPORTS (8): line | kind | name
+  L4 | type | OptaFixtureTeam
+  L10 | type | OptaFixtureVenue
+  L21 | type | OptaFixture
+  L45 | type | OptaFixturesTour
+  L53 | type | OptaFixturesCompetition
+  L59 | type | OptaTeamRef
+  L66 | type | ParsedC1
+  L160 | function | parseC1Fixtures
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | OptaFixtureTeam | Public | - | 4-8 | 5 | - | -
+  INTERFACE | OptaFixtureVenue | Public | - | 10-19 | 10 | - | -
+  INTERFACE | OptaFixture | Public | - | 21-43 | 23 | - | -
+  INTERFACE | OptaFixturesTour | Public | - | 45-51 | 7 | - | -
+  INTERFACE | OptaFixturesCompetition | Public | - | 53-57 | 5 | - | -
+  INTERFACE | OptaTeamRef | Public | - | 59-64 | 6 | - | -
+  INTERFACE | ParsedC1 | Public | - | 66-81 | 16 | - | -
+  INTERFACE | RawFixture | Local | - | 83-117 | 35 | - | -
+  INTERFACE | RawTeam | Local | - | 119-124 | 6 | - | -
+  INTERFACE | RawRoot | Local | - | 126-132 | 7 | - | -
+  FUNCTION | toSlug | Local | - | 134-140 | 7 | sync | -
+  FUNCTION | gameDateToIso | Local | - | 142-146 | 5 | sync | -
+  FUNCTION | toNum | Local | - | 148-152 | 5 | sync | -
+  FUNCTION | toStr | Local | - | 154-158 | 5 | sync | -
+  FUNCTION | parseC1Fixtures | Public | - | 160-259 | 100 | sync | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseC1Fixtures (L160-259, 100 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L193-243 | 51 | sync | rawFixtures.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 173
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L2 | import { mapOptaStatus, mapOptaGameType, type SportradarLikeStatus } from '../opta-status-map.js';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/opta/parsers/ma2-scorecard-parser.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 173
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../scorecard.types.js
+EXPORTS (1): line | kind | name
+  L3 | function | parseMA2ToLiveScorecard
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | parseMA2ToLiveScorecard | Public | - | 3-161 | 159 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | mapStatus | Local | - | 163-172 | 10 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: parseMA2ToLiveScorecard (L3-161, 159 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L35-146 | 112 | sync | rawInnings.map(...)
+  L77-96 | 20 | sync | (inn.bowlers?.bowler || []).map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (10): 3, 24, 29, 35, 37, 73, 77, 98, 133, 163
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (9 hits):
+    L4 | if (!sdapiResponse || !sdapiResponse.matchInfo || !sdapiResponse.liveData) return null;
+    L17 | playerMap.set(player.id, player.matchName || player.lastName || player.firstName);
+    L25 | return team?.shortName || team?.name || 'UNK';
+    L36 | let rawTeamId = inn.battingTeamId || (String(inn.id) === '1' || String(inn.id) === '3' ? contestants
+    L37 | let teamId = inn.opBattingTeamId || contestants.find((c: any) => c.id === rawTeamId)?.opId || rawTea
+    L46 | const isDnb = (b.howOut == null || b.howOut === '' || b.howOut.toLowerCase() === 'not out') && balls
+    L79 | const balls = parseInt(b.totalBallsBowled) || ((parseInt(b.oversBowled) || 0) * 6 + (parseInt(b.ball
+    L118 | display: `b ${extrasObj.byes || 0}, lb ${extrasObj.legByes || 0}, w ${extrasObj.wides || 0}, nb ${ex
+    L122 | const runs = parseInt(totalObj.runsScored || totalObj.runs) || 0;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/opta/sdapi.client.js | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 180
+IMPORTS: relative=3 | package=0
+  L1 | REL | STATIC | ../../config/env.js
+  L2 | REL | STATIC | ../../config/logger.js
+  L3 | REL | STATIC | ../cache/redis.client.js
+EXPORTS (2): line | kind | name
+  L4 | class | SdapiClient
+  L179 | const | sdapiClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | SdapiClient | Public | - | 4-178 | 175 | - | -
+  METHOD | SdapiClient.getAccessToken | Public | - | 11-53 | 43 | async | -
+  METHOD | SdapiClient.getTopPerformers | Public | - | 59-100 | 42 | async | -
+  METHOD | SdapiClient.getSeasonStats | Public | - | 106-147 | 42 | async | -
+  METHOD | SdapiClient.getStandings | Public | - | 151-177 | 27 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [EXTERNAL_HTTP_OR_SDK] (4 hits):
+    L28 | const response = await fetch(url, {
+    L78 | const response = await fetch(url, {
+    L125 | const response = await fetch(url, {
+    L160 | const response = await fetch(url, {
+  [VENDOR_OPTA_SDAPI] (22 hits):
+    L5 | baseUrl = 'https://api.statsperform.com/sdapi/v1';
+    L7 | tokenCacheKey = 'sdapi:access_token';
+    L13 | logger.warn('SDAPI credentials are not fully configured in environment variables');
+    L21 | logger.info('Fetching new SDAPI access token');
+    L37 | logger.error({ status: response.status, errorText }, 'Failed to fetch SDAPI access token');
+    L46 | logger.info({ expiresIn }, 'Successfully retrieved and cached new SDAPI access token');
+    L50 | logger.error({ error }, 'Error fetching SDAPI access token');
+    L62 | logger.error('Cannot fetch Top Performers without SDAPI access token');
+    L70 | url += `?tmcl=urn:perform:opta:tournamentcalendar:${competitionId}&_fmt=json`;
+    L77 | logger.info({ url, competitionId }, 'Fetching Top Performers from SDAPI');
+    L90 | logger.error({ status: response.status, errorText, url }, 'Failed to fetch Top Performers from SDAPI
+    L97 | logger.error({ error, url }, 'Error fetching Top Performers from SDAPI');
+    L109 | logger.error('Cannot fetch Season Stats without SDAPI access token');
+    L117 | url += `?tmcl=urn:perform:opta:tournamentcalendar:${competitionId}&_fmt=json`;
+    L124 | logger.info({ url, competitionId }, 'Fetching Season Stats from SDAPI');
+    ... (+7 more)
+  [PAYLOAD_BRANCH] (1 hits):
+    L12 | if (!env.SDAPI_API_KEY || !env.SDAPI_CLIENT_ID || !env.SDAPI_CLIENT_SECRET) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/opta/xml-parser.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 18
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | fast-xml-parser
+EXPORTS (1): line | kind | name
+  L8 | function | parseXml
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | parseXml | Public | - | 8-17 | 10 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/schedule/competition-priority.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 207
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ./types.js
+EXPORTS (7): line | kind | name
+  L3 | type | CompetitionType
+  L5 | const | UNKNOWN_INTERNATIONAL_PRIORITY
+  L6 | const | DOMESTIC_PRIORITY
+  L55 | function | getInternationalTeamPriority
+  L83 | function | getSeriesPriority
+  L93 | function | getMatchCompetitionPriority
+  L150 | function | orderMatchesByCompetitionPriority
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | CompetitionType | Public | - | 3-3 | 1 | - | -
+  FUNCTION | normalize | Local | - | 38-45 | 8 | sync | -
+  FUNCTION | matchesTeamAlias | Local | - | 47-53 | 7 | sync | -
+  FUNCTION | getInternationalTeamPriority | Public | - | 55-65 | 11 | sync | -
+  FUNCTION | getSeriesPriority | Public | - | 83-91 | 9 | sync | -
+  FUNCTION | getMatchCompetitionPriority | Public | - | 93-139 | 47 | sync | -
+  FUNCTION | tournamentKey | Local | - | 141-143 | 3 | sync | -
+  FUNCTION | orderMatchesByCompetitionPriority | Public | - | 150-206 | 57 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L163-184 | 22 | sync | matches.forEach(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (2): line | kind | scope | owner
+  L8 | new Set() | module-top-level | INTERNATIONAL_GAME_TYPE_IDS
+  L13 | new Set() | module-top-level | DOMESTIC_GAME_TYPE_IDS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (1 hits):
+    L142 | return match.tournament.id?.trim() || match.tournament.name?.trim().toLowerCase() || match.id;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/schedule/enrich.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 683 | FAT_FILE_CANDIDATE
+IMPORTS: relative=26 | package=0
+  L1 | REL | STATIC | ../cache/redis.client.js
+  L2 | REL | STATIC | ../../config/env.js
+  L3 | REL | STATIC | ../../config/logger.js
+  L4 | REL | STATIC | ../supabase/key-players.js
+  L5 | REL | STATIC | ../supabase/match-details.js
+  L6 | REL | STATIC | ../supabase/venues.js
+  L10 | REL | STATIC | ../../utils/s3.js
+  L11 | REL | STATIC | ../ingestion/team-metadata-sync.service.js
+  L12 | REL | STATIC | ../supabase/squads.js
+  L13 | REL | STATIC | ../../models/dailySchedule.js
+  L14 | REL | STATIC | ../../models/matchTimeline.js
+  L15 | REL | STATIC | ../../models/teamResults.js
+  L16 | REL | STATIC | ./match-summary.transformer.js
+  L21 | REL | STATIC | ./match-status-text/opta.js
+  L22 | REL | STATIC | ./team-results.transformer.js
+  L23 | REL | STATIC | ./opta-daily.js
+  L24 | REL | STATIC | ../chat/chat.service.js
+  L25 | REL | STATIC | ../opta/opta-timeline.transformer.js
+  L30 | REL | STATIC | ./schedule-internal.types.js
+  L35 | REL | STATIC | ./types.js
+  L41 | REL | STATIC | ../../utils/tournamentName.js
+  L42 | REL | STATIC | ../../data/dao/entities.js
+  L46 | REL | STATIC | ../../data/identity/identity.js
+  L47 | REL | STATIC | ../../data/identity/identity.js
+  L48 | REL | STATIC | ./competition-priority.js
+  L373 | REL | DYNAMIC | ./opta-daily.js
+EXPORTS (4): line | kind | name
+  L345 | function | buildOptaEnrichedSchedule
+  L648 | function | rebuildEnrichedSchedule
+  L663 | const | ENRICHED_SCHEDULE_TTL_SECONDS
+  L674 | function | scheduleEnrichedRebuild
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | currentInningPeriodScore | Local | - | 56-60 | 5 | sync | -
+  FUNCTION | parseJson | Local | - | 62-69 | 8 | sync | -
+  INTERFACE | PerMatchInputs | Local | - | 71-81 | 11 | - | -
+  FUNCTION | mapEnrichedMatch | Local | - | 83-221 | 139 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | loadTeamMetadata | Local | - | 223-246 | 24 | async | -
+  FUNCTION | loadEntityIdentities | Local | - | 248-259 | 12 | async | -
+  FUNCTION | logUnresolvedIdentities | Local | - | 261-272 | 12 | sync | -
+  FUNCTION | loadKeyPlayers | Local | - | 274-282 | 9 | async | -
+  FUNCTION | loadPitchReports | Local | - | 284-292 | 9 | async | -
+  FUNCTION | loadVenueDisplayData | Local | - | 294-307 | 14 | async | -
+  FUNCTION | loadVenueWeather | Local | - | 309-328 | 20 | async | -
+  FUNCTION | sortByScheduled | Local | - | 330-337 | 8 | sync | -
+  FUNCTION | buildOptaEnrichedSchedule | Public | - | 345-628 | 284 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | writeEnvelope | Local | - | 635-641 | 7 | async | -
+  FUNCTION | rebuildEnrichedSchedule | Public | - | 648-661 | 14 | async | -
+  FUNCTION | todayIso | Local | - | 670-672 | 3 | sync | -
+  FUNCTION | scheduleEnrichedRebuild | Public | - | 674-682 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/ingestion-service/src/services/schedule/enrich.ts (683 LOC)
+  FAT_FUNCTION_CANDIDATE: mapEnrichedMatch (L83-221, 139 LOC)
+  FAT_FUNCTION_CANDIDATE: buildOptaEnrichedSchedule (L345-628, 284 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L432-613 | 182 | sync | sorted.map(...)
+  L525-544 | 20 | sync | selectedBatters.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L668 | new Map() | module-top-level | pendingRebuildTimers
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (14): 213, 214, 219, 444, 477, 487, 493, 494, 512, 525, 527, 554, 571, 604
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 444, 493
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L677 | const handle = setTimeout(() => {
+  [VENDOR_OPTA_SDAPI] (6 hits):
+    L21 | import { computeOptaMatchStatusText } from './match-status-text/opta.js';
+    L23 | import { loadOptaRawSchedule } from './opta-daily.js';
+    L29 | } from '../opta/opta-timeline.transformer.js';
+    L373 | const { getOptaSDAPIScorecard } = await import('./opta-daily.js');
+    L376 | logger.warn({ matchId: e.id }, '[schedule] Refusing non-Opta match ID for Opta scorecard fetch');
+    L637 | env.DATA_PROVIDER === 'opta'
+  [JSON_PARSE_SITES] (4 hits):
+    L65 | return JSON.parse(raw) as T;
+    L322 | map.set(id, JSON.parse(raw) as VenueWeather);
+    L444 | const scorecard = JSON.parse(scorecardRaws[i]!) as any;
+    L493 | const scorecard = JSON.parse(scorecardRaws[i]!) as any;
+  [PAYLOAD_BRANCH] (13 hits):
+    L102 | const fallback = DEFAULT_INNINGS;
+    L103 | const homeInnings = summaryBroadcast?.homeTeam?.innings ?? (fallback ? [fallback] : []);
+    L104 | const awayInnings = summaryBroadcast?.awayTeam?.innings ?? (fallback ? [fallback] : []);
+    L146 | const status = inputs.statusOverride ?? (ses?.status as string | undefined) ?? event.status;
+    L487 | const matchStatus = (context?.status || event.status || (event.summary as any)?.sport_event_status?.
+    L488 | const isCompletedMatch = matchStatus === 'completed' || matchStatus === 'closed' || matchStatus === 
+    L489 | const isLiveMatch = matchStatus === 'live' || matchStatus === 'inprogress' || matchStatus === 'in_pr
+    L516 | const others = allBatters.filter(b => !selectedBatters.includes(b)).sort((a, b) => ((b.runs || 0) as
+    L520 | selectedBatters = [...allBatters].sort((a, b) => ((b.runs || 0) as number) - ((a.runs || 0) as numbe
+    L526 | const optaId = b.player_id || b.playerId || b.id;
+    L528 | const nameParts = (b.player_name || b.playerName || b.name || '').split(' ');
+    L554 | const p = homeSquad.find((x: any) => x.type === 'batter' || x.type === 'all_rounder') || homeSquad[0
+    L571 | const p = awaySquad.find((x: any) => x.type === 'batter' || x.type === 'all_rounder') || awaySquad[0
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/schedule/opta-daily.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 574 | FAT_FILE_CANDIDATE
+IMPORTS: relative=15 | package=0
+  L1 | REL | STATIC | ../cache/redis.client.js
+  L2 | REL | STATIC | ../opta/parsers/c1-fixtures-parser.js
+  L3 | REL | STATIC | ../opta/cricket-fixtures.transformer.js
+  L4 | REL | STATIC | ../../models/dailySchedule.js
+  L8 | REL | STATIC | ./types.js
+  L9 | REL | STATIC | ../../config/logger.js
+  L10 | REL | STATIC | ./enrich.js
+  L14 | REL | STATIC | ../opta/sdapi.client.js
+  L15 | REL | STATIC | ../opta/parsers/ma2-scorecard-parser.js
+  L16 | REL | STATIC | ../../data/identity/identity.js
+  L17 | REL | STATIC | ./competition-priority.js
+  L21 | REL | STATIC | ./schedule-range.js
+  L400 | REL | DYNAMIC | ../ingestion/team-metadata-sync.service.js
+  L401 | REL | DYNAMIC | ../supabase/players.js
+  L402 | REL | DYNAMIC | ../supabase/key-players.js
+EXPORTS (7): line | kind | name
+  L41 | function | loadOptaRawSchedule
+  L74 | function | getOptaDailySchedule
+  L107 | function | getOptaRecentResults
+  L457 | function | getOptaHomeSchedule
+  L510 | const | MAX_SCHEDULE_RANGE_DAYS
+  L536 | function | getOptaScheduleRange
+  L558 | function | getOptaSDAPIScorecard
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | readAllFixtureFeeds | Local | - | 24-34 | 11 | async | -
+  FUNCTION | loadOptaRawSchedule | Public | - | 41-50 | 10 | async | -
+  FUNCTION | looksLikeLegacyRaw | Local | - | 58-65 | 8 | sync | -
+  FUNCTION | getOptaDailySchedule | Public | - | 74-89 | 16 | async | -
+  FUNCTION | buildAndCacheOptaDailySchedule | Local | - | 91-105 | 15 | async | -
+  FUNCTION | getOptaRecentResults | Public | - | 107-455 | 349 | async | FAT_FUNCTION_CANDIDATE
+  FUNCTION | getOptaHomeSchedule | Public | - | 457-507 | 51 | async | -
+  FUNCTION | enumerateInclusiveDates | Local | - | 512-534 | 23 | sync | -
+  FUNCTION | getOptaScheduleRange | Public | - | 536-556 | 21 | async | -
+  FUNCTION | getOptaSDAPIScorecard | Public | - | 558-573 | 16 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/ingestion-service/src/services/schedule/opta-daily.ts (574 LOC)
+  FAT_FUNCTION_CANDIDATE: getOptaRecentResults (L107-455, 349 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (6): 111, 294, 352, 383, 389, 477
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 337
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (23 hits):
+    L2 | import type { ParsedC1 } from '../opta/parsers/c1-fixtures-parser.js';
+    L3 | import { transformOptaFixturesToDailySchedule } from '../opta/cricket-fixtures.transformer.js';
+    L14 | import { SdapiClient } from '../opta/sdapi.client.js';
+    L15 | import { parseMA2ToLiveScorecard } from '../opta/parsers/ma2-scorecard-parser.js';
+    L46 | logger.warn({ date }, 'Opta daily schedule — no opta_fixtures:* feeds in cache');
+    L125 | provider: 'opta',
+    L134 | provider: 'opta',
+    L143 | provider: 'opta',
+    L152 | provider: 'opta',
+    L164 | provider: 'opta',
+    L179 | logger.error({ err }, 'Failed to parse opta result from recent cache');
+    L191 | keys.map(k => getJson<import('../opta/parsers/c1-fixtures-parser.js').ParsedC1>(k))
+    L218 | provider: 'opta',
+    L227 | provider: 'opta',
+    L236 | provider: 'opta',
+    ... (+8 more)
+  [JSON_PARSE_SITES] (2 hits):
+    L114 | const res = JSON.parse(raw);
+    L341 | try { sc = JSON.parse(raw); } catch {}
+  [PAYLOAD_BRANCH] (4 hits):
+    L259 | name: fixture.competition?.name || feed.competition.name || feed.tour.name,
+    L291 | ].filter(m => m.status === 'completed' || m.status === 'closed' || m.status === 'ended' || m.status 
+    L504 | liveMatchCount: orderedMatches.filter(m => m.status === 'live' || m.status === 'interrupted' || m.st
+    L545 | return status === 'live' || status === 'interrupted' || status === 'suspended';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/schedule/schedule-range.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 24
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ./competition-priority.js
+  L2 | REL | STATIC | ./types.js
+EXPORTS (1): line | kind | name
+  L8 | function | mergeScheduleRangeMatches
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | mergeScheduleRangeMatches | Public | - | 8-23 | 16 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/schedule/types.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 148
+IMPORTS: relative=0 | package=0
+EXPORTS (14): line | kind | name
+  L6 | type | KeyPlayerItem
+  L18 | type | KeyPlayerTeam
+  L26 | type | KeyPlayersGroup
+  L30 | type | TeamResultMatch
+  L40 | type | TeamFormGuide
+  L44 | type | InningsEntry
+  L55 | type | CanonicalIdentityDto
+  L61 | type | EnrichedTeam
+  L73 | type | EnrichedVenue
+  L84 | type | EnrichedSummary
+  L96 | type | EnrichedDailyMatch
+  L114 | type | DailyScheduleEnvelope
+  L130 | const | INACTIVE_STATUSES
+  L143 | function | omitFromDailySchedule
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | KeyPlayerItem | Public | - | 6-16 | 11 | - | -
+  TYPE | KeyPlayerTeam | Public | - | 18-24 | 7 | - | -
+  TYPE | KeyPlayersGroup | Public | - | 26-28 | 3 | - | -
+  TYPE | TeamResultMatch | Public | - | 30-38 | 9 | - | -
+  TYPE | TeamFormGuide | Public | - | 40-42 | 3 | - | -
+  TYPE | InningsEntry | Public | - | 44-52 | 9 | - | -
+  TYPE | CanonicalIdentityDto | Public | - | 55-59 | 5 | - | -
+  TYPE | EnrichedTeam | Public | - | 61-71 | 11 | - | -
+  TYPE | EnrichedVenue | Public | - | 73-82 | 10 | - | -
+  TYPE | EnrichedSummary | Public | - | 84-88 | 5 | - | -
+  TYPE | EnrichedDailyMatch | Public | - | 96-112 | 17 | - | -
+  TYPE | DailyScheduleEnvelope | Public | - | 114-122 | 9 | - | -
+  FUNCTION | omitFromDailySchedule | Public | - | 143-147 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L130 | new Set() | module-top-level | INACTIVE_STATUSES
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (1): 111
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L57 | provider: 'opta' | 'sportradar';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/supabase/client.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 60
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../../config/env.js
+EXPORTS (2): line | kind | name
+  L10 | function | validateSupabaseAccessToken
+  L31 | function | getActiveTournamentIds
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | SupabaseUserResponse | Local | - | 3-8 | 6 | - | -
+  FUNCTION | validateSupabaseAccessToken | Public | - | 10-24 | 15 | async | -
+  FUNCTION | getActiveTournamentIds | Public | - | 31-59 | 29 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L38 | const timeout = setTimeout(() => controller.abort(), env.SPORTRADAR_REQUEST_TIMEOUT_MS);
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L41 | const response = await fetch(url.toString(), {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/supabase/key-players.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 126
+IMPORTS: relative=4 | package=0
+  L1 | REL | STATIC | ../../config/env.js
+  L2 | REL | STATIC | ../../utils/s3.js
+  L3 | REL | STATIC | ../opta/specialist.mapper.js
+  L4 | REL | STATIC | ../schedule/types.js
+EXPORTS (1): line | kind | name
+  L51 | function | fetchKeyPlayersForMatches
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | authHeaders | Local | - | 13-18 | 6 | sync | -
+  TYPE | RawKeyPlayerRow | Local | - | 20-38 | 19 | - | -
+  FUNCTION | mapHand | Local | - | 40-44 | 5 | sync | -
+  FUNCTION | fetchKeyPlayersForMatches | Public | - | 51-125 | 75 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: fetchKeyPlayersForMatches (L51-125, 75 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L63 | const timeout = setTimeout(() => controller.abort(), env.SPORTRADAR_REQUEST_TIMEOUT_MS);
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L66 | const response = await fetch(url.toString(), {
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L3 | import { mapOptaSpecialist } from '../opta/specialist.mapper.js';
+    L23 | provider: 'opta' | 'sportradar';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/services/supabase/match-details.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 52
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../../config/env.js
+EXPORTS (1): line | kind | name
+  L18 | function | fetchPitchReportsForMatches
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | authHeaders | Local | - | 5-10 | 6 | sync | -
+  TYPE | Row | Local | - | 12-12 | 1 | - | -
+  FUNCTION | fetchPitchReportsForMatches | Public | - | 18-51 | 34 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L29 | const timeout = setTimeout(() => controller.abort(), env.SPORTRADAR_REQUEST_TIMEOUT_MS);
+  [EXTERNAL_HTTP_OR_SDK] (1 hits):
+    L32 | const response = await fetch(url.toString(), {
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L12 | type Row = { arena_match_id: string; provider: 'opta' | 'sportradar'; provider_match_id: string; pit
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/types/auth.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 7
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | type | AuthContext
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | AuthContext | Public | - | 1-6 | 6 | - | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/ingestion-service/src/utils/tournamentName.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 64
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L40 | function | normalizeTournamentName
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | normalizeTournamentName | Public | - | 40-59 | 20 | sync | -
+  FUNCTION | escapeRegex | Local | - | 61-63 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

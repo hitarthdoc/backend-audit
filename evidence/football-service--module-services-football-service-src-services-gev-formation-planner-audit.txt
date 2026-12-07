@@ -1,0 +1,103 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/football-service/src/services/gev-formation-planner.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/football-service/src/services/gev-formation-planner.ts | DORMANT_OR_EXTERNAL_CALLER | 766 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/football-service/src/services/gev-formation-planner.ts:L1 (STATIC) -> ../dtos/opta-archive.dto (outside scanned batch)
+    services/football-service/src/services/gev-formation-planner.ts:L10 (STATIC) -> ./opta-archive-motion.service (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/football-service/src/services/gev-formation-planner.ts | deploy_unit: services/football-service | unit_type: SERVICE_OR_UTIL | total lines: 766 | FAT_FILE_CANDIDATE
+IMPORTS: relative=2 | package=0
+  L1 | REL | STATIC | ../dtos/opta-archive.dto
+  L10 | REL | STATIC | ./opta-archive-motion.service
+EXPORTS (4): line | kind | name
+  L34 | const | PITCH_LENGTH_M
+  L35 | const | PITCH_WIDTH_M
+  L83 | function | buildFormationPlayerTracks
+  L308 | function | pinTouches
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | Point | Local | - | 57-57 | 1 | - | -
+  INTERFACE | Slot | Local | - | 59-65 | 7 | - | -
+  INTERFACE | Mover | Local | - | 67-79 | 13 | - | -
+  INTERFACE | Block | Local | - | 81-81 | 1 | - | -
+  FUNCTION | buildFormationPlayerTracks | Public | - | 83-286 | 204 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | trace | Local | - | 288-293 | 6 | sync | -
+  FUNCTION | isParked | Local | - | 295-298 | 4 | sync | -
+  FUNCTION | pinTouches | Public | - | 308-346 | 39 | sync | -
+  FUNCTION | knotsFromTrace | Local | - | 353-379 | 27 | sync | -
+  FUNCTION | step | Local | - | 382-416 | 35 | sync | -
+  FUNCTION | slotPoint | Local | - | 423-457 | 35 | sync | -
+  FUNCTION | buildSlots | Local | - | 459-517 | 59 | sync | -
+  FUNCTION | averageTouchDepth | Local | - | 519-532 | 14 | sync | -
+  FUNCTION | clockOf | Local | - | 534-536 | 3 | sync | -
+  FUNCTION | mean | Local | - | 538-540 | 3 | sync | -
+  FUNCTION | depthOf | Local | - | 542-546 | 5 | sync | -
+  FUNCTION | lateralOf | Local | - | 548-550 | 3 | sync | -
+  FUNCTION | isKeeper | Local | - | 552-554 | 3 | sync | -
+  FUNCTION | kickoffSpot | Local | - | 556-562 | 7 | sync | -
+  FUNCTION | keeperSpot | Local | - | 564-571 | 8 | sync | -
+  INTERFACE | Touch | Local | - | 573-573 | 1 | - | -
+  FUNCTION | touchAnchors | Local | - | 581-605 | 25 | sync | -
+  FUNCTION | nextTouch | Local | - | 607-615 | 9 | sync | -
+  FUNCTION | cornerFor | Local | - | 618-628 | 11 | sync | -
+  FUNCTION | cornerSpot | Local | - | 630-642 | 13 | sync | -
+  INTERFACE | Restart | Local | - | 644-649 | 6 | - | -
+  FUNCTION | upcomingRestart | Local | - | 652-668 | 17 | sync | -
+  FUNCTION | setPieceSpot | Local | - | 671-720 | 50 | sync | -
+  FUNCTION | feetOf | Local | - | 722-724 | 3 | sync | -
+  FUNCTION | towards | Local | - | 726-731 | 6 | sync | -
+  FUNCTION | toMetres | Local | - | 733-735 | 3 | sync | -
+  FUNCTION | fromMetres | Local | - | 737-739 | 3 | sync | -
+  FUNCTION | clampPoint | Local | - | 741-743 | 3 | sync | -
+  FUNCTION | dist | Local | - | 745-747 | 3 | sync | -
+  FUNCTION | smoothstep | Local | - | 749-752 | 4 | sync | -
+  FUNCTION | clamp | Local | - | 754-756 | 3 | sync | -
+  FUNCTION | hash01 | Local | - | 758-765 | 8 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FILE_CANDIDATE: services/football-service/src/services/gev-formation-planner.ts (766 LOC)
+  FAT_FUNCTION_CANDIDATE: buildFormationPlayerTracks (L83-286, 204 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (19): 214, 315, 315, 315, 316, 316, 316, 341, 342, 363, 363, 363, 364, 364, 364, 501, 610, 657, 663
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L9 | } from '../dtos/opta-archive.dto';
+    L10 | import type { OptaMotionSample } from './opta-archive-motion.service';
+  [PAYLOAD_BRANCH] (8 hits):
+    L169 | if (m.player.teamId === possession || m.slot.role === 'gk' || pressers.has(m.player.id)) continue;
+    L494 | : position.includes('forw') || position.includes('strik') || position.includes('att')
+    L523 | if (!event.playerId || !Number.isFinite(x) || !(event.period === 1 || event.period === 2)) continue;
+    L619 | const dead = segment.phase === 'stoppage' || (segment.eventType ?? '').includes('corner');
+    L636 | if (attacking && !(role === 'cb' || role === 'fwd' || role === 'mid')) return null;
+    L661 | if (!next || next.startMs - at > 45_000 || next.period !== segment.period) return null;
+    L666 | takerId: next.passerId || next.carrierId || '',
+    L689 | if (taking && !(slot.role === 'cb' || slot.role === 'fwd' || slot.role === 'mid')) return null;
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

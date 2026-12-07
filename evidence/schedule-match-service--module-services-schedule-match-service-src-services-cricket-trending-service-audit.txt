@@ -1,0 +1,80 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/services/cricket-trending.service.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/services/cricket-trending.service.ts | DORMANT_OR_EXTERNAL_CALLER | 344 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/schedule-match-service/src/services/cricket-trending.service.ts:L1 (STATIC) -> ../cache/cache-registry.service (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-trending.service.ts:L2 (STATIC) -> ../cache/match-feature.keys (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-trending.service.ts:L3 (STATIC) -> ./impact-metrics.service (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-trending.service.ts:L4 (STATIC) -> ./match-query.service (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-trending.service.ts:L5 (STATIC) -> ../utils/logger (outside scanned batch)
+    services/schedule-match-service/src/services/cricket-trending.service.ts:L6 (STATIC) -> ../utils/trending-rank (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/services/cricket-trending.service.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 344
+IMPORTS: relative=6 | package=0
+  L1 | REL | STATIC | ../cache/cache-registry.service
+  L2 | REL | STATIC | ../cache/match-feature.keys
+  L3 | REL | STATIC | ./impact-metrics.service
+  L4 | REL | STATIC | ./match-query.service
+  L5 | REL | STATIC | ../utils/logger
+  L6 | REL | STATIC | ../utils/trending-rank
+EXPORTS (3): line | kind | name
+  L23 | type | CricketTrendingResult
+  L175 | class | CricketTrendingService
+  L343 | const | cricketTrendingService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | CricketTrendingResult | Public | - | 23-27 | 5 | - | -
+  FUNCTION | utcDayOffset | Local | - | 29-33 | 5 | sync | -
+  FUNCTION | teamAbbr | Local | - | 35-39 | 5 | sync | -
+  FUNCTION | parseRoundupKinds | Local | - | 41-60 | 20 | sync | -
+  FUNCTION | winProbSwing | Local | - | 62-88 | 27 | sync | -
+  FUNCTION | selectSlate | Local | - | 90-110 | 21 | sync | -
+  FUNCTION | loadDrama | Local | - | 112-168 | 57 | async | -
+  FUNCTION | pushPlayer | Local | - | 170-173 | 4 | sync | -
+  CLASS | CricketTrendingService | Public | - | 175-341 | 167 | - | -
+  METHOD | CricketTrendingService.getTrending | Public | - | 176-340 | 165 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: CricketTrendingService.getTrending (L176-340, 165 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  L133-165 | 33 | async | matchIds.map(...)
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [REDIS_OR_QUEUE] (3 hits):
+    L1 | import { cacheRegistryService } from '../cache/cache-registry.service';
+    L137 | cacheRegistryService.getCached<unknown>(`arena:live:match:${matchId}:roundup:latest`),
+    L138 | cacheRegistryService.getCached<unknown>(matchFeatureKeys.winProbability(matchId))
+  [PAYLOAD_BRANCH] (5 hits):
+    L38 | return (team?.name || '—').trim().slice(0, 12).toUpperCase() || '—';
+    L73 | const a = Number(first.home ?? first.homeWinProb ?? first.probability ?? first.y ?? NaN);
+    L74 | const b = Number(last.home ?? last.homeWinProb ?? last.probability ?? last.y ?? NaN);
+    L81 | const home = Number(obj.homeWinProb ?? obj.home ?? NaN);
+    L82 | const away = Number(obj.awayWinProb ?? obj.away ?? NaN);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

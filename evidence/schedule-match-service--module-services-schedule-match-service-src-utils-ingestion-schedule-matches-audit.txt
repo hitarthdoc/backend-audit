@@ -1,0 +1,72 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/schedule-match-service/src/utils/ingestion-schedule-matches.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/schedule-match-service/src/utils/ingestion-schedule-matches.ts | DORMANT_OR_EXTERNAL_CALLER | 205 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/schedule-match-service/src/utils/ingestion-schedule-matches.ts | deploy_unit: services/schedule-match-service | unit_type: SERVICE_OR_UTIL | total lines: 205
+IMPORTS: relative=0 | package=0
+EXPORTS (4): line | kind | name
+  L11 | type | DailyScheduleCachePayload
+  L85 | function | normalizeIngestionScheduleMatch
+  L176 | function | normalizeDailySchedulePayload
+  L197 | function | matchesFromDailyCaches
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | DailyScheduleCachePayload | Public | - | 11-14 | 4 | - | -
+  FUNCTION | asRecord | Local | - | 16-19 | 4 | sync | -
+  FUNCTION | asNonEmptyString | Local | - | 21-23 | 3 | sync | -
+  FUNCTION | nestedId | Local | - | 25-32 | 8 | sync | -
+  FUNCTION | nestedName | Local | - | 34-37 | 4 | sync | -
+  FUNCTION | nestedAbbreviation | Local | - | 39-42 | 4 | sync | -
+  FUNCTION | inningsDisplayScore | Local | - | 44-60 | 17 | sync | -
+  FUNCTION | toTeam | Local | - | 62-79 | 18 | sync | -
+  FUNCTION | looksLikeMatchListItem | Local | - | 81-83 | 3 | sync | -
+  FUNCTION | normalizeIngestionScheduleMatch | Public | - | 85-174 | 90 | sync | FAT_FUNCTION_CANDIDATE
+  FUNCTION | normalizeDailySchedulePayload | Public | - | 176-191 | 16 | sync | -
+  FUNCTION | matchesFromDailyCaches | Public | - | 197-204 | 8 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: normalizeIngestionScheduleMatch (L85-174, 90 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (2): 181, 183
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (2 hits):
+    L201 | const opta = normalizeDailySchedulePayload(prefixedPayload);
+    L202 | if (opta.length > 0) return opta;
+  [PAYLOAD_BRANCH] (6 hits):
+    L17 | if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    L41 | return asNonEmptyString(row?.abbreviation) ?? asNonEmptyString(row?.code) ?? undefined;
+    L75 | name: name || id || '',
+    L119 | nestedId(row.tournament) || asNonEmptyString(row.tournamentId) || '';
+    L124 | if (!matchId || !startTimeUtc || !status || !home || !away) return null;
+    L154 | name: nestedName(row.tournament) || asNonEmptyString(row.tournamentName) || tournamentId
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

@@ -1,0 +1,73 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/src/services/ingestion/chart-persistence.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/src/services/ingestion/chart-persistence.ts | DORMANT_OR_EXTERNAL_CALLER | 145 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/src/services/ingestion/chart-persistence.ts:L1 (STATIC) -> ../cache/redis.client.js (outside scanned batch)
+    services/ingestion-service/src/services/ingestion/chart-persistence.ts:L2 (STATIC) -> ../../config/logger.js (outside scanned batch)
+    services/ingestion-service/src/services/ingestion/chart-persistence.ts:L3 (STATIC) -> ./match-charts.js (outside scanned batch)
+    services/ingestion-service/src/services/ingestion/chart-persistence.ts:L4 (STATIC) -> ./match-charts.js (outside scanned batch)
+    services/ingestion-service/src/services/ingestion/chart-persistence.ts:L5 (STATIC) -> ../../models/matchTimeline.js (outside scanned batch)
+    services/ingestion-service/src/services/ingestion/chart-persistence.ts:L6 (STATIC) -> ../../types/cricketTimeline.js (outside scanned batch)
+    services/ingestion-service/src/services/ingestion/chart-persistence.ts:L12 (STATIC) -> ../opta/scorecard.types.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/src/services/ingestion/chart-persistence.ts | deploy_unit: services/ingestion-service | unit_type: SERVICE_OR_UTIL | total lines: 145
+IMPORTS: relative=7 | package=0
+  L1 | REL | STATIC | ../cache/redis.client.js
+  L2 | REL | STATIC | ../../config/logger.js
+  L3 | REL | STATIC | ./match-charts.js
+  L4 | REL | STATIC | ./match-charts.js
+  L5 | REL | STATIC | ../../models/matchTimeline.js
+  L6 | REL | STATIC | ../../types/cricketTimeline.js
+  L12 | REL | STATIC | ../opta/scorecard.types.js
+EXPORTS (5): line | kind | name
+  L29 | function | persistAndAttachCharts
+  L63 | function | clearChartState
+  L84 | function | enrichAndGroupWagonWheel
+  L113 | function | persistWagonWheel
+  L122 | function | updateWagonWheelStats
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | RawTimelineEvent | Local | - | 14-14 | 1 | - | -
+  FUNCTION | persistAndAttachCharts | Public | - | 29-60 | 32 | sync | -
+  FUNCTION | clearChartState | Public | - | 63-65 | 3 | sync | -
+  FUNCTION | buildStatsMap | Local | - | 67-77 | 11 | sync | -
+  FUNCTION | enrichAndGroupWagonWheel | Public | - | 84-110 | 27 | sync | -
+  FUNCTION | persistWagonWheel | Public | - | 113-115 | 3 | async | -
+  FUNCTION | updateWagonWheelStats | Public | - | 122-144 | 23 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L18 | new Map() | module-top-level | previousState
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L12 | import type { LiveScorecard, BattingRow } from '../opta/scorecard.types.js';
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

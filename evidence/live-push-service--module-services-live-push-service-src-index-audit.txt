@@ -1,0 +1,58 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/live-push-service/src/index.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  (None in target scope)
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/live-push-service/src/index.ts | DORMANT_OR_EXTERNAL_CALLER | 37 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/live-push-service/src/index.ts:L2 (STATIC) -> ./app (outside scanned batch)
+    services/live-push-service/src/index.ts:L3 (STATIC) -> ./config (outside scanned batch)
+    services/live-push-service/src/index.ts:L4 (STATIC) -> ./infra (outside scanned batch)
+    services/live-push-service/src/index.ts:L5 (STATIC) -> ./worker (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/live-push-service/src/index.ts | deploy_unit: services/live-push-service | unit_type: SERVICE_OR_UTIL | total lines: 37
+IMPORTS: relative=4 | package=1
+  L1 | PKG | STATIC | node:http
+  L2 | REL | STATIC | ./app
+  L3 | REL | STATIC | ./config
+  L4 | REL | STATIC | ./infra
+  L5 | REL | STATIC | ./worker
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | start | Local | - | 10-15 | 6 | async | -
+  FUNCTION | shutdown | Local | - | 17-28 | 12 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

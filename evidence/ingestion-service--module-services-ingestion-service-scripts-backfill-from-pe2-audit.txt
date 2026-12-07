@@ -1,0 +1,79 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/ingestion-service/scripts/backfill-from-pe2.ts
+Code files scanned (excluding tests): 1
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/ingestion-service | CRON_WORKER | services/ingestion-service/scripts/backfill-from-pe2.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    (None)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/ingestion-service/scripts/backfill-from-pe2.ts | CRON_WORKER | 108 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    services/ingestion-service/scripts/backfill-from-pe2.ts:L1 (STATIC) -> ../src/config/env.js (outside scanned batch)
+    services/ingestion-service/scripts/backfill-from-pe2.ts:L2 (STATIC) -> ../src/services/statsperform/sdapi-client.js (outside scanned batch)
+    services/ingestion-service/scripts/backfill-from-pe2.ts:L3 (STATIC) -> ../src/services/opta/parsers/pe2-playercareer-parser.js (outside scanned batch)
+    services/ingestion-service/scripts/backfill-from-pe2.ts:L4 (STATIC) -> ../src/services/statsperform/pe2-sync.js (outside scanned batch)
+    services/ingestion-service/scripts/backfill-from-pe2.ts:L5 (STATIC) -> ../src/services/statsperform/sdapi-sync.js (outside scanned batch)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/ingestion-service/scripts/backfill-from-pe2.ts | deploy_unit: services/ingestion-service | unit_type: CRON_WORKER | total lines: 108
+IMPORTS: relative=5 | package=2
+  L1 | REL | STATIC | ../src/config/env.js
+  L2 | REL | STATIC | ../src/services/statsperform/sdapi-client.js
+  L3 | REL | STATIC | ../src/services/opta/parsers/pe2-playercareer-parser.js
+  L4 | REL | STATIC | ../src/services/statsperform/pe2-sync.js
+  L5 | REL | STATIC | ../src/services/statsperform/sdapi-sync.js
+  L6 | PKG | STATIC | fs
+  L7 | PKG | STATIC | path
+EXPORTS (0): line | kind | name
+  -
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | loadTrackingData | Local | - | 11-16 | 6 | sync | -
+  FUNCTION | saveTrackingData | Local | - | 18-20 | 3 | sync | -
+  FUNCTION | main | Local | - | 22-105 | 84 | async | FAT_FUNCTION_CANDIDATE
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  FAT_FUNCTION_CANDIDATE: main (L22-105, 84 LOC)
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (2): 18, 79
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [CRON_TIMERS] (1 hits):
+    L92 | await new Promise(resolve => setTimeout(resolve, 300000));
+  [VENDOR_OPTA_SDAPI] (5 hits):
+    L2 | import { StatsPerformSdapiClient } from "../src/services/statsperform/sdapi-client.js";
+    L3 | import { parsePE2PlayerCareer } from "../src/services/opta/parsers/pe2-playercareer-parser.js";
+    L5 | import { defaultSupabase } from "../src/services/statsperform/sdapi-sync.js";
+    L32 | baseUrl: env.STATSPERFORM_BASE_URL ?? "https://api.statsperform.com/sdapi/v1",
+    L43 | .eq("provider", env.DATA_PROVIDER || "opta")
+  [SYNC_IO_OR_CPU_BLOCK] (3 hits):
+    L12 | if (fs.existsSync(TRACKING_FILE)) {
+    L13 | return JSON.parse(fs.readFileSync(TRACKING_FILE, "utf-8"));
+    L19 | fs.writeFileSync(TRACKING_FILE, JSON.stringify(data, null, 2), "utf-8");
+  [JSON_PARSE_SITES] (1 hits):
+    L13 | return JSON.parse(fs.readFileSync(TRACKING_FILE, "utf-8"));
+  [PAYLOAD_BRANCH] (3 hits):
+    L29 | apiKey: env.SDAPI_API_KEY ?? env.STATSPERFORM_API_KEY ?? "",
+    L30 | clientId: env.SDAPI_CLIENT_ID ?? env.STATSPERFORM_CLIENT_ID ?? "",
+    L31 | clientSecret: env.SDAPI_CLIENT_SECRET ?? env.STATSPERFORM_CLIENT_SECRET ?? "",
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -

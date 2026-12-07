@@ -1,0 +1,705 @@
+=== BACKEND PRESCAN SUMMARY ===
+Repo root: /Users/sumitdebroy/.codex/worktrees/staging-player-portraits/arena-backend
+Target args: services/core-data-service/src/modules/follows/follows.routes.ts, services/core-data-service/src/config/env.config.ts, services/core-data-service/src/config/supabase.config.ts, services/core-data-service/src/http/api-error.ts, services/core-data-service/src/http/api-response.ts, services/core-data-service/src/http/async-handler.ts, services/core-data-service/src/middleware/require-user.ts, services/core-data-service/src/modules/follows/follows.controller.ts, services/core-data-service/src/modules/follows/follows.service.ts, services/core-data-service/src/modules/follows/follows.validators.ts, services/core-data-service/src/modules/onboarding/onboarding.service.ts, services/core-data-service/src/modules/onboarding/onboarding.state.ts, services/core-data-service/src/utils/app-schedule-visibility.ts, services/core-data-service/src/utils/cursor-pagination.ts, services/core-data-service/src/utils/gateway-identity.ts, services/core-data-service/src/utils/logger.ts, services/core-data-service/src/utils/s3-url.ts
+Code files scanned (excluding tests): 17
+
+FLOW / ENTRY-POINT CANDIDATES (alphabetical):
+  services/core-data-service | API_ROUTER | services/core-data-service/src/modules/follows/follows.controller.ts
+  services/core-data-service | API_ROUTER | services/core-data-service/src/modules/follows/follows.routes.ts
+
+BATCH_CROSS_FILE_IMPORTS:
+  --- Internal Edges (within scanned batch) ---
+    services/core-data-service/src/config/supabase.config.ts -> services/core-data-service/src/config/env.config.ts (L2, STATIC)
+    services/core-data-service/src/middleware/require-user.ts -> services/core-data-service/src/http/api-error.ts (L2, STATIC)
+    services/core-data-service/src/middleware/require-user.ts -> services/core-data-service/src/utils/gateway-identity.ts (L3, STATIC)
+    services/core-data-service/src/modules/follows/follows.controller.ts -> services/core-data-service/src/http/api-response.ts (L2, STATIC)
+    services/core-data-service/src/modules/follows/follows.controller.ts -> services/core-data-service/src/utils/cursor-pagination.ts (L3, STATIC)
+    services/core-data-service/src/modules/follows/follows.controller.ts -> services/core-data-service/src/modules/onboarding/onboarding.service.ts (L4, STATIC)
+    services/core-data-service/src/modules/follows/follows.controller.ts -> services/core-data-service/src/modules/follows/follows.service.ts (L5, STATIC)
+    services/core-data-service/src/modules/follows/follows.controller.ts -> services/core-data-service/src/modules/follows/follows.validators.ts (L6, STATIC)
+    services/core-data-service/src/modules/follows/follows.routes.ts -> services/core-data-service/src/http/async-handler.ts (L2, STATIC)
+    services/core-data-service/src/modules/follows/follows.routes.ts -> services/core-data-service/src/middleware/require-user.ts (L3, STATIC)
+    services/core-data-service/src/modules/follows/follows.routes.ts -> services/core-data-service/src/modules/follows/follows.controller.ts (L4, STATIC)
+    services/core-data-service/src/modules/follows/follows.service.ts -> services/core-data-service/src/config/env.config.ts (L1, STATIC)
+    services/core-data-service/src/modules/follows/follows.service.ts -> services/core-data-service/src/config/supabase.config.ts (L2, STATIC)
+    services/core-data-service/src/modules/follows/follows.service.ts -> services/core-data-service/src/http/api-error.ts (L3, STATIC)
+    services/core-data-service/src/modules/follows/follows.service.ts -> services/core-data-service/src/utils/cursor-pagination.ts (L4, STATIC)
+    services/core-data-service/src/modules/follows/follows.service.ts -> services/core-data-service/src/utils/s3-url.ts (L9, STATIC)
+    services/core-data-service/src/modules/follows/follows.service.ts -> services/core-data-service/src/utils/app-schedule-visibility.ts (L10, STATIC)
+    services/core-data-service/src/modules/follows/follows.validators.ts -> services/core-data-service/src/http/api-error.ts (L2, STATIC)
+    services/core-data-service/src/modules/follows/follows.validators.ts -> services/core-data-service/src/utils/cursor-pagination.ts (L3, STATIC)
+    services/core-data-service/src/modules/onboarding/onboarding.service.ts -> services/core-data-service/src/config/supabase.config.ts (L1, STATIC)
+    services/core-data-service/src/modules/onboarding/onboarding.service.ts -> services/core-data-service/src/http/api-error.ts (L2, STATIC)
+    services/core-data-service/src/modules/onboarding/onboarding.service.ts -> services/core-data-service/src/utils/logger.ts (L3, STATIC)
+    services/core-data-service/src/modules/onboarding/onboarding.service.ts -> services/core-data-service/src/modules/onboarding/onboarding.state.ts (L4, STATIC)
+    services/core-data-service/src/modules/onboarding/onboarding.service.ts -> services/core-data-service/src/modules/onboarding/onboarding.state.ts (L154, RE_EXPORT)
+    services/core-data-service/src/utils/cursor-pagination.ts -> services/core-data-service/src/http/api-error.ts (L2, STATIC)
+    services/core-data-service/src/utils/logger.ts -> services/core-data-service/src/config/env.config.ts (L2, STATIC)
+    services/core-data-service/src/utils/s3-url.ts -> services/core-data-service/src/config/env.config.ts (L1, STATIC)
+  --- Unreferenced Inside Scanned Batch (Entry Points or Dormant Candidates) ---
+    services/core-data-service/src/modules/follows/follows.routes.ts | API_ROUTER | 18 LOC
+  --- Relative Imports Outside Scanned Batch (Attach for Full Trace / MISSING FILES) ---
+    (None)
+
+SHADOW_JS_TS_TWINS (Same stem with both .ts and .js):
+  (None in target scope)
+
+ENV / SECRET FILES DETECTED (CONTENTS NOT READ — REQUESTED BY HITARTH DOCTOR):
+  (None in target scope)
+
+=== FILE services/core-data-service/src/config/env.config.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 67
+IMPORTS: relative=0 | package=2
+  L1 | PKG | STATIC | dotenv
+  L2 | PKG | STATIC | zod
+EXPORTS (2): line | kind | name
+  L65 | const | env
+  L66 | const | isProdLikeEnv
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [VENDOR_OPTA_SDAPI] (1 hits):
+    L41 | DATA_PROVIDER: z.string().default('opta'),
+  [PAYLOAD_BRANCH] (2 hits):
+    L6 | const appEnv = process.env.APP_ENV || process.env.NODE_ENV || 'development';
+    L48 | (value) => (value === '' || value === undefined || value === null ? undefined : value),
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/config/supabase.config.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 28
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | @supabase/supabase-js
+  L2 | REL | STATIC | ./env.config
+EXPORTS (3): line | kind | name
+  L12 | const | supabaseAdmin
+  L19 | const | supabaseAnon
+  L26 | const | createEphemeralAnonClient
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | createEphemeralAnonClient | Public | - | 26-27 | 2 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (4 hits):
+    L1 | import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+    L12 | export const supabaseAdmin = createClient(
+    L19 | export const supabaseAnon = createClient(
+    L27 | createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY, authOpts);
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/http/api-error.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 12
+IMPORTS: relative=0 | package=0
+EXPORTS (1): line | kind | name
+  L1 | class | ApiError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | ApiError | Public | extends Error | 1-11 | 11 | - | -
+  CONSTRUCTOR | ApiError.constructor | Public | - | 2-10 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/http/api-response.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 14
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (3): line | kind | name
+  L3 | function | sendSuccess
+  L7 | function | sendError
+  L11 | function | sendInternalError
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | sendSuccess | Public | - | 3-5 | 3 | sync | -
+  FUNCTION | sendError | Public | - | 7-9 | 3 | sync | -
+  FUNCTION | sendInternalError | Public | - | 11-13 | 3 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/http/async-handler.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 9
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (1): line | kind | name
+  L5 | const | asyncHandler
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | AsyncRoute | Local | - | 3-3 | 1 | - | -
+  ARROW_FN | asyncHandler | Public | - | 5-8 | 4 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/middleware/require-user.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 23
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ../http/api-error
+  L3 | REL | STATIC | ../utils/gateway-identity
+EXPORTS (1): line | kind | name
+  L15 | const | requireGatewayUser
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  INTERFACE | Request | Local | - | 7-10 | 4 | - | -
+  ARROW_FN | requireGatewayUser | Public | - | 15-22 | 8 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/modules/follows/follows.controller.ts | deploy_unit: services/core-data-service | unit_type: API_ROUTER | total lines: 57
+IMPORTS: relative=5 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ../../http/api-response
+  L3 | REL | STATIC | ../../utils/cursor-pagination
+  L4 | REL | STATIC | ../onboarding/onboarding.service
+  L5 | REL | STATIC | ./follows.service
+  L6 | REL | STATIC | ./follows.validators
+EXPORTS (2): line | kind | name
+  L8 | class | FollowsController
+  L56 | const | followsController
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | FollowsController | Public | - | 8-54 | 47 | - | -
+  CLASS_ARROW_METHOD | FollowsController.followTeams | Public | - | 9-18 | 10 | async | -
+  CLASS_ARROW_METHOD | FollowsController.unfollowTeams | Public | - | 20-24 | 5 | async | -
+  CLASS_ARROW_METHOD | FollowsController.followPlayers | Public | - | 26-35 | 10 | async | -
+  CLASS_ARROW_METHOD | FollowsController.unfollowPlayers | Public | - | 37-41 | 5 | async | -
+  CLASS_ARROW_METHOD | FollowsController.myTeams | Public | - | 43-47 | 5 | async | -
+  CLASS_ARROW_METHOD | FollowsController.myPlayers | Public | - | 49-53 | 5 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (8): 11, 13, 22, 28, 30, 39, 45, 51
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/modules/follows/follows.routes.ts | deploy_unit: services/core-data-service | unit_type: API_ROUTER | total lines: 18
+IMPORTS: relative=3 | package=1
+  L1 | PKG | STATIC | express
+  L2 | REL | STATIC | ../../http/async-handler
+  L3 | REL | STATIC | ../../middleware/require-user
+  L4 | REL | STATIC | ./follows.controller
+EXPORTS (1): line | kind | name
+  L17 | const | followsRoutes
+EXTRACTED_HTTP_ROUTES (6): line | method | path | callee
+  L10 | POST | /teams | router.post
+  L11 | DELETE | /teams | router.delete
+  L12 | POST | /players | router.post
+  L13 | DELETE | /players | router.delete
+  L14 | GET | /my-teams | router.get
+  L15 | GET | /my-players | router.get
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [ROUTES] (7 hits):
+    L8 | router.use(requireGatewayUser);
+    L10 | router.post('/teams', asyncHandler(followsController.followTeams));
+    L11 | router.delete('/teams', asyncHandler(followsController.unfollowTeams));
+    L12 | router.post('/players', asyncHandler(followsController.followPlayers));
+    L13 | router.delete('/players', asyncHandler(followsController.unfollowPlayers));
+    L14 | router.get('/my-teams', asyncHandler(followsController.myTeams));
+    L15 | router.get('/my-players', asyncHandler(followsController.myPlayers));
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/modules/follows/follows.service.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 216
+IMPORTS: relative=6 | package=0
+  L1 | REL | STATIC | ../../config/env.config
+  L2 | REL | STATIC | ../../config/supabase.config
+  L3 | REL | STATIC | ../../http/api-error
+  L4 | REL | STATIC | ../../utils/cursor-pagination
+  L9 | REL | STATIC | ../../utils/s3-url
+  L10 | REL | STATIC | ../../utils/app-schedule-visibility
+EXPORTS (2): line | kind | name
+  L76 | class | FollowsService
+  L215 | const | followsService
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | TeamJoin | Local | - | 15-23 | 9 | - | -
+  TYPE | PlayerJoin | Local | - | 25-36 | 12 | - | -
+  TYPE | FollowCursor | Local | - | 38-38 | 1 | - | -
+  TYPE | FollowTeamRow | Local | - | 40-44 | 5 | - | -
+  TYPE | FollowPlayerRow | Local | - | 46-50 | 5 | - | -
+  ARROW_FN | unwrap | Local | - | 52-55 | 4 | sync | -
+  ARROW_FN | applyFollowCursor | Local | - | 58-74 | 17 | sync | -
+  CLASS | FollowsService | Public | - | 76-213 | 138 | - | -
+  METHOD | FollowsService.followTeams | Public | - | 77-83 | 7 | async | -
+  METHOD | FollowsService.unfollowTeams | Public | - | 85-92 | 8 | async | -
+  METHOD | FollowsService.followPlayers | Public | - | 94-100 | 7 | async | -
+  METHOD | FollowsService.unfollowPlayers | Public | - | 102-109 | 8 | async | -
+  METHOD | FollowsService.getMyTeams | Public | - | 111-160 | 50 | async | -
+  METHOD | FollowsService.getMyPlayers | Public | - | 162-212 | 51 | async | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (7 hits):
+    L2 | import { supabaseAdmin } from '../../config/supabase.config';
+    L79 | const { error } = await supabaseAdmin
+    L86 | const { error } = await supabaseAdmin
+    L96 | const { error } = await supabaseAdmin
+    L103 | const { error } = await supabaseAdmin
+    L116 | let query = supabaseAdmin
+    L167 | let query = supabaseAdmin
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/modules/follows/follows.validators.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 50
+IMPORTS: relative=2 | package=1
+  L1 | PKG | STATIC | zod
+  L2 | REL | STATIC | ../../http/api-error
+  L3 | REL | STATIC | ../../utils/cursor-pagination
+EXPORTS (5): line | kind | name
+  L7 | const | followTeamsSchema
+  L8 | const | followPlayersSchema
+  L16 | const | onboardingTeamsSchema
+  L32 | const | onboardingPlayersSchema
+  L49 | const | paginationSchema
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | rejectSkipWithIds | Local | - | 10-14 | 5 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/modules/onboarding/onboarding.service.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 155
+IMPORTS: relative=5 | package=0
+  L1 | REL | STATIC | ../../config/supabase.config
+  L2 | REL | STATIC | ../../http/api-error
+  L3 | REL | STATIC | ../../utils/logger
+  L4 | REL | STATIC | ./onboarding.state
+  L154 | REL | RE_EXPORT | ./onboarding.state
+EXPORTS (3): line | kind | name
+  L11 | class | OnboardingService
+  L153 | const | onboardingService
+  L154 | re-export | ./onboarding.state
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  CLASS | OnboardingService | Public | - | 11-151 | 141 | - | -
+  METHOD | OnboardingService.ensureRow | Public | - | 13-28 | 16 | async | -
+  METHOD | OnboardingService.getStatus | Public | - | 30-86 | 57 | async | -
+  METHOD | OnboardingService.completeFollowTeams | Public | - | 88-113 | 26 | async | -
+  METHOD | OnboardingService.completeFollowPlayers | Public | - | 115-140 | 26 | async | -
+  METHOD | OnboardingService.syncUserMetadataOldUser | Private | - | 142-150 | 9 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [SUPABASE] (11 hits):
+    L1 | import { supabaseAdmin } from '../../config/supabase.config';
+    L14 | const { error } = await supabaseAdmin.from(TABLE).upsert(
+    L31 | const { data, error } = await supabaseAdmin
+    L48 | supabaseAdmin.from('user_follows_teams').select('id', { count: 'exact', head: true }).eq('user_id', 
+    L49 | supabaseAdmin.from('user_follows_players').select('id', { count: 'exact', head: true }).eq('user_id'
+    L70 | await supabaseAdmin.from(TABLE).upsert(updateData, { onConflict: 'supabase_id' });
+    L71 | const { data: updatedData } = await supabaseAdmin
+    L94 | const { data, error } = await supabaseAdmin.rpc('complete_onboarding_follow_teams', {
+    L121 | const { data, error } = await supabaseAdmin.rpc('complete_onboarding_follow_players', {
+    L143 | supabaseAdmin.auth.admin.getUserById(userId).then(({ data }) => {
+    L145 | supabaseAdmin.auth.admin.updateUserById(userId, {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/modules/onboarding/onboarding.state.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 54
+IMPORTS: relative=0 | package=0
+EXPORTS (6): line | kind | name
+  L1 | type | OnboardingRow
+  L10 | type | OnboardingStatus
+  L20 | const | emptyOnboardingStatus
+  L29 | const | mapOnboardingStatus
+  L47 | const | shouldMarkOnboardingComplete
+  L52 | const | isSkipStep
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | OnboardingRow | Public | - | 1-8 | 8 | - | -
+  TYPE | OnboardingStatus | Public | - | 10-18 | 9 | - | -
+  ARROW_FN | emptyOnboardingStatus | Public | - | 20-27 | 8 | sync | -
+  ARROW_FN | mapOnboardingStatus | Public | - | 29-44 | 16 | sync | -
+  ARROW_FN | shouldMarkOnboardingComplete | Public | - | 47-50 | 4 | sync | -
+  ARROW_FN | isSkipStep | Public | - | 52-53 | 2 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/utils/app-schedule-visibility.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 175
+IMPORTS: relative=0 | package=0
+EXPORTS (7): line | kind | name
+  L116 | function | filterSuppressedScheduleMatches
+  L120 | function | filterSuppressedTournaments
+  L124 | const | filterAppVisibleSchedule
+  L125 | const | filterAppVisibleLeagues
+  L127 | function | isAppVisibleScheduleItem
+  L131 | function | filterAppVisiblePlayerStats
+  L147 | function | filterAppVisibleLeagueScreenPayload
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  FUNCTION | asRecord | Local | - | 17-20 | 4 | sync | -
+  FUNCTION | asString | Local | - | 22-24 | 3 | sync | -
+  FUNCTION | getCompetitionId | Local | - | 26-32 | 7 | sync | -
+  FUNCTION | collectText | Local | - | 34-64 | 31 | sync | -
+  FUNCTION | gameTypeId | Local | - | 66-76 | 11 | sync | -
+  FUNCTION | isWomenOrTestMatch | Local | - | 78-114 | 37 | sync | -
+  FUNCTION | filterSuppressedScheduleMatches | Public | - | 116-118 | 3 | sync | -
+  FUNCTION | filterSuppressedTournaments | Public | - | 120-122 | 3 | sync | -
+  FUNCTION | isAppVisibleScheduleItem | Public | - | 127-129 | 3 | sync | -
+  FUNCTION | filterAppVisiblePlayerStats | Public | - | 131-145 | 15 | sync | -
+  FUNCTION | filterAppVisibleLeagueScreenPayload | Public | - | 147-174 | 28 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L9 | new Set() | module-top-level | SUPPRESSED_OPTA_COMPETITION_IDS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [PAYLOAD_BRANCH] (7 hits):
+    L18 | if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    L69 | const raw = row?.gameTypeId ?? row?.game_type_id ?? sportEvent?.game_type_id;
+    L137 | id: row.arena_tournament_id ?? row.tournamentId ?? row.competitionId,
+    L138 | name: row.competition_name ?? row.competitionName ?? row.tournamentName
+    L141 | matchType: row.matchType ?? row.match_type ?? row.format,
+    L166 | const fallback = asRecord(leagues[0]);
+    L170 | selectedLeagueId: fallback?.id ?? null,
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/utils/cursor-pagination.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 63
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | zod
+  L2 | REL | STATIC | ../http/api-error
+EXPORTS (8): line | kind | name
+  L4 | const | DEFAULT_PAGE_LIMIT
+  L5 | const | MAX_PAGE_LIMIT
+  L7 | type | PageInfo
+  L13 | type | CursorPage
+  L19 | const | encodeCursor
+  L22 | const | decodeCursor
+  L38 | const | cursorPaginationSchema
+  L46 | const | paginateByCursor
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | PageInfo | Public | - | 7-11 | 5 | - | -
+  TYPE | CursorPage | Public | - | 13-16 | 4 | - | -
+  ARROW_FN | encodeCursor | Public | - | 19-20 | 2 | sync | -
+  ARROW_FN | decodeCursor | Public | - | 22-32 | 11 | sync | -
+  ARROW_FN | paginateByCursor | Public | - | 46-62 | 17 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [JSON_PARSE_SITES] (1 hits):
+    L24 | const parsed = JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8')) as T;
+  [PAYLOAD_BRANCH] (1 hits):
+    L25 | if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/utils/gateway-identity.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 9
+IMPORTS: relative=0 | package=1
+  L1 | PKG | STATIC | express
+EXPORTS (1): line | kind | name
+  L3 | const | resolveGatewayUserId
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  ARROW_FN | resolveGatewayUserId | Public | - | 3-8 | 6 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/utils/logger.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 11
+IMPORTS: relative=1 | package=1
+  L1 | PKG | STATIC | pino
+  L2 | REL | STATIC | ../config/env.config
+EXPORTS (1): line | kind | name
+  L4 | const | logger
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (0): line | kind | scope | owner
+  -
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (0): -
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  -
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
+
+=== FILE services/core-data-service/src/utils/s3-url.ts | deploy_unit: services/core-data-service | unit_type: SERVICE_OR_UTIL | total lines: 94
+IMPORTS: relative=1 | package=0
+  L1 | REL | STATIC | ../config/env.config
+EXPORTS (5): line | kind | name
+  L3 | type | AssetUrlConfig
+  L36 | const | resolvePublicAssetUrlWithConfig
+  L86 | const | resolvePublicAssetUrl
+  L89 | const | buildAvatarUrl
+  L92 | const | buildAssetUrl
+EXTRACTED_HTTP_ROUTES (0): line | method | path | callee
+  -
+DECLARATIONS: kind | name | vis | base | lines | LOC | async | flag
+  TYPE | AssetUrlConfig | Public | - | 3-7 | 5 | - | -
+  ARROW_FN | trimSlash | Local | - | 9-9 | 1 | sync | -
+  ARROW_FN | isUsableCdnBase | Local | - | 16-23 | 8 | sync | -
+  ARROW_FN | s3HostPatterns | Local | - | 25-30 | 6 | sync | -
+  ARROW_FN | resolvePublicAssetUrlWithConfig | Public | - | 36-78 | 43 | sync | -
+  ARROW_FN | fromEnv | Local | - | 80-84 | 5 | sync | -
+  ARROW_FN | resolvePublicAssetUrl | Public | - | 86-87 | 2 | sync | -
+  ARROW_FN | buildAvatarUrl | Public | - | 89-90 | 2 | sync | -
+  ARROW_FN | buildAssetUrl | Public | - | 92-93 | 2 | sync | -
+FAT_CANDIDATES (file>=350 LOC, fn>=60 LOC):
+  -
+INLINE_CLOSURES_OR_HANDLERS >= 20 LOC: lines | LOC | async | context
+  -
+STATEFUL_MEMORY_CACHE_CANDIDATES (1): line | kind | scope | owner
+  L11 | new Set() | module-top-level | DEAD_CDN_HOSTS
+TS_SPEC_VIOLATIONS:
+  EXPLICIT_ANY (0): -
+  TS_IGNORE (0): -
+  DOUBLE_CAST (0): -
+  NON_NULL_ASSERT (1): 55
+  CJS_IN_TS (0): -
+  UNTYPED_PARAMS (0): -
+ARCHITECTURAL_CANDIDATES:
+  [S3_STORAGE] (6 hits):
+    L5 | s3Bucket?: string;
+    L49 | if (!cdnBase || !config.s3Bucket) return raw;
+    L54 | for (const pattern of s3HostPatterns(config.s3Bucket, config.awsRegion)) {
+    L58 | const prefix = `/${config.s3Bucket}/`;
+    L76 | if (!config.s3Bucket) return null;
+    L82 | s3Bucket: env.S3_BUCKET,
+DORMANT_COMMENTED_ENTRY_CANDIDATES:
+  -
+HARDCODED_SECRET_CANDIDATES (REDACTED — REQUESTED BY HITARTH DOCTOR):
+  -
